@@ -218,7 +218,7 @@ const COMMON_GAME_T={en:{chooseLvl:"Choose a level",start:"Start",newLvl:"Change
 const DAYSG=CFG.game==="days",ITEMS=DAYSG?CFG.days:null;
 PAGE_T={en:Object.assign({},COMMON_GAME_T.en,DAYSG?{pageTitle:"Days train · Gobez Kids",title:"Days train",howTo:"Put the days of the week back on the train, in order, starting with Monday.",
   q:"Fill the empty carriages with the right days.",wrong:"That day goes somewhere else. Look at the glowing carriage.",levels:[["1 missing","Grade 2"],["3 missing","Grade 2"],["Build the whole week","Grade 2"],["After and before","Grade 2"],["Amharic to English","Grade 2"]],
-  after:d=>"What day comes after "+d+"?",before:d=>"What day comes before "+d+"?",amFirst:d=>"Which day is "+d+" in English?",
+  after:d=>(window.gkTm?"If today is "+d+", what day is tomorrow?":"What day comes after "+d+"?"),before:d=>(window.gkTm?"If today is "+d+", what day was yesterday?":"What day comes before "+d+"?"),amFirst:d=>"Which day is "+d+" in English?",
   tut1:"The week starts on Monday. One day is missing. Tap the day that fits — it glows.",tutDone:"You fixed the week! You're ready.",roundDone:"All aboard! Great job!"}
  :{pageTitle:"Letter-family train · Gobez Kids",title:"Letter-family train",howTo:"Each letter has seven forms. Put the missing ones back on the train, in order.",
   q:"Fill the empty carriages with the right letters.",wrong:"That letter belongs somewhere else. Look at the glowing carriage.",levels:[["1 missing","Grade 1"],["3 missing","Grade 1"],["Build the whole train","Grade 1"],["The ዋ forms (ሏ ሟ ቧ)","Grade 1"]],
@@ -226,7 +226,7 @@ PAGE_T={en:Object.assign({},COMMON_GAME_T.en,DAYSG?{pageTitle:"Days train · Gob
   fam:f=>"The "+f+" family",tut1:"This is the በ family: በ ቡ ቢ ባ ቤ ብ ቦ. One carriage is empty. Tap the letter that fits — it glows.",tutDone:"You fixed the train! You're ready.",roundDone:"All aboard! Great job!"}),
  am:Object.assign({},COMMON_GAME_T.am,DAYSG?{pageTitle:"የቀናት ባቡር · ጎበዝ ልጆች",title:"የቀናት ባቡር",howTo:"የሳምንቱን ቀናት ከሰኞ ጀምሮ በቅደም ተከተል ወደ ባቡሩ መልሱ።",
   q:"ባዶዎቹን ፉርጎዎች በትክክለኛ ቀናት ሙሉ።",wrong:"ያ ቀን ሌላ ቦታ ነው። የሚያበራውን ፉርጎ ተመልከቱ።",levels:[["1 የጎደለ","2ኛ ክፍል"],["3 የጎደሉ","2ኛ ክፍል"],["ሙሉውን ሳምንት ሥሩ","2ኛ ክፍል"],["በፊትና በኋላ","2ኛ ክፍል"],["ከአማርኛ ወደ እንግሊዝኛ","2ኛ ክፍል"]],
-  after:d=>"ከ"+d+" በኋላ የሚመጣው ቀን የትኛው ነው?",before:d=>"ከ"+d+" በፊት የሚመጣው ቀን የትኛው ነው?",amFirst:d=>d+" በእንግሊዝኛ የትኛው ነው?",
+  after:d=>(window.gkTm?"ዛሬ "+d+" ከሆነ ነገ ምን ቀን ነው?":"ከ"+d+" በኋላ የሚመጣው ቀን የትኛው ነው?"),before:d=>(window.gkTm?"ዛሬ "+d+" ከሆነ ትናንት ምን ቀን ነበር?":"ከ"+d+" በፊት የሚመጣው ቀን የትኛው ነው?"),amFirst:d=>d+" በእንግሊዝኛ የትኛው ነው?",
   tut1:"ሳምንቱ በሰኞ ይጀምራል። አንድ ቀን ጎድሏል። የሚስማማውን ቀን ንኩ፤ እያበራ ነው።",tutDone:"ሳምንቱን አስተካከላችሁ! ዝግጁ ናችሁ።",roundDone:"ሁሉም ተሳፈሩ! ጎበዝ!"}
  :{pageTitle:"የፊደል ባቡር · ጎበዝ ልጆች",title:"የፊደል ባቡር",howTo:"እያንዳንዱ ፊደል ሰባት ቤቶች አሉት። የጎደሉትን በቅደም ተከተል ወደ ባቡሩ መልሱ።",
   q:"ባዶዎቹን ፉርጎዎች በትክክለኛ ፊደሎች ሙሉ።",wrong:"ያ ፊደል ሌላ ቦታ ነው። የሚያበራውን ፉርጎ ተመልከቱ።",levels:[["1 የጎደለ","1ኛ ክፍል"],["3 የጎደሉ","1ኛ ክፍል"],["ሙሉውን ባቡር ሥሩ","1ኛ ክፍል"],["የዋ ቤቶች (ሏ ሟ ቧ)","1ኛ ክፍል"]],
@@ -235,7 +235,7 @@ PAGE_T={en:Object.assign({},COMMON_GAME_T.en,DAYSG?{pageTitle:"Days train · Gob
 const KEY=DAYSG?"days":"ltrain";let cur=null,lastFam=-1;
 const G=makeGame({key:KEY,renderQ,onLang:()=>{draw();qText()},tutStart:()=>{G.coach("tut1");glowNext()}});
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-function renderQ(){G.say("");if(!G.tut&&DAYSG&&G.lvl>=3)return dayQuiz();if(!G.tut&&!DAYSG&&G.lvl===3)return waQuiz();let seq,famI=0;
+function renderQ(){window.gkTm=Math.random()<.5;G.say("");if(!G.tut&&DAYSG&&G.lvl>=3)return dayQuiz();if(!G.tut&&!DAYSG&&G.lvl===3)return waQuiz();let seq,famI=0;
  if(DAYSG)seq=ITEMS.map((d,i)=>({v:i,en:d[0],am:d[1]}));
  else{do{famI=G.tut?CFG.fams.findIndex(f=>f[0][0]==="በ"):rnd(0,CFG.fams.length-1)}while(!G.tut&&famI===lastFam);lastFam=famI;seq=Array.from(CFG.fams[famI][0]).map((c,i)=>({v:i,c}))}
  const nMiss=G.tut?1:[1,3,7][G.lvl];const miss=G.tut?[DAYSG?2:3]:shuffle(seq.map(x=>x.v)).slice(0,nMiss).sort((a,b)=>a-b);
