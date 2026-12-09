@@ -246,7 +246,7 @@ const GAME={key:"world3",tut1:["A lion lives in the wild. Tap the glowing “wil
   return{q:d.src?L2("Where do we get water from?","ውሃ የምናገኘው ከየት ነው?"):L2("What do we use water for?","ውሃን ለምን እንጠቀማለን?"),type:"choice",vis:img("1f4a7","big"),
    opts:d.o.map(k=>({k,html:lab(opt(k))})),ans:"a",note:""}}};
 PAGE_T={en:Object.assign({},COMMON_GAME_T.en,{pageTitle:"Animals, food & water · Gobez Kids",title:"Animals, food & water",howTo:"Sort domestic and wild animals, learn the three food groups, and where we get water and what we use it for.",
-  levels:[["Domestic or wild?","Grade 3"],["Food groups","Grade 3"],["Water","Grade 3"]],tutDone:"Yes, a lion is wild! You're ready.",roundDone:"Super scientist!"}),
+  levels:[["Domestic or wild?","Grade 3"],["Food groups","Grade 3"],["Water","Grade 3"]],tutDone:"Yes, a lion is a wild animal! You're ready.",roundDone:"Super scientist!"}),
  am:Object.assign({},COMMON_GAME_T.am,{pageTitle:"እንስሳት፣ ምግብና ውሃ · ጎበዝ ልጆች",title:"እንስሳት፣ ምግብና ውሃ",howTo:"የቤትና የዱር እንስሳትን ለዩ፤ የምግብ ዓይነቶችን፣ ውሃ ከየት እንደምናገኝና ለምን እንደምንጠቀምበት ተማሩ።",
   levels:[["የቤት እንስሳትና የዱር እንስሳት","3ኛ ክፍል"],["የምግብ ዓይነቶች","3ኛ ክፍል"],["ውሃ","3ኛ ክፍል"]],tutDone:"አዎ፣ አንበሳ የዱር እንስሳ ነው! ዝግጁ ናችሁ።",roundDone:"ጎበዝ ሳይንቲስቶች!"})};
 /* Release 5 question engine. A game defines GAME = {key, make(lvl,tut) -> data, view(data) -> R, tut1, levels...}
