@@ -310,7 +310,7 @@ function itemView(items,d){const it=items[d.i],l=LANG==="am"?1:0,L=l+1,note=it.n
  if(it.tf!=null)return tfView([{s:it.s,t:it.tf,v:it.v,n:it.n}],{i:0});
  if(it.yn!=null){const Y=["","Yes","አዎ"],N=["","No","አይደለም"];return{q:it.q[l],type:"choice",ccls:"txt",vis:visHtml(it.v),opts:[{k:"y",html:esc(Y[L])},{k:"n",html:esc(N[L])}],ans:it.yn?"y":"n",note}}
  const right=d.r>=0?it.a[d.r]:it.a,opt=k=>k==="a"?right:it.w[+k.slice(1)];const pics=!!right[0];
- return{q:it.q[l],type:"choice",ccls:it.num?"num":pics?"":"txt",vis:visHtml(it.v),opts:d.o.map(k=>({k,html:optOf(opt(k),it.num),label:opt(k)[L]})),ans:"a",note}}
+ return{q:it.q[l],type:"choice",ccls:it.num?"num":pics?"":"txt",vis:visHtml(it.v)+(it.lab?'<b style="flex-basis:100%;text-align:center;font-size:1.5rem">'+esc(it.lab[l])+'</b>':""),opts:d.o.map(k=>({k,html:optOf(opt(k),it.num),label:opt(k)[L]})),ans:"a",note}}
 let cur=null,lastSig="";
 const G=makeGame({key:GAME.key,nQ:GAME.nQ,renderQ,onLang:draw,tutStart:()=>{G.coach(()=>L2(GAME.tut1[0],GAME.tut1[1]));draw()}});
 /* no repeats: a round never shows the same question twice, and the last 40 questions of each level are kept on this device and avoided */
@@ -344,6 +344,108 @@ function answer(k,el){if(!cur||cur.done)return;const R=view();
  if(R.type==="order"||R.type==="multi"){cur.got.push(k);G.say("");const need=R.type==="order"?R.ans.length:R.ans.length;if(cur.got.length<need){draw();return}}
  cur.done=true;cur.no=[];draw();if(GAME.onRight)GAME.onRight(cur.d);G.right()}
 G.renderSetup();applyLang();G.show("setup");
+
+/* Lessons (ትምህርት): taught before a level is played. LES[level] = {goal, steps, ex, words, rem}; LUI = button words. */
+const LES=[{"goal": ["An equation is like a balance: both sides are equal.", "እኩልታ እንደ ሚዛን ነው፤ ሁለቱም ጎኖች እኩል ናቸው።"], "steps": [["x is a mystery number hidden in a box.", "x በሳጥን ውስጥ የተደበቀ ቁጥር ነው።", ["scale", "x + 3", "7"]], ["To find x, do the opposite: take 3 away from both sides.", "x ን ለማግኘት ተቃራኒውን ሥሩ፦ ከሁለቱም ጎኖች 3 ቀንሱ።", ["scale", "x", "7 − 3"]], ["x = 4. Check: 4 + 3 = 7.", "x = 4። አረጋግጡ፦ 4 + 3 = 7።", ["scale", "4 + 3", "7"]]], "ex": ["x + 15 = 29", "x + 15 = 29", ["scale", "x + 15", "29"], [["Take 15 away from both sides.", "ከሁለቱም ጎኖች 15 ቀንሱ።"], ["29 − 15 = 14", "29 − 15 = 14"]], "x = 14", "x = 14"], "words": [["እኩልታ", "equation"], ["ሚዛን", "balance"]], "rem": ["Whatever you do to one side, do to the other.", "በአንዱ ጎን ላይ የምታደርጉትን በሌላውም ላይ አድርጉ።"]}, {"goal": ["Undo the operation to find x.", "x ን ለማግኘት ስሌቱን ቀልብሱ።"], "steps": [["x − 5 = 9: undo − with +, so x = 9 + 5 = 14.", "x − 5 = 9፦ −ን በ+ ቀልብሱ፤ ስለዚህ x = 9 + 5 = 14።", ["scale", "x − 5", "9"]], ["4 × x = 28: undo × with ÷, so x = 28 ÷ 4 = 7.", "4 × x = 28፦ ×ን በ÷ ቀልብሱ፤ ስለዚህ x = 28 ÷ 4 = 7።", ["scale", "4 × x", "28"]], ["x ÷ 3 = 6: undo ÷ with ×, so x = 6 × 3 = 18.", "x ÷ 3 = 6፦ ÷ን በ× ቀልብሱ፤ ስለዚህ x = 6 × 3 = 18።", ["scale", "x ÷ 3", "6"]]], "ex": ["6 × x = 42", "6 × x = 42", ["scale", "6 × x", "42"], [["Undo × with ÷.", "×ን በ÷ ቀልብሱ።"], ["42 ÷ 6 = 7", "42 ÷ 6 = 7"]], "x = 7", "x = 7"], "words": [["መቀልበስ", "undo"]], "rem": ["+ and − undo each other; × and ÷ undo each other.", "+ እና − ፣ × እና ÷ አንዱ የሌላውን ሥራ ይቀለብሳሉ።"]}, {"goal": ["A factor divides a number with nothing left over.", "አካፋይ አንድን ቁጥር ያለ ቀሪ ያካፍላል።"], "steps": [["12 = 3 × 4, so 3 and 4 are factors of 12.", "12 = 3 × 4፤ ስለዚህ 3 እና 4 የ12 አካፋዮች ናቸው።", ["array", 3, 4]], ["Find the factor pairs: 1 × 12, 2 × 6, 3 × 4.", "የአካፋይ ጥንዶችን ፈልጉ፦ 1 × 12፣ 2 × 6፣ 3 × 4።", ["array", 2, 6]], ["So the factors of 12 are 1, 2, 3, 4, 6 and 12.", "ስለዚህ የ12 አካፋዮች 1፣ 2፣ 3፣ 4፣ 6 እና 12 ናቸው።", ["eq", "1, 2, 3, 4, 6, 12"]]], "ex": ["Is 5 a factor of 20?", "5 የ20 አካፋይ ነው?", null, [["20 ÷ 5 = 4, with nothing left over.", "20 ÷ 5 = 4፤ ቀሪ የለም።"]], "Yes", "አዎ"], "words": [["አካፋይ", "factor"], ["ቀሪ", "remainder"]], "rem": ["Factors come in pairs.", "አካፋዮች በጥንድ ይመጣሉ።"]}, {"goal": ["Multiples are the numbers in a times table.", "ብዜቶች በማባዛት ሰንጠረዥ ውስጥ ያሉ ቁጥሮች ናቸው።"], "steps": [["Multiples of 6: 6, 12, 18, 24, 30 …", "የ6 ብዜቶች፦ 6፣ 12፣ 18፣ 24፣ 30 …", ["eq", "6, 12, 18, 24, 30 …"]], ["A multiple of 6 can be divided by 6 with nothing left over.", "የ6 ብዜት በ6 ያለ ቀሪ ይካፈላል።", ["eq", "30 ÷ 6 = 5"]], ["Multiples never end: you can always add 6 more.", "ብዜቶች ማለቂያ የላቸውም፤ ሁልጊዜ ሌላ 6 መጨመር ይቻላል።", ["eq", "… 36, 42, 48 …"]]], "ex": ["Is 42 a multiple of 6?", "42 የ6 ብዜት ነው?", null, [["6 × 7 = 42", "6 × 7 = 42"]], "Yes", "አዎ"], "words": [["ብዜት", "multiple"], ["ሰንጠረዥ", "table"]], "rem": ["Factors divide in; multiples grow out.", "አካፋዮች ያካፍላሉ፤ ብዜቶች ያድጋሉ።"]}, {"goal": ["Quick rules tell us whether a number can be divided exactly.", "ፈጣን ደንቦች አንድ ቁጥር ያለ ቀሪ መካፈል መቻሉን ይነግሩናል።"], "steps": [["By 2: the last digit is 0, 2, 4, 6 or 8.", "በ2፦ የመጨረሻው አሃዝ 0፣ 2፣ 4፣ 6 ወይም 8 ነው።", ["eq", "348 ✓   347 ✗"]], ["By 5: the last digit is 0 or 5. By 10: the last digit is 0.", "በ5፦ የመጨረሻው አሃዝ 0 ወይም 5 ነው። በ10፦ የመጨረሻው አሃዝ 0 ነው።", ["eq", "235 ÷ 5 ✓   240 ÷ 10 ✓"]], ["By 3 or 9: add the digits. If the sum divides by 3 (or 9), so does the number.", "በ3 ወይም በ9፦ አሃዞቹን ደምሩ። ድምሩ በ3 (ወይም በ9) ከተካፈለ ቁጥሩም ይካፈላል።", ["eq", "471 → 4 + 7 + 1 = 12"]]], "ex": ["Can 471 be divided by 3 with nothing left over?", "471 በ3 ያለ ቀሪ ይካፈላል?", null, [["4 + 7 + 1 = 12", "4 + 7 + 1 = 12"], ["12 ÷ 3 = 4, so yes.", "12 ÷ 3 = 4፤ ስለዚህ አዎ።"]], "Yes", "አዎ"], "words": [["ተካፋይነት", "divisibility"], ["ደንብ", "rule"]], "rem": ["2, 5, 10: look at the last digit. 3, 9: add the digits.", "2፣ 5፣ 10፦ የመጨረሻውን አሃዝ ተመልከቱ። 3፣ 9፦ አሃዞቹን ደምሩ።"]}, {"goal": ["A prime number has exactly two factors: 1 and itself.", "ዋና ቁጥር ሁለት አካፋዮች ብቻ አሉት፦ 1 እና ራሱ።"], "steps": [["7 can only be made as 1 × 7, so 7 is prime.", "7 የሚገኘው በ1 × 7 ብቻ ነው፤ ስለዚህ 7 ዋና ቁጥር ነው።", ["array", 1, 7]], ["8 = 2 × 4, so 8 is not prime.", "8 = 2 × 4፤ ስለዚህ 8 ዋና ቁጥር አይደለም።", ["array", 2, 4]], ["1 is not prime. 2 is the only even prime number.", "1 ዋና ቁጥር አይደለም። 2 ብቸኛው ጥንድ ዋና ቁጥር ነው።", ["eq", "2, 3, 5, 7, 11, 13 …"]]], "ex": ["Is 15 a prime number?", "15 ዋና ቁጥር ነው?", null, [["15 = 3 × 5", "15 = 3 × 5"]], "No", "አይደለም"], "words": [["ዋና ቁጥር", "prime number"], ["ጥንድ ቁጥር", "even number"]], "rem": ["Prime: only 1 and itself.", "ዋና ቁጥር፦ በ1 እና በራሱ ብቻ።"]}],LUI={"learn": ["📖 Learn first", "📖 መጀመሪያ ተማሩ"], "lesson": ["Lesson", "ትምህርት"], "goal": ["What you will learn", "የምትማሩት"], "step": ["Step", "ደረጃ"], "example": ["Worked example", "የተሠራ ምሳሌ"], "showStep": ["Show the next step", "ቀጣዩን ደረጃ አሳይ"], "answer": ["Answer", "መልስ"], "words": ["Key words", "ቁልፍ ቃላት"], "check": ["Check yourself", "ራሳችሁን ፈትሹ"], "checkNote": ["No score — just practice.", "ነጥብ የለም፤ ልምምድ ብቻ ነው።"], "lookBack": ["Not yet. Look back at the lesson, then try again.", "ገና ነው። ትምህርቱን መለስ ብላችሁ ተመልከቱ፤ ከዚያ እንደገና ሞክሩ።"], "right": ["Right!", "ትክክል!"], "remember": ["Remember", "አስታውሱ"], "play": ["▶ Now practise in the game", "▶ አሁን በጨዋታው ተለማመዱ"], "skip": ["I know this — let me play", "ይህን አውቀዋለሁ፤ ልጫወት"], "back": ["Back", "ተመለስ"], "next": ["Next", "ቀጣይ"], "done": ["✓ Lesson done", "✓ ትምህርቱ ተጠናቋል"], "print": ["🖨 Print handout", "🖨 መማሪያውን አትም"], "practice": ["Practice", "ልምምድ"], "key": ["Answer key (for parents and teachers)", "የመልስ ቁልፍ (ለወላጆችና ለመምህራን)"], "name": ["Name", "ስም"], "date": ["Date", "ቀን"], "lessons": ["Lessons", "ትምህርቶች"], "open": ["Open lesson", "ትምህርቱን ክፈቱ"], "circle": ["Circle the right answer.", "ትክክለኛውን መልስ አክብቡ።"]};
+const lu=k=>(LUI[k]||[k,k])[LANG==="am"?1:0],tw=x=>x?x[LANG==="am"?1:0]:"";
+(function(){const st=document.createElement("style");st.textContent=`
+#v-lesson .lhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}#v-lesson .lhead h2{margin:0;flex:1;font-size:1.25rem}
+#v-lesson .ldots{display:flex;gap:6px;justify-content:center;margin:6px 0 12px}#v-lesson .ldots i{width:12px;height:12px;border-radius:50%;background:var(--line)}#v-lesson .ldots i.on{background:var(--leaf2)}
+#v-lesson .lcard{background:var(--surface);border:3px solid var(--line);border-radius:var(--r);padding:18px;min-height:280px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+#v-lesson .lkick{font-weight:800;color:var(--sky3);text-transform:uppercase;letter-spacing:.04em;font-size:.85rem}
+#v-lesson .ltext{font-size:1.3rem;font-weight:700;line-height:1.5;max-width:620px}
+#v-lesson .lvis{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;width:100%}
+#v-lesson .lex{display:grid;gap:8px;width:100%;max-width:560px;text-align:left}
+#v-lesson .lex div{background:#F4FBFF;border-left:6px solid var(--sky2);border-radius:10px;padding:8px 12px;font-weight:700;font-size:1.15rem;animation:lin .35s ease}
+#v-lesson .lex .ans{background:#E4F6E6;border-color:var(--leaf2);font-size:1.3rem}
+@keyframes lin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#v-lesson table.lw{border-collapse:collapse;font-size:1.2rem}#v-lesson table.lw td{border:2px solid var(--line);padding:6px 14px}#v-lesson table.lw td:first-child{font-weight:800}
+#v-lesson .rem{background:#FFF8DD;border:3px solid #F5B700;border-radius:18px;padding:14px 18px;font-size:1.35rem;font-weight:800;max-width:600px}
+#v-lesson .chk{width:100%;border-top:2px dashed var(--line);padding-top:10px}#v-lesson .chk .choices{justify-content:center}
+#v-lesson .lnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.learnb.done:after{content:" ✓";color:var(--leaf2)}
+.lesson-print{display:none}
+@media print{body.lprint{background:#fff!important}body.lprint main.wrap,body.lprint .tibeb,body.lprint #party,body.lprint .coach{display:none!important}body.lprint .lesson-print{display:block}
+ .lesson-print{font-size:12pt}.lesson-print h1{font-size:18pt;margin:0 0 4pt}.lesson-print h2{font-size:14pt;margin:12pt 0 4pt;border-bottom:2px solid #F5B700}
+ .lesson-print .pb{page-break-before:always;break-before:page}.lesson-print .lp-step{display:flex;gap:10pt;align-items:center;margin:6pt 0;page-break-inside:avoid}
+ .lesson-print .lp-step .v{flex:0 0 45%}.lesson-print .lp-step .v svg,.lesson-print .lp-q svg{max-width:100%;height:auto;max-height:55mm}
+ .lesson-print .am{font-weight:700}.lesson-print .en{color:#555;font-size:10pt}
+ .lesson-print .lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6pt}.lesson-print .lp-q{page-break-inside:avoid;break-inside:avoid;border:1px solid #ccc;border-radius:8pt;padding:6pt}.lesson-print .lp-q svg{max-height:38mm!important;width:auto!important;max-width:100%}.lesson-print .lp-q .pi{width:40px;height:40px}
+ .lesson-print .lp-opts{display:flex;gap:18pt;flex-wrap:wrap;margin-top:4pt;font-size:13pt}.lesson-print .lp-opts span{display:inline-flex;gap:4pt;align-items:center}
+ .lesson-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;document.head.appendChild(st)})();
+/* drawings used by lessons; each game page supplies the ones it needs (injera, angleSvg, grid…) */
+const LV={eq:s=>'<div class="m46big" style="font-size:clamp(1.5rem,6vw,2.2rem)">'+String(s).replace(/(\d+)\/(\d+)/g,(m,a,b)=>FR(a,b))+'</div>',
+ icon:k=>img(k,"big"),
+ pv:(n,p)=>{const s=String(n),len=s.length,P=[1,10,100,1000,10000,100000];return '<div class="pv">'+s.split("").map((c,i)=>'<span class="'+(i===p?"hl":"")+'">'+c+'<small>'+N(P[len-1-i])+'</small></span>').join("")+'</div>'},
+ round:(n,p)=>{const lo=Math.floor(n/p)*p,hi=lo+p,x=40+(n-lo)/p*320;return '<svg class="svgvis" viewBox="0 0 400 90"><line x1="40" x2="360" y1="50" y2="50" stroke="#1F3A4D" stroke-width="4"/><line x1="40" x2="40" y1="38" y2="62" stroke="#1F3A4D" stroke-width="4"/><line x1="360" x2="360" y1="38" y2="62" stroke="#1F3A4D" stroke-width="4"/><line x1="200" x2="200" y1="42" y2="58" stroke="#9DB3C4" stroke-width="3"/><text x="40" y="84" text-anchor="middle" font-size="16" font-weight="700">'+N(lo)+'</text><text x="360" y="84" text-anchor="middle" font-size="16" font-weight="700">'+N(hi)+'</text><circle cx="'+x+'" cy="50" r="9" fill="#E0533D"/><text x="'+x+'" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#E0533D">'+N(n)+'</text></svg>'},
+ col:(a,b,op)=>'<div class="colsum">'+N(a)+'<br>'+op+' '+N(b)+'<div class="ln"></div><span class="qm">?</span></div>',
+ inj:(n,d)=>typeof injera==="function"?injera(n,d):"",inj2:(a,b,c,d)=>typeof injera==="function"?'<div class="two">'+injera(a,b)+injera(c,d)+'</div>':"",
+ grid100:n=>{let s='<svg class="svgvis" viewBox="0 0 220 220" style="max-width:220px">';for(let i=0;i<100;i++)s+='<rect x="'+(10+(i%10)*20)+'" y="'+(10+Math.floor(i/10)*20)+'" width="20" height="20" fill="'+(i<n?"#2D8FC4":"#fff")+'" stroke="#9DB3C4"/>';return s+'</svg>'},
+ ang:d=>typeof angleSvg==="function"?angleSvg(d,true):"",prot:d=>typeof protractor==="function"?protractor(d):"",
+ tri:k=>typeof triSvg==="function"?triSvg(k==="equi"?[[160,25],[60,198],[260,198]]:k==="isos"?[[160,25],[90,198],[230,198]]:[[110,30],[40,198],[280,198]],k==="equi"?["6 cm","6 cm","6 cm"]:k==="isos"?["5 cm","8 cm","5 cm"]:["4 cm","7 cm","6 cm"]):"",
+ triang:(a,b)=>typeof triSvg==="function"?triSvg([[150,30],[40,198],[280,198]],null,[(180-a-b)+"°",a+"°",b+"°"].map((x,i)=>i===0?"?":x)):"",
+ quad:k=>typeof QUAD!=="undefined"?'<svg class="svgvis" viewBox="0 0 320 220" style="max-width:300px"><path d="'+QUAD[k]+'" fill="#DCEFFB" stroke="#1F3A4D" stroke-width="4" stroke-linejoin="round"/></svg>':"",
+ solid:k=>typeof SOLID!=="undefined"?'<svg class="svgvis" viewBox="0 0 320 210" style="max-width:280px">'+SOLID[k][1]+'</svg>':"",
+ grid:(w,h,f)=>typeof grid==="function"?grid(w,h,!!f):"",box:(l,w,h)=>typeof box==="function"?box(l,w,h):"",
+ clock:t=>'<span class="clk">'+t+'</span>',tally:n=>typeof tally==="function"?tally(n):"",
+ bars:()=>typeof bars==="function"&&typeof ANIM!=="undefined"?bars(ANIM.slice(0,4),[7,3,5,2],1):"",
+ scale:(l,r)=>typeof scale==="function"?scale(l,r,0):"",
+ array:(r,c)=>{let s='<svg class="svgvis" viewBox="0 0 '+(c*30+20)+' '+(r*30+20)+'" style="max-width:'+Math.min(360,c*30+20)+'px">';for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+='<circle cx="'+(25+j*30)+'" cy="'+(25+i*30)+'" r="11" fill="#F5B700"/>';return s+'</svg>'}};
+function lvis(v){if(!v)return"";const f=LV[v[0]]||(typeof LVX!=="undefined"&&LVX[v[0]]);try{return f?f(...v.slice(1)):""}catch(e){return""}}
+const lesDone=l=>LS.get("les."+GAME.key+"."+l,false);
+let LS_={l:0,p:0,fromStart:false,exN:0,chk:null};
+function lesPages(l){const x=LES[l];const P=[{k:"goal"}];x.steps.forEach((s,i)=>P.push({k:"step",i}));P.push({k:"ex"});if(x.words&&x.words.length)P.push({k:"words"});P.push({k:"check"});P.push({k:"rem"});return P}
+function ensureLessonView(){if($("v-lesson"))return;const s=document.createElement("section");s.id="v-lesson";s.hidden=true;
+ s.innerHTML='<div class="lhead"><span style="font-size:1.8rem">📖</span><h2 id="lTitle"></h2></div><div class="ldots" id="lDots"></div><div class="lcard" id="lCard"></div><div class="lnav"><button class="btn ghost" type="button" id="lBack"></button><button class="btn ghost sm" type="button" id="lSkip"></button><button class="btn go" type="button" id="lNext"></button></div>';
+ $("v-play").after(s);const pr=document.createElement("div");pr.className="lesson-print";pr.id="lPrint";document.body.appendChild(pr);
+ $("lBack").onclick=()=>{if(LS_.p>0){LS_.p--;LS_.exN=0;drawLesson()}else closeLesson()};$("lNext").onclick=()=>{const P=lesPages(LS_.l);if(LS_.p<P.length-1){LS_.p++;LS_.exN=0;LS_.chk=null;drawLesson()}else finishLesson()};
+ $("lSkip").onclick=()=>{LS.set("les."+GAME.key+"."+LS_.l,"skip");G.lvl=LS_.l;closeLesson(true)}}
+function openLesson(l,fromStart){ensureLessonView();LS_={l,p:0,fromStart:!!fromStart,exN:0,chk:null};$("v-setup").hidden=true;$("v-play").hidden=true;$("v-lesson").hidden=false;drawLesson();window.scrollTo(0,0);track("lesson-open",{game:GAME.key,level:l+1})}
+function closeLesson(play){$("v-lesson").hidden=true;if(play)startOrig();else{G.show("setup");addLearn()}}
+function finishLesson(){LS.set("les."+GAME.key+"."+LS_.l,true);track("lesson-done",{game:GAME.key,level:LS_.l+1});G.lvl=LS_.l;$("v-lesson").hidden=true;startOrig()}
+function drawLesson(){const x=LES[LS_.l],P=lesPages(LS_.l),pg=P[LS_.p],lvName=t("levels")[LS_.l]?t("levels")[LS_.l][0]:"";
+ $("lTitle").textContent=lu("lesson")+" · "+lvName;$("lDots").innerHTML=P.map((_,i)=>'<i class="'+(i<=LS_.p?"on":"")+'"></i>').join("");
+ const c=$("lCard");let h="";
+ if(pg.k==="goal")h='<div class="lkick">'+esc(lu("goal"))+'</div><div class="ltext">'+esc(tw(x.goal))+'</div><div class="lvis">'+lvis(x.steps[0][2])+'</div>';
+ if(pg.k==="step"){const s=x.steps[pg.i];h='<div class="lkick">'+esc(lu("step"))+' '+(pg.i+1)+'</div><div class="ltext">'+esc(tw(s))+'</div><div class="lvis">'+lvis(s[2])+'</div>'}
+ if(pg.k==="ex"){const e=x.ex,steps=e[3],n=LS_.exN;h='<div class="lkick">'+esc(lu("example"))+'</div><div class="ltext">'+esc(LANG==="am"?e[1]:e[0])+'</div><div class="lvis">'+lvis(e[2])+'</div><div class="lex">'+
+   steps.slice(0,n).map((s,i)=>'<div>'+(i+1)+'. '+esc(tw(s))+'</div>').join("")+(n>=steps.length?'<div class="ans">'+esc(lu("answer"))+': '+esc(LANG==="am"?e[5]:e[4])+'</div>':'')+'</div>'+
+   (n<steps.length?'<button class="btn sun" type="button" id="exMore">'+esc(lu("showStep"))+'</button>':'')}
+ if(pg.k==="words")h='<div class="lkick">'+esc(lu("words"))+'</div><table class="lw">'+x.words.map(w=>'<tr><td>'+esc(w[0])+'</td><td>'+esc(w[1])+'</td></tr>').join("")+'</table>';
+ if(pg.k==="check"){if(!LS_.chk)LS_.chk=[0,1].map(()=>checkQ(LS_.l));h='<div class="lkick">'+esc(lu("check"))+'</div><div class="muted">'+esc(lu("checkNote"))+'</div>'+LS_.chk.map((q,i)=>chkHtml(q,i)).join("")}
+ if(pg.k==="rem")h='<div class="lkick">'+esc(lu("remember"))+'</div><div class="rem">'+esc(tw(x.rem))+'</div><button class="btn ghost" type="button" id="lPrintB">'+esc(lu("print"))+'</button>';
+ c.innerHTML=h;
+ const more=$("exMore");if(more)more.onclick=()=>{LS_.exN++;drawLesson()};const pb=$("lPrintB");if(pb)pb.onclick=()=>printLesson(LS_.l);
+ c.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.ck.split("|");const q=LS_.chk[+i];if(q.got)return;if(k===q.R.ans||(q.R.alt||[]).includes(k)){q.got=true;q.msg="right"}else{q.no=(q.no||[]).concat(k);q.msg="no"}drawLesson()});
+ c.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{LS_.p=1;drawLesson()});
+ $("lBack").textContent="← "+lu("back");
+ $("lNext").textContent=LS_.p<P.length-1?lu("next")+" →":lu("play");
+ $("lSkip").hidden=!(LS_.fromStart&&LS_.p===0);$("lSkip").textContent=lu("skip")}
+function checkQ(l){for(let i=0;i<20;i++){const d=GAME.make(l,false),R=GAME.view(d);if(R.type==="choice")return{d,R}}return{d:null,R:{q:"",opts:[],ans:""}}}
+function chkHtml(q,i){const R=q.R;return '<div class="chk"><div class="ltext" style="font-size:1.1rem">'+esc(R.q)+'</div><div class="vis" style="border:0;box-shadow:none;min-height:0">'+(R.vis||"")+'</div><div class="choices '+(R.ccls||"")+'">'+
+ R.opts.map(o=>'<button class="choice opt'+(q.got&&o.k===R.ans?" ok":"")+((q.no||[]).includes(o.k)?" no":"")+'" type="button" data-ck="'+i+'|'+esc(o.k)+'">'+o.html+'</button>').join("")+'</div>'+
+ (q.msg==="right"?'<div class="note">'+esc(lu("right"))+(R.note?" "+esc(R.note):"")+'</div>':q.msg==="no"?'<div class="note" style="color:#C0392B">'+esc(lu("lookBack"))+' <button class="btn ghost sm" type="button" data-goto="1">↩ '+esc(lu("step"))+' 1</button></div>':"")+'</div>'}
+/* printable handout: the lesson in both languages, 10 practice questions, then the answer key */
+function printLesson(l){const x=LES[l],lvn=PAGE_T.am.levels[l][0]+" · "+PAGE_T.en.levels[l][0],B=(p)=>'<div class="am">'+esc(p[1])+'</div><div class="en">'+esc(p[0])+'</div>';
+ const saveL=LANG;let h='<h1>📖 '+esc(PAGE_T.am.title)+' · '+esc(PAGE_T.en.title)+'</h1><div>'+esc(lvn)+'</div><div style="margin:6pt 0">'+esc(LUI.name[1])+' / '+esc(LUI.name[0])+': ____________________ &nbsp; '+esc(LUI.date[1])+' / '+esc(LUI.date[0])+': __________</div>';
+ h+='<h2>'+esc(LUI.goal[1])+' · '+esc(LUI.goal[0])+'</h2>'+B(x.goal);
+ x.steps.forEach((s,i)=>{h+='<div class="lp-step"><div style="flex:1"><b>'+(i+1)+'.</b> '+B(s)+'</div><div class="v">'+lvis(s[2])+'</div></div>'});
+ const e=x.ex;h+='<h2>'+esc(LUI.example[1])+' · '+esc(LUI.example[0])+'</h2><div class="lp-step"><div style="flex:1">'+B([e[0],e[1]])+e[3].map((s,i)=>'<div>'+(i+1)+'. '+esc(s[1])+' <span class="en">'+esc(s[0])+'</span></div>').join("")+'<div><b>'+esc(LUI.answer[1])+': '+esc(e[5])+'</b> <span class="en">'+esc(e[4])+'</span></div></div><div class="v">'+lvis(e[2])+'</div></div>';
+ if(x.words&&x.words.length)h+='<h2>'+esc(LUI.words[1])+' · '+esc(LUI.words[0])+'</h2>'+x.words.map(w=>'<span style="display:inline-block;margin:2pt 10pt 2pt 0"><b>'+esc(w[0])+'</b> — '+esc(w[1])+'</span>').join("");
+ h+='<h2>'+esc(LUI.remember[1])+' · '+esc(LUI.remember[0])+'</h2>'+B(x.rem);
+ const qs=[];for(let i=0;i<40&&qs.length<10;i++){const q=checkQ(l);if(q.d&&!qs.some(z=>JSON.stringify(z.d)===JSON.stringify(q.d)))qs.push(q)}
+ const L=["A","B","C","D"];h+='<div class="pb"></div><h2>'+esc(LUI.practice[1])+' · '+esc(LUI.practice[0])+'</h2><div class="en">'+esc(LUI.circle[1])+' '+esc(LUI.circle[0])+'</div>';
+ h+='<div class="lp-grid">';qs.forEach((q,i)=>{h+='<div class="lp-q"><b>'+(i+1)+'. '+esc(q.R.q)+'</b><div>'+(q.R.vis||"")+'</div><div class="lp-opts">'+q.R.opts.map((o,j)=>'<span>'+L[j]+') '+o.html+'</span>').join("")+'</div></div>'});h+='</div>';
+ h+='<div class="pb"></div><h2>'+esc(LUI.key[1])+' · '+esc(LUI.key[0])+'</h2>'+qs.map((q,i)=>{const j=q.R.opts.findIndex(o=>o.k===q.R.ans);return '<div>'+(i+1)+'. '+L[j]+') '+q.R.opts[j].html+(q.R.note?' <span class="en">— '+esc(q.R.note)+'</span>':'')+'</div>'}).join("");
+ $("lPrint").innerHTML=h;document.body.classList.add("lprint");track("lesson-print",{game:GAME.key,level:l+1});setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("lprint"),600)},80)}
+/* setup screen: a Learn first button; Start opens the lesson the first time */
+const startOrig=$("startBtn").onclick;
+function addLearn(){let b=$("learnBtn");if(!LES[G.lvl]){if(b)b.hidden=true;return}if(!b){b=document.createElement("button");b.type="button";b.id="learnBtn";b.className="btn sun learnb";$("startBtn").before(b);b.onclick=()=>openLesson(G.lvl,false)}
+ b.hidden=false;b.textContent=lu("learn");b.classList.toggle("done",lesDone(G.lvl)===true)}
+const _gshow=G.show;G.show=v=>{if($("v-lesson"))$("v-lesson").hidden=true;_gshow(v);if(v==="setup")addLearn()};
+$("startBtn").onclick=()=>{if(LES[G.lvl]&&!lesDone(G.lvl))openLesson(G.lvl,true);else startOrig()};
+$("levels").addEventListener("click",()=>setTimeout(addLearn,0));onLang.push(()=>{addLearn();if($("v-lesson")&&!$("v-lesson").hidden)drawLesson()});addLearn();
+(function(){const q=new URLSearchParams(location.search).get("learn");if(q!=null&&LES[+q]){G.lvl=+q;openLesson(+q,false)}})();
 
 
 </script>
