@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gobez Kids</title>
+<meta name="theme-color" content="#6EC6F0">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gobez Kids">
+<style>@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(../fonts/andika-400.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url(../fonts/andika-700.woff2) format("woff2")}
+@font-face{font-family:"Fidel";font-weight:400;font-display:swap;src:url(../fonts/fidel-400.woff2) format("woff2")}
+@font-face{font-family:"Fidel";font-weight:700;font-display:swap;src:url(../fonts/fidel-700.woff2) format("woff2")}
+:root{--sky:#BFE6FA;--sky2:#6EC6F0;--sky3:#2D8FC4;--sun:#FFD54A;--sun2:#F5B700;--leaf:#5DBB63;--leaf2:#2E8B3E;--ink:#1F3A4D;--muted:#4F6577;
+ --bg:#EAF7FE;--surface:#FFFFFF;--line:#CFE6F3;--red:#E0533D;--r:24px;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika","Fidel",system-ui,sans-serif;font-size:19px;line-height:1.45;min-height:100vh;display:flex;flex-direction:column}
+:lang(am) body,body:lang(am){font-family:"Fidel","Andika",system-ui,sans-serif}
+.fidel{font-family:"Fidel",system-ui,sans-serif}.latin{font-family:"Andika",system-ui,sans-serif}
+button{font:inherit;color:inherit}
+a{color:var(--sky3)}
+[hidden]{display:none!important}
+/* the Ethiopian pattern border (ጥበብ) */
+.tibeb{height:18px;flex:none;background-color:var(--leaf2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='18'%3E%3Crect width='28' height='3' fill='%232D8FC4'/%3E%3Crect y='15' width='28' height='3' fill='%232D8FC4'/%3E%3Cpath d='M14 4.5l4.5 4.5-4.5 4.5-4.5-4.5z' fill='%23FFD54A'/%3E%3Cpath d='M0 4.5l4.5 4.5L0 13.5zM28 4.5l-4.5 4.5 4.5 4.5z' fill='%23FFD54A'/%3E%3Ccircle cx='14' cy='9' r='1.4' fill='%23E0533D'/%3E%3C/svg%3E");background-size:28px 18px}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));flex:1}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top .grow{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 22px;border-radius:999px;border:3px solid transparent;background:var(--surface);color:var(--ink);font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 rgba(31,58,77,.15);transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(31,58,77,.15)}
+.btn:focus-visible,.tile:focus-visible,.pick:focus-visible{outline:4px solid var(--sun2);outline-offset:3px}
+.btn.go{background:var(--leaf2);color:#fff}.btn.sun{background:var(--sun);color:var(--ink)}.btn.sky{background:var(--sky3);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line);box-shadow:none}.btn.sm{min-height:46px;padding:6px 16px;font-size:.95rem}
+.btn:disabled{opacity:.45;cursor:default}
+.langb{min-width:96px}
+.panel{background:var(--surface);border-radius:var(--r);padding:18px;box-shadow:0 4px 0 rgba(31,58,77,.08);border:2px solid var(--line)}
+.stack{display:flex;flex-direction:column;gap:12px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1,h2,h3{margin:0;line-height:1.2}
+.muted{color:var(--muted)}.small{font-size:.9rem}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg button{min-height:56px;padding:8px 18px;border-radius:18px;border:3px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--leaf2);background:#E4F6E6}
+.stars{display:inline-flex;align-items:center;gap:4px;font-weight:700;background:#FFF6D6;border-radius:999px;padding:4px 12px;border:2px solid var(--sun)}
+.pic{display:block;width:100%;height:100%}
+.voice{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);background:var(--surface);border:2px dashed var(--sky2);border-radius:999px;padding:6px 14px}
+/* coach (practice round) */
+.coach{position:sticky;bottom:8px;z-index:45;margin-top:14px;background:var(--surface);border:3px solid var(--sun2);border-left-width:12px;border-radius:var(--r);padding:12px 16px;box-shadow:0 8px 22px rgba(31,58,77,.22);display:flex;flex-direction:column;gap:8px}
+.coach .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.coach p{margin:0;font-size:1.15rem}
+.glow{outline:5px solid var(--sun2)!important;outline-offset:4px;animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{from{outline-color:var(--sun2)}to{outline-color:rgba(245,183,0,.2)}}
+/* celebration */
+.party{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(31,58,77,.45)}
+.party .bx{background:var(--surface);border-radius:28px;padding:24px;max-width:440px;width:100%;text-align:center;border:4px solid var(--sun);display:flex;flex-direction:column;gap:14px;align-items:center}
+.party .big{font-size:2.6rem;font-weight:700;color:var(--leaf2)}
+.rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;border-top:2px dashed var(--line);padding-top:12px;width:100%}
+.rate button{width:64px;height:56px;border-radius:18px;border:3px solid var(--line);background:#fff;font-size:1.8rem;cursor:pointer}
+.rate button:active{transform:scale(.95)}
+.party .star{width:96px;height:96px;animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.2) rotate(-30deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:4px;z-index:49;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.msg{min-height:1.6em;font-weight:700;font-size:1.15rem;text-align:center}
+.msg.yay{color:var(--leaf2)}
+.nextwrap{display:flex;justify-content:center;margin:8px 0}.nextbtn{min-width:200px;font-size:1.25rem;min-height:62px}.msg.hmm{color:var(--sky3)}
+.foot{font-size:.9rem;color:var(--muted);text-align:center;padding:6px 16px 14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* shared game pieces: level list, progress dots, answer buttons */
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.levels button{min-height:84px;border-radius:20px;border:3px solid var(--line);background:var(--surface);text-align:left;padding:12px 16px;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:0 3px 0 rgba(31,58,77,.1)}
+.levels button b{font-size:1.15rem}.levels button span{color:var(--muted);font-size:.9rem}
+.levels button[aria-pressed="true"]{border-color:var(--leaf2);background:#E4F6E6}
+.prog{display:flex;gap:8px;justify-content:center;margin:4px 0 10px}
+.prog i{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--line);display:block}.prog i.on{background:var(--sun);border-color:var(--sun2)}
+.q{font-size:1.3rem;font-weight:700;text-align:center;min-height:1.6em;margin:2px 0 10px}
+.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.choice{min-width:84px;min-height:84px;padding:6px 14px;border-radius:22px;border:0;background:var(--sun);font-size:2.2rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 var(--sun2);color:var(--ink)}
+.choice:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sun2)}
+.choice.used{visibility:hidden}.choice.no{opacity:.4}.choice.ok{background:var(--leaf);box-shadow:0 5px 0 var(--leaf2);color:#fff}
+@media (max-width:420px){.choice{min-width:70px;min-height:70px;font-size:1.9rem}}
+
+.vis{max-width:640px;margin:0 auto;background:var(--surface);border-radius:var(--r);border:3px solid var(--line);padding:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;box-shadow:0 4px 0 rgba(31,58,77,.08);min-height:120px}
+.pi{display:inline-block;width:56px;height:56px;vertical-align:middle}.pi svg{width:100%;height:100%;display:block}
+.pi.big{width:min(150px,38vw);height:min(150px,38vw)}.pi.md{width:84px;height:84px}.pi.sm{width:40px;height:40px}
+.choice.opt{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:1.35rem;line-height:1.15;padding:8px 14px;min-width:96px}
+.choice.opt .pi{width:58px;height:58px}.choice.opt small{font-size:.95rem;font-weight:700}
+.choices.txt .choice.opt{font-size:1.25rem;min-width:120px}
+.choices.num .choice.opt{font-size:2rem;min-width:84px}
+.tapk{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tapk.ok{outline:5px solid var(--leaf2);outline-offset:3px;border-radius:12px}
+.tapk.no{opacity:.45}
+.note{text-align:center;color:var(--leaf2);font-weight:700;min-height:1.3em;margin-top:6px}
+.slot{display:inline-grid;place-items:center;min-width:64px;min-height:64px;border:3px dashed var(--sky2);border-radius:16px;background:#F4FBFF;padding:4px 8px;font-weight:700}
+.slot.f{border-style:solid;border-color:var(--leaf2);background:#E4F6E6}
+.slot .pi{width:48px;height:48px}
+
+.tfs{flex-basis:100%;text-align:center;font-size:1.45rem;font-weight:800;line-height:1.35;padding:4px 8px}
+.choices.tf .choice.opt{min-width:130px}.tfm{font-size:2rem;line-height:1}
+.steps{display:grid;gap:8px;width:100%}
+.steps .slot{width:100%;min-height:92px;flex-direction:column;display:flex;align-items:center;justify-content:center;padding:4px 2px;font-size:.9rem}
+.steps .slot small{font-size:.8rem;line-height:1.1;text-align:center}
+.steps .n{font-weight:700;color:var(--muted);text-align:center}
+.bignum{font-size:2rem;font-weight:800}
+.choice.opt small{max-width:170px}
+.m46big{flex-basis:100%;text-align:center;font-size:clamp(2rem,9vw,3rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.m46big .hl{color:#E0533D;text-decoration:underline;text-decoration-thickness:4px}
+.m46big .box{display:inline-block;min-width:1.3em;border:3px dashed var(--sky2);border-radius:12px;color:var(--sky3);padding:0 .2em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em;font-weight:800}
+.fr b{padding:0 .15em .08em;border-bottom:3px solid currentColor}.fr i{font-style:normal;padding-top:.08em}
+.wp{flex-basis:100%;display:flex;gap:12px;align-items:center;text-align:left;font-size:1.25rem;font-weight:700;line-height:1.45}
+.wp .pi{width:64px;height:64px;flex:none}
+.colsum{display:inline-block;text-align:right;font-size:clamp(1.8rem,8vw,2.6rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}
+.colsum .ln{border-top:4px solid #1F3A4D;margin-top:4px}.colsum .qm{color:var(--sky3)}
+.choices.num .choice.opt .fr{font-size:1.6rem}
+.svgvis{width:min(420px,88vw);height:auto;display:block;margin:0 auto}
+
+.g7q{font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;text-align:center;line-height:1.5}
+.g7set{font-family:"Andika",system-ui,sans-serif;font-size:clamp(1.2rem,4.6vw,1.6rem);font-weight:700;text-align:center;line-height:1.7}
+.choices.txt .choice.opt{font-family:"Andika",system-ui,sans-serif}
+.g7tab{border-collapse:collapse;margin:0 auto;font-size:1.15rem}.g7tab td,.g7tab th{border:2px solid var(--line);padding:6px 14px;text-align:center}.g7tab th{background:#EAF6FD}
+</style>
+<script src="../analytics-config.js"></script><script src="../telemetry.js"></script>
+</head>
+<body>
+<div class="tibeb" aria-hidden="true"></div>
+<main class="wrap">
+ <div class="top">
+  <a class="btn ghost sm" href="../index.html">← <span data-t="home"></span></a>
+  <h1 class="grow" style="font-size:clamp(1.15rem,4.6vw,1.5rem);flex:1 1 120px" data-t="title"></h1>
+  <span class="stars" id="starCount" aria-live="polite"></span>
+  <button class="btn ghost sm langb" type="button" data-lang data-t="lang"></button>
+ </div>
+ <section id="v-setup" class="panel stack">
+  <h2 data-t="chooseLvl"></h2>
+  <div class="levels" id="levels"></div>
+  <div class="row"><button class="btn go" type="button" id="startBtn" data-t="start"></button><button class="btn ghost" type="button" id="tutBtn" data-t="practice"></button></div>
+  <p class="muted small" data-t="howTo"></p>
+  <span class="voice">🔈 <span data-t="voice"></span></span>
+ </section>
+ <section id="v-play" hidden>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <div class="q" id="q" aria-live="polite"></div>
+
+  <div class="vis" id="vis"></div>
+  <div class="choices" id="choices"></div>
+  <div class="note" id="note"></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><span id="extraBtns" class="row"></span><button class="btn ghost sm" type="button" id="backBtn" data-t="newLvl"></button></div>
+ </section>
+</main>
+<div class="tibeb" aria-hidden="true"></div>
+<script>/* Gobez Kids — shared helpers: language, storage, stars, celebration, practice coach, anonymous counting. */
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem("gk."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("gk."+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const COMMON_T={
+ en:{lang:"አማርኛ",home:"Home",playAgain:"Play again",next:"Next",skip:"Skip practice",practice:"Practice round",gotIt:"Let's play!",
+  voice:"Voices coming soon",rateQ:"Did you like this game?",rateThanks:"Thank you!",starEarned:"You earned a star!",yay:["Great job!","Well done!","You did it!","Super!","Gobez!"],tryAgain:"Try again — you can do it!",
+  coachTitle:"Practice round",soon:"Coming soon",grade:"Grade",nextQ:"Next →"},
+ am:{lang:"English",home:"መነሻ",playAgain:"እንደገና ተጫወቱ",next:"ቀጥል",skip:"ልምምዱን ዝለሉ",practice:"የልምምድ ዙር",gotIt:"እንጫወት!",
+  voice:"ድምፅ በቅርቡ",rateQ:"ጨዋታውን ወደዳችሁት?",rateThanks:"እናመሰግናለን!",starEarned:"ኮከብ አገኛችሁ!",yay:["ጎበዝ!","በጣም ጥሩ!","አደረጋችሁት!","ጎበዝ ልጆች!","ዋው!"],tryAgain:"እንደገና ሞክሩ፤ ትችላላችሁ!",
+  coachTitle:"የልምምድ ዙር",soon:"በቅርቡ",grade:"ክፍል",nextQ:"ቀጣይ →"}};
+let LANG=LS.get("lang",null)||((navigator.language||"").toLowerCase().indexOf("am")===0?"am":"en");
+let PAGE_T={en:{},am:{}};
+const t=k=>{const d=PAGE_T[LANG][k]!==undefined?PAGE_T[LANG][k]:COMMON_T[LANG][k];return d===undefined?k:d};
+const yay=()=>{const a=t("yay");return a[Math.floor(Math.random()*a.length)]};
+const onLang=[];
+function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});
+ document.querySelectorAll("[data-tt]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.tt)));if(PAGE_T[LANG].pageTitle)document.title=PAGE_T[LANG].pageTitle;onLang.forEach(f=>f())}
+function setLang(l){LANG=l;LS.set("lang",l);applyLang()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b)setLang(LANG==="am"?"en":"am")});
+/* stars: one per finished board or round, kept per game and level */
+const stars={get(g,l){const s=LS.get("stars",{});return l==null?Object.keys(s).filter(k=>k.split(".")[0]===g).reduce((a,k)=>a+s[k],0):(s[g+"."+l]||0)},
+ add(g,l){const s=LS.get("stars",{});s[g+"."+l]=(s[g+"."+l]||0)+1;LS.set("stars",s)},
+ total(){const s=LS.get("stars",{});return Object.values(s).reduce((a,b)=>a+b,0)}};
+const STAR_SVG='<svg viewBox="0 0 36 36" class="star" aria-hidden="true"><path fill="#FFAC33" d="M27.287 34.627c-.404 0-.806-.124-1.152-.371L18 28.422l-8.135 5.834a1.97 1.97 0 0 1-2.312-.008 1.971 1.971 0 0 1-.721-2.194l3.034-9.792-8.062-5.681a1.98 1.98 0 0 1-.708-2.203 1.978 1.978 0 0 1 1.866-1.363L12.947 13l3.179-9.549a1.976 1.976 0 0 1 3.749 0L23 13l10.036.015a1.975 1.975 0 0 1 1.159 3.566l-8.062 5.681 3.034 9.792a1.97 1.97 0 0 1-.72 2.194 1.957 1.957 0 0 1-1.16.379z"/></svg>';
+/* celebration with a star */
+function party(title,sub,buttons){const old=$("party");if(old)old.remove();const p=document.createElement("div");p.className="party";p.id="party";p.setAttribute("role","dialog");p.setAttribute("aria-modal","true");
+ p.innerHTML='<div class="bx">'+STAR_SVG+'<div class="big"></div><div class="muted sub"></div><div class="row" style="justify-content:center"></div></div>';
+ p.querySelector(".big").textContent=title;p.querySelector(".sub").textContent=sub||"";const row=p.querySelector(".row");
+ buttons.forEach(([label,cls,fn])=>{const b=document.createElement("button");b.type="button";b.className="btn "+cls;b.textContent=label;b.onclick=()=>{p.remove();fn()};row.appendChild(b)});
+ rateRow(p.querySelector(".bx"));document.body.appendChild(p);row.firstChild&&row.firstChild.focus();confetti()}
+/* 👍 / 👎 after a finished round, at most once per game per day; sent only as an anonymous count */
+function rateRow(box){const parts=location.pathname.split("/").filter(Boolean);if(parts.length&&/\.html$/.test(parts[parts.length-1]))parts.pop();const game=parts.pop()||"home";
+ const key="rated."+game+"."+new Date().toISOString().slice(0,10);if(LS.get(key,false))return;
+ const r=document.createElement("div");r.className="rate";r.innerHTML='<span></span><button type="button" data-v="like" aria-label="Like">👍</button><button type="button" data-v="dislike" aria-label="Dislike">👎</button>';
+ r.firstChild.textContent=t("rateQ");r.querySelectorAll("button").forEach(b=>b.onclick=()=>{LS.set(key,true);track("rating",{game,value:b.dataset.v});r.innerHTML="";const s=document.createElement("b");s.textContent=t("rateThanks");r.appendChild(s)});box.appendChild(r)}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const cols=["#FFD54A","#5DBB63","#6EC6F0","#E0533D","#F5B700"];
+ for(let i=0;i<40;i++){const c=document.createElement("div");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%cols.length];c.style.animationDuration=(1.6+Math.random()*1.6)+"s";c.style.animationDelay=(Math.random()*.4)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
+/* the practice-round coach: a box with text, optional buttons, and a glow on the thing to tap */
+const coach={el:null,
+ show(text,opts={}){let c=this.el;if(!c){c=document.createElement("div");c.className="coach";c.id="coach";c.innerHTML='<div class="ch"><b></b><button type="button" class="btn ghost sm skip"></button></div><p aria-live="polite"></p><div class="row btns"></div>';
+   (opts.parent||document.querySelector(".wrap")).appendChild(c);this.el=c}
+  c.querySelector("b").textContent=t("coachTitle");const sk=c.querySelector(".skip");sk.textContent=t("skip");sk.hidden=!opts.onSkip;sk.onclick=()=>opts.onSkip&&opts.onSkip();
+  c.querySelector("p").textContent=text;const row=c.querySelector(".btns");row.innerHTML="";
+  (opts.buttons||[]).forEach(([label,cls,fn])=>{const b=document.createElement("button");b.type="button";b.className="btn "+cls;b.textContent=label;b.onclick=fn;row.appendChild(b)});row.hidden=!(opts.buttons||[]).length},
+ glow(els){document.querySelectorAll(".glow").forEach(e=>e.classList.remove("glow"));(els||[]).forEach(e=>e&&e.classList.add("glow"));
+  const f=(els||[]).find(Boolean);if(f&&this.el){requestAnimationFrame(()=>{const r=f.getBoundingClientRect(),c=this.el.getBoundingClientRect();if(r.bottom>c.top-8||r.top<0)window.scrollBy({top:r.bottom-(c.top-24),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}},
+ hide(){this.glow([]);if(this.el){this.el.remove();this.el=null}}};
+/* the Next button: after a right answer the screen waits until the child is ready */
+function showNext(cb){let w=$("nextWrap");if(!w){w=document.createElement("div");w.id="nextWrap";w.className="nextwrap";const m=$("msg");m.parentNode.insertBefore(w,m.nextSibling)}
+ w.innerHTML="";const b=document.createElement("button");b.type="button";b.className="btn go nextbtn";b.id="nextBtn";b.textContent=t("nextQ");b.onclick=()=>{w.innerHTML="";cb()};w.appendChild(b);
+ requestAnimationFrame(()=>{const r=b.getBoundingClientRect();if(r.bottom>innerHeight-8)b.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}
+function clearNext(){const w=$("nextWrap");if(w)w.innerHTML=""}
+onLang.push(()=>{const b=$("nextBtn");if(b)b.textContent=t("nextQ")});
+/* anonymous counting (only if the site has an analytics ID; never names or anything typed) */
+const track=(name,data)=>{try{if(window.gamesTrack)window.gamesTrack(name,Object.assign({lang:LANG},data||{}))}catch(e){}};
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{})}
+
+/* Shared round flow for the level-based games: level list, 5 questions per round, star, practice round. */
+function makeGame(o){/* o: {key, nQ, renderQ(), onLang()} */
+ const G={lvl:LS.get(o.key+".lvl",0),qi:0,tut:null,timers:[]};
+ G.later=(ms,f)=>G.timers.push(setTimeout(f,ms));
+ G.say=(s,cls)=>{const m=$("msg");m.textContent=s||"";m.className="msg "+(cls||"")};
+ G.prog=()=>{const p=$("prog");p.innerHTML="";for(let i=0;i<(o.nQ||5);i++){const e=document.createElement("i");if(i<G.qi)e.className="on";p.appendChild(e)}p.hidden=!!G.tut};
+ G.renderSetup=()=>{$("starCount").innerHTML="⭐ "+stars.get(o.key);const box=$("levels");box.innerHTML="";const L=t("levels");if(G.lvl>=L.length)G.lvl=0;
+  L.forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(i===G.lvl));b.innerHTML="<b></b><span></span>";
+   b.firstChild.textContent=(i+1)+". "+l[0]+(stars.get(o.key,i)?"  ⭐"+stars.get(o.key,i):"");b.lastChild.textContent=l[1];b.onclick=()=>{G.lvl=i;LS.set(o.key+".lvl",i);G.renderSetup()};box.appendChild(b)})};
+ G.show=v=>{clearNext();G.timers.forEach(clearTimeout);G.timers=[];$("v-setup").hidden=v!=="setup";$("v-play").hidden=v!=="play";if(v==="setup"){coach.hide();G.tut=null;G.renderSetup()}window.scrollTo(0,0)};
+ G.right=()=>{G.say(yay(),"yay");if(G.tut){coach.glow([]);coach.show(t("tutDone"),{buttons:[[t("gotIt"),"go",()=>G.tut.end("done")]]});return}
+  G.qi++;G.prog();showNext(()=>{if(G.qi>=(o.nQ||5))G.finish();else o.renderQ()})};
+ G.finish=()=>{stars.add(o.key,G.lvl);$("starCount").innerHTML="⭐ "+stars.get(o.key);track("board-done",{game:o.key,level:G.lvl+1});
+  party(t("roundDone"),t("starEarned"),[[t("playAgain"),"go",G.start],[t("newLvl"),"ghost",()=>G.show("setup")]])};
+ G.start=()=>{coach.hide();G.tut=null;G.qi=0;G.show("play");G.prog();o.renderQ();track("game-start",{game:o.key,level:G.lvl+1})};
+ G.startTut=()=>{G.qi=0;G.show("play");G.tut={stage:0,end:how=>{LS.set(o.key+"Tut",true);track("practice-end",{game:o.key,how});G.start()}};G.prog();track("practice-start",{game:o.key});o.renderQ();o.tutStart&&o.tutStart()};
+ G.coach=(k,glow)=>{coach.show(typeof k==="function"?k():t(k),{onSkip:()=>G.tut&&G.tut.end("skip")});coach.glow(glow||[])};
+ $("startBtn").onclick=()=>{if(!LS.get(o.key+"Tut",false))G.startTut();else G.start()};
+ $("tutBtn").onclick=G.startTut;$("backBtn").onclick=()=>G.show("setup");
+ onLang.push(()=>{G.renderSetup();if(!$("v-play").hidden&&o.onLang)o.onLang();if(G.tut&&coach.el){coach.el.querySelector("b").textContent=t("coachTitle");coach.el.querySelector(".skip").textContent=t("skip")}});
+ return G}
+</script>
+<script>
+const CFG={},PICS={"2b55": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#DD2E44\" d=\"M18 0C8.059 0 0 8.059 0 18s8.059 18 18 18 18-8.059 18-18S27.941 0 18 0zm0 30c-6.627 0-12-5.373-12-12S11.373 6 18 6s12 5.373 12 12-5.373 12-12 12z\"/></svg>", "2705": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#77B255\" d=\"M36 32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v28z\"/><path fill=\"#FFF\" d=\"M29.28 6.362a2.502 2.502 0 0 0-3.458.736L14.936 23.877l-5.029-4.65a2.5 2.5 0 1 0-3.394 3.671l7.209 6.666c.48.445 1.09.665 1.696.665.673 0 1.534-.282 2.099-1.139.332-.506 12.5-19.27 12.5-19.27a2.5 2.5 0 0 0-.737-3.458z\"/></svg>", "26a0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#FFCC4D\" d=\"M2.653 35C.811 35-.001 33.662.847 32.027L16.456 1.972c.849-1.635 2.238-1.635 3.087 0l15.609 30.056c.85 1.634.037 2.972-1.805 2.972H2.653z\"/><path fill=\"#231F20\" d=\"M15.583 28.953a2.421 2.421 0 0 1 2.419-2.418 2.421 2.421 0 0 1 2.418 2.418 2.422 2.422 0 0 1-2.418 2.419 2.422 2.422 0 0 1-2.419-2.419zm.186-18.293c0-1.302.961-2.108 2.232-2.108 1.241 0 2.233.837 2.233 2.108v11.938c0 1.271-.992 2.108-2.233 2.108-1.271 0-2.232-.807-2.232-2.108V10.66z\"/></svg>", "1f4d0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#FFCC4D\" d=\"M35.106 33.172 2.828.894C1.273-.662 0-.135 0 2.065V32c0 2.2 1.8 4 4 4h29.935c2.2 0 2.727-1.272 1.171-2.828zM16.967 28H10c-1.1 0-2-.9-2-2v-6.968c0-1.1.637-1.363 1.414-.586l8.139 8.14c.777.777.513 1.414-.586 1.414z\"/></svg>", "1f53a": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#E75A70\" d=\"M19.146 7.639c-.63-.901-1.637-.884-2.236.038L6.09 24.323C5.491 25.245 5.9 26 7 26h23c1.1 0 1.483-.737.854-1.639L19.146 7.639z\"/></svg>", "1f321": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#CCD6DD\" d=\"M33.536 2.464a5 5 0 0 0-7.071 0l-1.197 1.199 2.842 2.843a.999.999 0 1 1-1.414 1.414l-2.841-2.842-2.11 2.112 2.841 2.84a.999.999 0 1 1-1.414 1.414l-2.84-2.839-2.12 2.122 2.837 2.838a.999.999 0 1 1-1.414 1.414l-2.837-2.837-2.12 2.123 2.836 2.836a.999.999 0 1 1-1.414 1.414l-2.835-2.835-2.12 2.123 2.833 2.833a.999.999 0 1 1-1.414 1.414l-2.833-2.832-1.781 1.785A6.998 6.998 0 0 0 1 28a6.998 6.998 0 0 0 13.995.1L33.536 9.536a5.002 5.002 0 0 0 0-7.072z\"/><path fill=\"#DD2E44\" d=\"M30.938 5.091a2 2 0 0 0-2.828 0L9.045 24.156c-1.338-.362-2.823-.035-3.873 1.015a4 4 0 0 0 5.657 5.657A3.984 3.984 0 0 0 11.858 27l19.08-19.08a2 2 0 0 0 0-2.829z\"/><path fill=\"#292F33\" d=\"M13.272 22.343a.999.999 0 0 0 .707-1.707l-2.833-2.833-1.413 1.415 2.833 2.832c.194.195.45.293.706.293zm3.536-3.535a.999.999 0 0 0 .707-1.707l-2.836-2.836-1.413 1.415 2.835 2.835a.997.997 0 0 0 .707.293zm3.535-3.536a.999.999 0 0 0 .707-1.707l-2.837-2.838-1.413 1.415 2.837 2.837c.194.195.45.293.706.293zm3.536-3.536a.999.999 0 0 0 .707-1.707l-2.841-2.84-1.413 1.415 2.84 2.839a.993.993 0 0 0 .707.293zm3.523-3.523a.999.999 0 0 0 .707-1.707l-2.842-2.843-1.413 1.415 2.841 2.842a.999.999 0 0 0 .707.293z\"/></svg>"};
+const COMMON_GAME_T={en:{chooseLvl:"Choose a level",start:"Start",newLvl:"Change level"},am:{chooseLvl:"ደረጃ ምረጡ",start:"ጀምሩ",newLvl:"ደረጃ ቀይሩ"}};
+
+/* Grade 8 mathematics, one unit per game (generated from g8.template.html). Questions are in English (English-first for Grades 7–12);
+   lessons explain in English with Amharic help. Every answer has a worked explanation in the note. */
+const TX={"title": ["Lines and angles in a circle", "በክብ ውስጥ ያሉ መስመሮችና ማዕዘኖች"], "howTo": ["Grade 8 · Learn each idea in the lesson first, then practise. Every answer comes with a worked explanation. The last level is a unit check that mixes everything.", "8ኛ ክፍል · መጀመሪያ እያንዳንዱን ሐሳብ በትምህርቱ ተማሩ፣ ከዚያ ተለማመዱ። እያንዳንዱ መልስ የአሠራር ማብራሪያ አለው። የመጨረሻው ደረጃ ሁሉንም የሚያቀላቅል የምዕራፍ ማጠቃለያ ፈተና ነው።"], "tut1": ["Practice round: read the question, then tap the glowing answer.", "የልምምድ ዙር፦ ጥያቄውን አንብቡ፤ ከዚያ የሚያበራውን መልስ ንኩ።"], "tutDone": ["Well done! You're ready.", "ጎበዝ! ዝግጁ ናችሁ።"], "l0": ["Parts of a circle", "የክብ ክፍሎች"], "l1": ["Angle at the centre", "በመሃል ያለ ማዕዘን"], "l2": ["Angle in a semicircle", "በግማሽ ክብ ውስጥ ያለ ማዕዘን"], "l3": ["Tangents", "ታንጀንቶች"], "l4": ["Unit check", "የምዕራፍ ማጠቃለያ"]};
+/* Grades 4–6 helpers. TX = {key:[en, am]} from r8_data (family-checked lines). */
+const T=(k,o)=>{let s=(TX[k]||[k,k])[LANG==="am"?1:0];for(const x in o||{})s=s.split("{"+x+"}").join(o[x]);return s};
+const N=n=>Number(n).toLocaleString("en-US");
+/* three different answers including the right one, as strings */
+function three(ans,cands){const s=[String(ans)];for(const c of shuffle(cands.map(String))){if(s.length>=3)break;if(!s.includes(c)&&c!=="NaN"&&!c.startsWith("-"))s.push(c)}
+ let k=1;while(s.length<3){const c=String(+ans+k*(+ans>20?10:1));if(!s.includes(c))s.push(c);k++}return shuffle(s)}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const FR=(n,d)=>'<span class="fr"><b>'+n+'</b><i>'+d+'</i></span>';
+const frTxt=s=>{const [n,d]=String(s).split("/");return d?FR(n,d):esc(s)};
+function page46(titleEn,titleAm,grades,round){const lv=grades.map((g,i)=>[TX["l"+i][0],"Grade "+g]),lva=grades.map((g,i)=>[TX["l"+i][1],g.split("–").map(x=>x+"ኛ").join("–")+" ክፍል"]);
+ return{en:Object.assign({},COMMON_GAME_T.en,{pageTitle:titleEn+" · Gobez Kids",title:titleEn,howTo:TX.howTo[0],levels:lv,tutDone:TX.tutDone[0],roundDone:round||"Great work!"}),
+  am:Object.assign({},COMMON_GAME_T.am,{pageTitle:titleAm+" · ጎበዝ ልጆች",title:titleAm,howTo:TX.howTo[1],levels:lva,tutDone:TX.tutDone[1],roundDone:"ጎበዝ!"})}}
+const big=s=>'<div class="m46big">'+s+'</div>';
+
+/* GAME key:"g8circ" */
+const UNIT="g8circ";
+const fmt=a=>a.length?"{"+a.join(", ")+"}":"∅";
+const neg=n=>n<0?"−"+(-n):String(n);
+const par=n=>n<0?"("+neg(n)+")":String(n);
+const r2=x=>String(Math.round(x*100)/100);
+function opts4(ans,c){ans=String(ans);const s=[ans];for(const x of shuffle(c.map(String)))if(s.length<4&&!s.includes(x)&&x!=="NaN"&&x!=="")s.push(x);
+ if(!isNaN(+ans.replace("−","-"))){let k=1;while(s.length<4){const v=neg(+ans.replace("−","-")+k);if(!s.includes(v))s.push(v);k=k>0?-k:-k+1}}return shuffle(s)}
+const Q=(q,vis,ans,c,note,cls)=>({q,vis,ans:String(ans),opts:opts4(ans,c),note,cls:cls||"txt"});
+const svgW=(w,h,inner)=>'<svg class="svgvis" viewBox="0 0 '+w+' '+h+'" aria-hidden="true" style="max-width:420px">'+inner+'</svg>';
+const T_=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+((o&&o.fs)||17)+'" font-weight="800" fill="'+((o&&o.c)||"#1F3A4D")+'">'+s+'</text>';
+function venn(l,m,r,out){return svgW(360,210,'<rect x="6" y="6" width="348" height="198" rx="14" fill="#F7FBFE" stroke="#9DB3C4" stroke-width="2"/>'+T_(24,30,"U")+
+ '<circle cx="140" cy="108" r="78" fill="#6EC6F0" fill-opacity=".35" stroke="#2E86C1" stroke-width="3"/><circle cx="220" cy="108" r="78" fill="#F5B700" fill-opacity=".35" stroke="#C98A00" stroke-width="3"/>'+
+ T_(92,40,"A")+T_(268,40,"B")+T_(105,114,l,{fs:22})+T_(180,114,m,{fs:22})+T_(255,114,r,{fs:22})+(out!=null?T_(330,190,out,{fs:20}):""))}
+function nline(lo,hi,marks,ineq){const x=v=>30+(v-lo)/(hi-lo)*300;let s='<line x1="20" x2="340" y1="50" y2="50" stroke="#1F3A4D" stroke-width="3"/>';
+ for(let v=lo;v<=hi;v++)s+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="43" y2="57" stroke="#1F3A4D" stroke-width="2"/>'+T_(x(v),80,neg(v),{fs:14});
+ if(ineq){const [k,op]=ineq,right=op===">"||op==="≥",cl=op==="≤"||op==="≥";s+='<line x1="'+x(k)+'" x2="'+(right?342:18)+'" y1="50" y2="50" stroke="#E0533D" stroke-width="7"/><path d="'+(right?'M342 50l-12-9v18z':'M18 50l12-9v18z')+'" fill="#E0533D"/><circle cx="'+x(k)+'" cy="50" r="8" fill="'+(cl?"#E0533D":"#fff")+'" stroke="#E0533D" stroke-width="3"/>'}
+ (marks||[]).forEach(v=>s+='<circle cx="'+x(v)+'" cy="50" r="7" fill="#E0533D"/>');return svgW(360,95,s)}
+function rectS(w,h,lw,lh){return svgW(360,220,'<rect x="30" y="30" width="220" height="140" fill="#EAF6FD" stroke="#2E86C1" stroke-width="3"/>'+T_(140,196,lw)+'<text x="262" y="106" font-size="17" font-weight="800" fill="#1F3A4D">'+lh+'</text>')}
+function triS(b,h){return svgW(360,220,'<path d="M50 180H310L210 40Z" fill="#FFF3C9" stroke="#C98A00" stroke-width="3"/><line x1="210" x2="210" y1="40" y2="180" stroke="#E0533D" stroke-width="2" stroke-dasharray="6 5"/><path d="M210 168h12v12" fill="none" stroke="#E0533D" stroke-width="2"/>'+T_(180,204,b)+T_(236,118,h,{c:"#E0533D"}))}
+function paraS(b,h){return svgW(360,220,'<path d="M60 180H260L320 40H120Z" fill="#E8F5E1" stroke="#5C913B" stroke-width="3"/><line x1="120" x2="120" y1="40" y2="180" stroke="#E0533D" stroke-width="2" stroke-dasharray="6 5"/>'+T_(160,204,b)+T_(96,118,h,{c:"#E0533D"}))}
+function trapS(a,b,h){return svgW(360,220,'<path d="M40 180H320L250 50H110Z" fill="#F5ECFB" stroke="#9B59B6" stroke-width="3"/><line x1="110" x2="110" y1="50" y2="180" stroke="#E0533D" stroke-width="2" stroke-dasharray="6 5"/>'+T_(180,40,a)+T_(180,204,b)+T_(90,122,h,{c:"#E0533D"}))}
+function circS(lab,dia){return svgW(360,220,'<circle cx="180" cy="110" r="90" fill="#EAF6FD" stroke="#2E86C1" stroke-width="3"/><circle cx="180" cy="110" r="4" fill="#1F3A4D"/>'+(dia?'<line x1="90" x2="270" y1="110" y2="110" stroke="#E0533D" stroke-width="3"/>':'<line x1="180" x2="270" y1="110" y2="110" stroke="#E0533D" stroke-width="3"/>')+T_(dia?180:225,100,lab,{c:"#E0533D"}))}
+function lS(a,b,c,d){/* L-shape: full width a, full height b, cut-out c x d from the top right */
+ const W=240,H=160,sx=W/a,sy=H/b,cw=c*sx,ch=d*sy;return svgW(360,230,'<path d="M60 30H'+(60+W-cw)+'V'+(30+ch)+'H'+(60+W)+'V'+(30+H)+'H60Z" fill="#FFF3C9" stroke="#C98A00" stroke-width="3"/>'+
+ T_(180,214,a+" cm")+T_(34,114,b+" cm")+T_(60+W-cw/2,30+ch-8,c+" cm",{fs:14})+T_(60+W+22,30+ch/2+5,d+" cm",{fs:14}))}
+function triLab(labs){/* labs: {s:[3 side labels or ""], a:[3 angle labels or ""]} for triangle A(left) B(right) C(top) */
+ const P=[[50,180],[300,180],[200,45]];let s='<path d="M50 180H300L200 45Z" fill="#E8F5E1" stroke="#5C913B" stroke-width="3"/>';
+ const mid=[[175,200],[262,108],[112,104]];labs.s.forEach((v,i)=>{if(v)s+=T_(mid[i][0],mid[i][1],v,{fs:16})});
+ const ap=[[82,170],[270,170],[200,78]];labs.a.forEach((v,i)=>{if(v)s+=T_(ap[i][0],ap[i][1],v,{fs:15,c:"#E0533D"})});
+ return s}
+function twoTri(labs){return svgW(360,230,'<g transform="scale(.5) translate(0 20)">'+triLab(labs)+'</g><g transform="translate(180 0) scale(.5) translate(0 20)">'+triLab(labs)+'</g>')}
+function bars(cats,vals){const mx=Math.max(...vals),top=Math.ceil(mx/5)*5;let s='';for(let v=0;v<=top;v+=5){const y=180-v/top*150;s+='<line x1="44" x2="350" y1="'+y+'" y2="'+y+'" stroke="#E3ECF2"/>'+'<text x="38" y="'+(y+5)+'" text-anchor="end" font-size="13" fill="#5B7083">'+v+'</text>'}
+ const bw=300/cats.length;cats.forEach((c,i)=>{const x=50+i*bw+bw*.2,h=vals[i]/top*150;s+='<rect x="'+x+'" y="'+(180-h)+'" width="'+bw*.6+'" height="'+h+'" rx="4" fill="#6EC6F0"/>'+T_(x+bw*.3,200,c,{fs:13})});
+ return svgW(360,215,s+'<line x1="44" x2="350" y1="180" y2="180" stroke="#1F3A4D" stroke-width="2"/>')}
+const tab=(h1,h2,rows)=>'<table class="g7tab"><tr><th>'+h1+'</th>'+rows.map(r=>'<td>'+r[0]+'</td>').join("")+'</tr><tr><th>'+h2+'</th>'+rows.map(r=>'<td>'+r[1]+'</td>').join("")+'</tr></table>';
+const NAMES=["Selam","Abel","Hana","Dawit","Liya","Yonas","Meron","Kidus","Saron","Natnael"];
+function sortedSample(lo,hi,n){return shuffle(Array.from({length:hi-lo+1},(_,i)=>lo+i)).slice(0,n).sort((a,b)=>a-b)}
+/* ---------- Grade 8 helpers ---------- */
+const gcd8=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+function F(n,d){if(d<0){n=-n;d=-d}const g=gcd8(n,d);return{n:n/g,d:d/g}}
+const fv=f=>f.n/f.d, fs=f=>f.d===1?neg(f.n):(f.n<0?"−":"")+Math.abs(f.n)+"/"+f.d;
+const fadd=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d),fsub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d),fmul=(a,b)=>F(a.n*b.n,a.d*b.d),fdiv=(a,b)=>F(a.n*b.d,a.d*b.n);
+function QF(q,vis,ans,cands,note){/* fraction answers: wrong choices must differ in VALUE */const av=fv(ans),seen=[av],w=[];
+ for(const c of shuffle(cands))if(c.d!==0&&isFinite(fv(c))&&!seen.some(v=>Math.abs(v-fv(c))<1e-9)){seen.push(fv(c));w.push(fs(c))}
+ let k=1;while(w.length<3){const c=F(ans.n+k*1,ans.d);if(!seen.some(v=>Math.abs(v-fv(c))<1e-9)){seen.push(fv(c));w.push(fs(c))}k=k>0?-k:-k+1}
+ return Q(q,vis,fs(ans),w.slice(0,3),note)}
+const r4=x=>String(Math.round(x*10000)/10000);
+const sup={2:"²",3:"³"};
+function rtri(a,b,c,mark){/* right triangle: legs a (base), b (height), hyp c; labels may be "?" */
+ return svgW(360,230,'<path d="M60 190H300V50Z" fill="#EAF6FD" stroke="#2E86C1" stroke-width="3"/><path d="M286 190v-14h14" fill="none" stroke="#E0533D" stroke-width="2"/>'+T_(180,214,a)+T_(330,124,b)+T_(160,108,c,{c:"#E0533D"}))}
+function tri3(A,B,C,ext){/* triangle with angle labels; ext = exterior angle label at right */
+ return svgW(360,220,'<path d="M50 180H260L170 40Z" fill="#FFF3C9" stroke="#C98A00" stroke-width="3"/>'+(ext?'<line x1="260" x2="345" y1="180" y2="180" stroke="#C98A00" stroke-width="3" stroke-dasharray="7 5"/>'+T_(300,168,ext,{c:"#E0533D"}):'')+
+  T_(84,170,A)+T_(222,170,B)+T_(170,82,C))}
+function circ8(kind){/* circle parts, the asked part in red */
+ const O='<circle cx="180" cy="115" r="85" fill="#F7FBFE" stroke="#1F3A4D" stroke-width="3"/><circle cx="180" cy="115" r="4" fill="#1F3A4D"/>';
+ const R={radius:'<line x1="180" y1="115" x2="252" y2="70" stroke="#E0533D" stroke-width="5"/>',diameter:'<line x1="95" y1="115" x2="265" y2="115" stroke="#E0533D" stroke-width="5"/>',
+  chord:'<line x1="112" y1="64" x2="250" y2="165" stroke="#E0533D" stroke-width="5"/>',tangent:'<line x1="80" y1="30" x2="300" y2="30" stroke="#E0533D" stroke-width="5"/>',
+  arc:'<path d="M120 55A85 85 0 0 1 240 55" fill="none" stroke="#E0533D" stroke-width="7"/>',centre:'<circle cx="180" cy="115" r="9" fill="#E0533D"/>'};
+ return svgW(360,230,O.replace('<circle cx="180" cy="115" r="85"','<circle cx="180" cy="115" r="85"')+(kind==="tangent"?'<circle cx="180" cy="115" r="85" fill="none" stroke="#1F3A4D" stroke-width="3" transform="translate(0 0)"/>':'')+R[kind])}
+function inscr(cen,ins){/* central angle at O and inscribed angle at P on the same arc AB */
+ return svgW(360,240,'<circle cx="180" cy="125" r="95" fill="#F7FBFE" stroke="#1F3A4D" stroke-width="3"/><path d="M100 175L180 125L260 175" fill="none" stroke="#2E86C1" stroke-width="3"/><path d="M100 175L180 30L260 175" fill="none" stroke="#C98A00" stroke-width="3"/>'+
+  '<circle cx="180" cy="125" r="4" fill="#1F3A4D"/>'+T_(180,152,cen,{c:"#2E86C1"})+T_(180,64,ins,{c:"#C98A00"})+T_(88,192,"A",{fs:15})+T_(272,192,"B",{fs:15})+T_(180,22,"P",{fs:15})+T_(196,122,"O",{fs:14}))}
+function semi(a,b){return svgW(360,230,'<circle cx="180" cy="125" r="95" fill="#F7FBFE" stroke="#1F3A4D" stroke-width="3"/><path d="M85 125H275L140 39Z" fill="#E8F5E1" stroke="#5C913B" stroke-width="3"/>'+
+  T_(112,118,a,{c:"#E0533D"})+T_(250,118,b,{c:"#E0533D"})+T_(140,62,"?",{c:"#5C913B"})+'<circle cx="180" cy="125" r="4" fill="#1F3A4D"/>')}
+function tang(x){return svgW(360,220,'<circle cx="120" cy="120" r="70" fill="#F7FBFE" stroke="#1F3A4D" stroke-width="3"/><circle cx="120" cy="120" r="4" fill="#1F3A4D"/>'+
+  '<path d="M120 120L120 50L330 50Z" fill="none" stroke="#2E86C1" stroke-width="3"/><path d="M120 64h14v-14" fill="none" stroke="#E0533D" stroke-width="2"/>'+T_(300,72,x,{c:"#E0533D",fs:15})+T_(104,96,"?",{c:"#2E86C1"})+T_(108,140,"O",{fs:14})+T_(340,46,"P",{fs:14}))}
+function sim2(a,b,A,B){/* two similar rectangles */return svgW(360,200,'<rect x="20" y="90" width="90" height="60" fill="#FFF3C9" stroke="#C98A00" stroke-width="3"/>'+T_(65,172,a)+'<text x="116" y="126" font-size="16" font-weight="800" fill="#1F3A4D">'+b+'</text>'+
+  '<rect x="170" y="30" width="150" height="100" fill="#EAF6FD" stroke="#2E86C1" stroke-width="3"/>'+T_(245,152,A)+'<text x="326" y="86" font-size="16" font-weight="800" fill="#1F3A4D">'+B+'</text>')}
+function simT(a,b,A,B){return svgW(360,210,'<path d="M20 170H110L80 110Z" fill="#FFF3C9" stroke="#C98A00" stroke-width="3"/>'+T_(65,192,a)+T_(44,132,b,{fs:15})+
+  '<path d="M150 180H330L270 60Z" fill="#EAF6FD" stroke="#2E86C1" stroke-width="3"/>'+T_(240,202,A)+T_(186,114,B,{fs:15}))}
+function cuboid(l,w,h){return svgW(360,220,'<path d="M60 90h180v100H60z" fill="#EAF6FD" stroke="#2E86C1" stroke-width="3"/><path d="M60 90l60-50h180l-60 50" fill="#D6EAF8" stroke="#2E86C1" stroke-width="3"/><path d="M240 190L300 140V40L240 90Z" fill="#C2DFF3" stroke="#2E86C1" stroke-width="3"/>'+
+  T_(150,212,l)+T_(296,184,w,{fs:15})+'<text x="20" y="146" font-size="16" font-weight="800" fill="#1F3A4D">'+h+'</text>')}
+function cyl(r,h){return svgW(360,230,'<path d="M100 50v130a80 22 0 0 0 160 0V50" fill="#EAF6FD" stroke="#2E86C1" stroke-width="3"/><ellipse cx="180" cy="50" rx="80" ry="22" fill="#D6EAF8" stroke="#2E86C1" stroke-width="3"/>'+
+  '<line x1="180" y1="50" x2="260" y2="50" stroke="#E0533D" stroke-width="3"/>'+T_(220,42,r,{c:"#E0533D",fs:15})+'<text x="270" y="124" font-size="16" font-weight="800" fill="#1F3A4D">'+h+'</text>')}
+function bag(cols){/* cols: [[n,colour]] */let s='<path d="M90 60Q180 20 270 60L300 200Q180 230 60 200Z" fill="#FBF3E4" stroke="#B9770E" stroke-width="3"/>',i=0;
+ const P=[[120,90],[160,82],[200,82],[240,90],[110,130],[150,125],[190,125],[230,130],[260,165],[130,170],[170,170],[210,170],[100,190],[250,195],[145,205],[205,205]];
+ cols.forEach(([n,c])=>{for(let k=0;k<n&&i<P.length;k++,i++)s+='<circle cx="'+P[i][0]+'" cy="'+P[i][1]+'" r="14" fill="'+c+'" stroke="#1F3A4D" stroke-width="1.5"/>'});return svgW(360,230,s)}
+const COL=[["red","#E74C3C"],["blue","#3498DB"],["green","#27AE60"],["yellow","#F4D03F"]];
+const SOL=[["cube",6,8,12],["cuboid",6,8,12],["triangular prism",5,6,9],["square pyramid",5,5,8],["triangular pyramid",4,4,6],["pentagonal prism",7,10,15],["hexagonal prism",8,12,18]];
+const U={
+ g8rat:[
+  ()=>{const k=rnd(0,2);
+   if(k===0){const d=pick([2,4,5,8,10,20,25]),f=F(rnd(1,d-1),d),dec=r4(fv(f));return Q("Write "+fs(f)+" as a decimal.",big(fs(f)+" = ?"),dec,[r4(f.d/f.n),r4(fv(f)/10),r4(fv(f)*10),r4(f.n/(f.d+1))],"Divide the numerator by the denominator: "+f.n+" ÷ "+f.d+" = "+dec+".")}
+   if(k===1){const L=[[.5,"1/2"],[.25,"1/4"],[.75,"3/4"],[.2,"1/5"],[.4,"2/5"],[.6,"3/5"],[.8,"4/5"],[.125,"1/8"],[.375,"3/8"],[.625,"5/8"],[.05,"1/20"],[.35,"7/20"]],x=pick(L);
+    return Q("Write "+x[0]+" as a fraction in its simplest form.",big(x[0]+" = ?"),x[1],L.filter(y=>y!==x).map(y=>y[1]),"Write it over a power of 10, then simplify: "+x[0]+" = "+x[1]+".")}
+   const rep=pick([[1,3],[2,3],[1,6],[5,6],[1,7],[2,9],[4,9],[1,11],[5,11]]),ter=shuffle([[1,2],[1,4],[3,4],[2,5],[3,8],[7,10],[9,20]]).slice(0,3);
+   return Q("Which fraction gives a repeating (recurring) decimal?",'<div class="g7set">'+[rep].concat(ter).map(x=>x[0]+"/"+x[1]).join("   ")+'</div>',rep[0]+"/"+rep[1],ter.map(x=>x[0]+"/"+x[1]),
+    "In simplest form, a fraction terminates only if its denominator has no prime factors except 2 and 5. "+rep[1]+" has another factor, so "+rep[0]+"/"+rep[1]+" = "+r4(rep[0]/rep[1])+"… repeats.")},
+  ()=>{let a,b;do{a=F(rnd(-9,9),rnd(2,9));b=F(rnd(-9,9),rnd(2,9))}while(Math.abs(fv(a)-fv(b))<1e-9);const g=fv(a)>fv(b)?a:b,l=g===a?b:a;
+   return Q("Which number is greater: "+fs(a)+" or "+fs(b)+"?",big(fs(a)+"  ?  "+fs(b)),fs(g),[fs(l)],"Compare as decimals: "+fs(a)+" ≈ "+r2(fv(a))+" and "+fs(b)+" ≈ "+r2(fv(b))+", so "+fs(g)+" is greater. (On the number line it is further right.)")},
+  ()=>{const a=F(rnd(-9,9)||1,rnd(2,8)),b=F(rnd(1,9),rnd(2,9)),op=pick(["+","−"]),ans=op==="+"?fadd(a,b):fsub(a,b),e=fs(a)+" "+op+" "+fs(b);
+   return QF("Work out "+e+". Give the answer in simplest form.",big(e+" = ?"),ans,[F(a.n+(op==="+"?b.n:-b.n),a.d+b.d),op==="+"?fsub(a,b):fadd(a,b),F(-ans.n,ans.d),F(a.n*b.n,a.d*b.d)],
+    "Use a common denominator "+a.d*b.d/gcd8(a.d,b.d)+": "+e+" = "+fs(ans)+". Never add the denominators.")},
+  ()=>{const a=F(rnd(-8,8)||2,rnd(2,9)),b=F(rnd(1,8),rnd(2,9)),op=pick(["×","÷"]),ans=op==="×"?fmul(a,b):fdiv(a,b),e=fs(a)+" "+op+" "+fs(b);
+   return QF("Work out "+e+". Give the answer in simplest form.",big(e+" = ?"),ans,[op==="×"?fdiv(a,b):fmul(a,b),F(-ans.n,ans.d),fadd(a,b),F(ans.d,ans.n)],
+    op==="×"?"Multiply tops and bottoms, then simplify: "+e+" = "+fs(ans)+".":"Dividing is multiplying by the reciprocal: "+fs(a)+" × "+b.d+"/"+b.n+" = "+fs(ans)+".")}],
+ g8sq:[
+  ()=>{if(Math.random()<.5){const n=rnd(11,25);return Q("What is "+n+"²?",big(n+"² = ?"),n*n,[n*2,n*n+n,n*n-1,(n+1)*(n+1)],n+"² = "+n+" × "+n+" = "+n*n+".","num")}
+   const n=rnd(2,30);return Q("What is √"+n*n+"?",big("√"+n*n+" = ?"),n,[n*n/2,n+1,n-1,2*n],"√"+n*n+" = "+n+", because "+n+" × "+n+" = "+n*n+".","num")},
+  ()=>{const n=rnd(2,10),s=Math.random()<.3?-1:1,k=rnd(0,1);
+   if(k===0)return Q("What is "+par(s*n)+"³?",big(par(s*n)+"³ = ?"),neg(s*n*n*n),[neg(s*n*3),neg(-s*n*n*n),neg(s*n*n),neg(s*(n*n*n+1))],par(s*n)+"³ = "+par(s*n)+" × "+par(s*n)+" × "+par(s*n)+" = "+neg(s*n*n*n)+(s<0?". A negative number cubed stays negative.":"."),"num");
+   return Q("What is ∛"+par(s*n*n*n)+"?",big("∛"+par(s*n*n*n)+" = ?"),neg(s*n),[neg(-s*n),neg(s*n*n),neg(s*(n+1)),neg(s*n*3)],"∛"+par(s*n*n*n)+" = "+neg(s*n)+", because "+par(s*n)+"³ = "+neg(s*n*n*n)+".","num")},
+  ()=>{let N;do{N=rnd(5,300)}while(Number.isInteger(Math.sqrt(N)));const a=Math.floor(Math.sqrt(N));
+   return Q("√"+N+" lies between which two whole numbers?",big("√"+N),a+" and "+(a+1),[(a-1)+" and "+a,(a+1)+" and "+(a+2),Math.floor(N/2)+" and "+(Math.floor(N/2)+1)],a+"² = "+a*a+" and "+(a+1)+"² = "+(a+1)*(a+1)+". "+N+" is between them, so √"+N+" is between "+a+" and "+(a+1)+".")},
+  ()=>{const k=rnd(0,2);
+   if(k===0){const a=rnd(1,9),b=rnd(a+1,12),f=F(a,b);return Q("What is √("+f.n*f.n+"/"+f.d*f.d+")?",big("√("+f.n*f.n+"/"+f.d*f.d+")"),fs(f),[f.n*f.n+"/"+f.d,f.n+"/"+f.d*f.d,f.d+"/"+f.n],"Take the square root of the top and the bottom: √"+f.n*f.n+" / √"+f.d*f.d+" = "+fs(f)+".")}
+   if(k===1){const d=rnd(1,9);return Q("What is (0."+d+")²?",big("(0."+d+")² = ?"),r4(d*d/100),[r4(d*d/10),r4(d*2/10),r4(d*d/1000)],"0."+d+" × 0."+d+" = "+r4(d*d/100)+". "+d+" × "+d+" = "+d*d+", and 1 decimal place × 1 decimal place gives 2 decimal places.")}
+   const irr=pick(["√2","√3","√5","√7","√10","π"]),rat=shuffle(["√4","√9","0.5","1/3","−7","√16","2.25"]).slice(0,3);
+   return Q("Which number is irrational?",'<div class="g7set">'+shuffle([irr].concat(rat)).join("   ")+'</div>',irr,rat,irr+" cannot be written as a fraction of two integers; its decimal never ends or repeats. "+rat.join(", ")+" are rational.")}],
+ g8lin:[
+  ()=>{const a=rnd(2,6),x=a*rnd(-6,9),b=rnd(1,12),c=x/a+b;if(Math.random()<.5)return Q("Solve x/"+a+" + "+b+" = "+neg(c)+".",big("x/"+a+" + "+b+" = "+neg(c)),neg(x),[neg(c-b),neg(a*c+b),neg(a*(c+b)),neg(x+a)],"Subtract "+b+": x/"+a+" = "+neg(c-b)+". Multiply by "+a+": x = "+neg(x)+".","num");
+   const y=rnd(-6,9),k=rnd(1,9),cc=y;return Q("Solve (x + "+k+")/"+a+" = "+neg(cc)+".",big("(x + "+k+")/"+a+" = "+neg(cc)),neg(a*cc-k),[neg(a*cc+k),neg(cc-k),neg(a*(cc-k))],"Multiply by "+a+": x + "+k+" = "+neg(a*cc)+". Subtract "+k+": x = "+neg(a*cc-k)+".","num")},
+  ()=>{const x=rnd(-8,10),a=rnd(2,6),b=rnd(-6,8)||2,c=pick([1,2,3,4,5,6].filter(v=>v!==a)),d=a*(x+b)-c*x;
+   const e=a+"(x "+(b<0?"− "+(-b):"+ "+b)+") = "+(c===1?"":c)+"x "+(d<0?"− "+(-d):"+ "+d);
+   return Q("Solve "+e+".",big(e),neg(x),[neg(-x),neg(x+1),neg(x-1),neg(d)],"Expand: "+a+"x "+(a*b<0?"− "+(-a*b):"+ "+a*b)+" = "+c+"x "+(d<0?"− "+(-d):"+ "+d)+". Collect x: "+(a-c)+"x = "+neg(d-a*b)+", so x = "+neg(x)+".","num")},
+  ()=>{const a=-rnd(2,5),x0=rnd(-6,6)||3,b=rnd(-9,9),c=a*x0+b,op=pick(["<",">","≤","≥"]),flip={"<":">",">":"<","≤":"≥","≥":"≤"}[op];
+   const e=neg(a)+"x "+(b<0?"− "+(-b):"+ "+b)+" "+op+" "+neg(c),ans="x "+flip+" "+neg(x0);
+   return Q("Solve "+e+".",big(e),ans,["x "+op+" "+neg(x0),"x "+flip+" "+neg(-x0),"x "+op+" "+neg(-x0)],"Subtract "+neg(b)+": "+neg(a)+"x "+op+" "+neg(c-b)+". Divide by "+neg(a)+" (negative!) and REVERSE the sign: "+ans+".")},
+  ()=>{const k=rnd(0,2);
+   if(k===0){const n=rnd(5,60),S=3*n+3;return Q("The sum of three consecutive whole numbers is "+S+". What is the smallest?",big("n + (n+1) + (n+2) = "+S),n,[n+1,S/3+1,n-1],"3n + 3 = "+S+", so 3n = "+(S-3)+" and n = "+n+". The numbers are "+n+", "+(n+1)+", "+(n+2)+".","num")}
+   if(k===1){const b=rnd(3,15),m=rnd(2,4),S=b*(m+1),nm=pick(NAMES);return Q(nm+"'s mother is "+m+" times as old as "+nm+". Together they are "+S+" years old. How old is "+nm+"?",big(nm+": x · mother: "+m+"x"),b,[b*m,S/2,b+m],"x + "+m+"x = "+S+", so "+(m+1)+"x = "+S+" and x = "+b+" years.","num")}
+   const w=rnd(3,20),d=rnd(2,10),P=2*(w+w+d);return Q("A rectangle is "+d+" cm longer than it is wide. Its perimeter is "+P+" cm. Find its width.",big("2(w + w + "+d+") = "+P),w+" cm",[(w+d)+" cm",(P/4)+" cm",(w+1)+" cm"],"2(2w + "+d+") = "+P+" → 2w + "+d+" = "+P/2+" → 2w = "+(P/2-d)+" → w = "+w+" cm.")}],
+ g8sim:[
+  ()=>{const k=pick([2,3,4,1.5,2.5,5]),w=pick([2,4,6,8,10,12]),h=pick([2,4,6,10,14]),W=w*k,H=h*k;
+   return Q("The rectangles are similar. Find the missing side.",sim2(w+" cm",h+" cm",W+" cm","?"),r2(H)+" cm",[r2(h+W-w)+" cm",r2(H+k)+" cm",r2(h*W)+" cm"],"Scale factor = "+W+" ÷ "+w+" = "+k+". Missing side = "+h+" × "+k+" = "+r2(H)+" cm.")},
+  ()=>{const k=pick([2,3,4,1.5,2.5]),a=pick([4,6,8,10,12]),b=pick([3,5,7,9,11]),A=a*k;
+   return Q("The triangles are similar. Find the missing side.",simT(a+" cm",b+" cm",A+" cm","?"),r2(b*k)+" cm",[r2(b+A-a)+" cm",r2(b*k+1)+" cm",r2(a*k*b)+" cm"],"Corresponding sides are in the same ratio: "+A+" ÷ "+a+" = "+k+", so the side is "+b+" × "+k+" = "+r2(b*k)+" cm.")},
+  ()=>{const k=rnd(2,5),A=pick([3,4,5,6,8,10]);if(Math.random()<.5)return Q("Two similar shapes have scale factor "+k+". The small one has area "+A+" cm². What is the area of the large one?",big("k = "+k+"  ·  area × k²"),A*k*k+" cm²",[A*k+" cm²",A*2*k+" cm²",A*k*k*k+" cm²"],"Areas scale by k² = "+k*k+": "+A+" × "+k*k+" = "+A*k*k+" cm².");
+   return Q("Two similar shapes have areas "+A+" cm² and "+A*k*k+" cm². What is the scale factor?",big(A+" cm² → "+A*k*k+" cm²"),k,[k*k,A*k,k+1],"Area ratio = "+A*k*k+" ÷ "+A+" = "+k*k+" = k², so k = √"+k*k+" = "+k+".","num")},
+  ()=>{const n=pick([25000,50000,100000,200000]),d=rnd(2,12),km=d*n/100000;
+   return Q("A map has scale 1 : "+n.toLocaleString("en-US")+". Two towns are "+d+" cm apart on the map. How far apart are they really?",big("1 cm → "+(n/100000)+" km"),r2(km)+" km",[r2(km*10)+" km",r2(km/10)+" km",r2(d*n/1000)+" km"],
+    d+" cm × "+n.toLocaleString("en-US")+" = "+(d*n).toLocaleString("en-US")+" cm. 100,000 cm = 1 km, so that is "+r2(km)+" km.")}],
+ g8tri:[
+  ()=>{if(Math.random()<.6){const a=rnd(25,95),b=rnd(20,150-a),c=180-a-b;return Q("Find the missing angle.",tri3(a+"°",b+"°","?"),c+"°",[(180-a)+"°",(a+b)+"°",(c+10)+"°"],"The angles of a triangle add up to 180°: 180 − "+a+" − "+b+" = "+c+"°.")}
+   const ap=2*rnd(10,70),bs=(180-ap)/2;return Q("An isosceles triangle has a top angle of "+ap+"°. Find each base angle.",tri3("?","?",ap+"°"),bs+"°",[(180-ap)+"°",ap+"°",(bs+5)+"°"],"The base angles are equal: (180 − "+ap+") ÷ 2 = "+bs+"°.")},
+  ()=>{const a=rnd(30,80),b=rnd(30,90),e=a+b;if(Math.random()<.5)return Q("Find the exterior angle.",tri3(a+"°","",b+"°","?"),e+"°",[(180-e)+"°",(180-a)+"°",Math.abs(a-b)+"°"],"An exterior angle equals the sum of the two opposite interior angles: "+a+" + "+b+" = "+e+"°.");
+   return Q("The exterior angle is "+e+"°. Find the missing interior angle.",tri3(a+"°","","?",e+"°"),b+"°",[(180-e)+"°",e+"°",(180-a)+"°"],"Exterior = sum of opposite interiors, so the missing angle = "+e+" − "+a+" = "+b+"°.")},
+  ()=>{const t0=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),m=pick([1,1,2,3]),t=t0.map(v=>v*m);
+   return Q("Find the hypotenuse.",rtri(t[0]+" cm",t[1]+" cm","?"),t[2]+" cm",[(t[0]+t[1])+" cm",(t[2]+1)+" cm",(t[1]+1)+" cm"],"Pythagoras: c² = "+t[0]+"² + "+t[1]+"² = "+t[0]*t[0]+" + "+t[1]*t[1]+" = "+t[2]*t[2]+", so c = √"+t[2]*t[2]+" = "+t[2]+" cm.")},
+  ()=>{const t=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[20,21,29]]);
+   if(Math.random()<.55)return Q("Find the missing side.",rtri(t[0]+" cm","?",t[2]+" cm"),t[1]+" cm",[(t[2]-t[0])+" cm",(t[2]+t[0])+" cm",(t[1]+2)+" cm"],"b² = c² − a² = "+t[2]*t[2]+" − "+t[0]*t[0]+" = "+t[1]*t[1]+", so b = "+t[1]+" cm.");
+   const yes=Math.random()<.5,s=yes?t:[t[0],t[1],t[2]+1];return Q("A triangle has sides "+s.join(" cm, ")+" cm. Is it right-angled?",big(s[0]+"² + "+s[1]+"² ? "+s[2]+"²"),yes?"Yes":"No",[yes?"No":"Yes"],
+    s[0]+"² + "+s[1]+"² = "+(s[0]*s[0]+s[1]*s[1])+" and "+s[2]+"² = "+s[2]*s[2]+". "+(yes?"They are equal, so it is right-angled.":"They are not equal, so it is not right-angled."))}],
+ g8circ:[
+  ()=>{const P=[["radius","from the centre to the circle"],["diameter","across the circle through the centre"],["chord","joins two points on the circle"],["tangent","touches the circle at one point"],["arc","part of the circle itself"],["centre","the middle point"]],x=pick(P);
+   return Q("What is the part shown in red?",circ8(x[0]),x[0],P.filter(y=>y!==x).map(y=>y[0]),"A "+x[0]+" "+x[1]+".")},
+  ()=>{const c=2*rnd(25,80);if(Math.random()<.5)return Q("O is the centre. The angle at the centre is "+c+"°. Find the angle at P.",inscr(c+"°","?"),c/2+"°",[c+"°",(180-c)+"°",(c*2)+"°"],"The angle at the circle is half the angle at the centre on the same arc: "+c+" ÷ 2 = "+c/2+"°.");
+   return Q("O is the centre. The angle at P is "+c/2+"°. Find the angle at the centre.",inscr("?",c/2+"°"),c+"°",[c/4+"°",(180-c/2)+"°",(c/2)+"°"],"The angle at the centre is double the angle at the circle: 2 × "+c/2+" = "+c+"°.")},
+  ()=>{const a=rnd(20,70);if(Math.random()<.35)return Q("AB is a diameter. Find the missing angle at the top.",semi(a+"°",(90-a)+"°"),"90°",[(180-a)+"°",(2*a)+"°",(90-a)+"°"],"An angle in a semicircle is always 90°. Check: "+a+" + "+(90-a)+" + 90 = 180°.");
+   return Q("AB is a diameter and one angle at A is "+a+"°. Find the angle at B.",semi(a+"°","?"),(90-a)+"°",[(180-a)+"°",a+"°",(90+a)+"°"],"The angle at the top (in the semicircle) is 90°, so the angle at B = 180 − 90 − "+a+" = "+(90-a)+"°.")},
+  ()=>{const x=rnd(20,65);return Q("PA is a tangent and O is the centre. The angle at P is "+x+"°. Find the angle at O.",tang(x+"°"),(90-x)+"°",[(180-x)+"°",x+"°",(90+x)+"°"],"A tangent meets the radius at 90°. So the angle at O = 180 − 90 − "+x+" = "+(90-x)+"°.")}],
+ g8sol:[
+  ()=>{const s=pick(SOL),k=rnd(0,3);if(k<3){const nm=["faces","vertices","edges"][k],v=s[1+k];return Q("How many "+nm+" does a "+s[0]+" have?",big(s[0]),v,[s[1+(k+1)%3],s[1+(k+2)%3],v+2],"A "+s[0]+" has "+s[1]+" faces, "+s[2]+" vertices and "+s[3]+" edges.","num")}
+   return Q("A solid has "+s[1]+" faces and "+s[2]+" vertices. Use Euler's rule to find the number of edges.",big("F + V − E = 2"),s[3],[s[1]+s[2],s[3]+2,s[1]+s[2]+2],"E = F + V − 2 = "+s[1]+" + "+s[2]+" − 2 = "+s[3]+".","num")},
+  ()=>{if(Math.random()<.6){const l=rnd(3,12),w=rnd(2,9),h=rnd(2,10),V=l*w*h;return Q("Find the volume of the cuboid.",cuboid(l+" cm",w+" cm",h+" cm"),V+" cm³",[(l+w+h)+" cm³",2*(l*w+l*h+w*h)+" cm³",l*w+" cm³"],"V = length × width × height = "+l+" × "+w+" × "+h+" = "+V+" cm³.")}
+   const b=2*rnd(2,6),h=rnd(3,8),L=rnd(4,12),V=b*h/2*L;return Q("A triangular prism has a triangle of base "+b+" cm and height "+h+" cm, and length "+L+" cm. Find its volume.",big("½ × "+b+" × "+h+" × "+L),V+" cm³",[b*h*L+" cm³",(b*h/2)+" cm³",(b+h+L)+" cm³"],"V = area of triangle × length = (½ × "+b+" × "+h+") × "+L+" = "+b*h/2+" × "+L+" = "+V+" cm³.")},
+  ()=>{const l=rnd(3,10),w=rnd(2,8),h=rnd(2,9),S=2*(l*w+l*h+w*h);return Q("Find the total surface area of the cuboid.",cuboid(l+" cm",w+" cm",h+" cm"),S+" cm²",[(l*w+l*h+w*h)+" cm²",l*w*h+" cm²",4*(l+w+h)+" cm²"],"SA = 2(lw + lh + wh) = 2("+l*w+" + "+l*h+" + "+w*h+") = "+S+" cm².")},
+  ()=>{if(Math.random()<.6){const r=rnd(1,10),h=rnd(2,15),V=Math.round(3.14*r*r*h*100)/100;return Q("Find the volume of the cylinder. Use π ≈ 3.14.",cyl(r+" cm",h+" cm"),r2(V)+" cm³",[r2(3.14*2*r*h)+" cm³",r2(3.14*r*h)+" cm³",r2(r*r*h)+" cm³"],"V = πr²h = 3.14 × "+r+"² × "+h+" = 3.14 × "+r*r+" × "+h+" = "+r2(V)+" cm³.")}
+   const L=rnd(2,9),k=pick([1000,500,250]);return Q(L+" litres = how many cm³?",big(L+" L = ? cm³"),(L*1000).toLocaleString("en-US")+" cm³",[(L*100).toLocaleString("en-US")+" cm³",(L*10).toLocaleString("en-US")+" cm³",(L*10000).toLocaleString("en-US")+" cm³"],"1 litre = 1,000 cm³, so "+L+" L = "+(L*1000).toLocaleString("en-US")+" cm³.")}],
+ g8prob:[
+  ()=>{const c=shuffle(COL).slice(0,3).map(x=>[rnd(1,5),x[1],x[0]]),tot=c.reduce((s,x)=>s+x[0],0),t=pick(c),p=F(t[0],tot);
+   return QF("A ball is picked from the bag without looking. What is the probability that it is "+t[2]+"?",bag(c.map(x=>[x[0],x[1]])),p,[F(t[0],tot-t[0]),F(tot-t[0],tot),F(1,c.length),F(t[0]+1,tot)],"P("+t[2]+") = number of "+t[2]+" balls ÷ total = "+t[0]+"/"+tot+(p.d!==tot?" = "+fs(p):"")+".")},
+  ()=>{if(Math.random()<.5){const d=pick([5,8,10,12,20]),n=rnd(1,d-1),p=F(n,d),q=F(d-n,d);return QF("The probability that it rains tomorrow is "+fs(p)+". What is the probability that it does NOT rain?",big("P(not rain) = 1 − "+fs(p)),q,[p,F(1,d),F(d,n)],"P(not A) = 1 − P(A) = 1 − "+fs(p)+" = "+fs(q)+".")}
+   const p=rnd(1,19)*5;return Q("The probability that a bus is late is "+p/100+". What is the probability that it is NOT late?",big("1 − "+p/100),r2(1-p/100),[r2(p/100),r2(1+p/100),r2(p/10)],"P(not late) = 1 − "+p/100+" = "+r2(1-p/100)+".")},
+  ()=>{const k=rnd(0,1);if(k===0){const S=[["0","impossible"],["1","certain"],["1/2","an even chance"],["0.9","very likely"],["0.1","very unlikely"]],x=pick(S);
+    return Q("An event has probability "+x[0]+". How likely is it?",big("P = "+x[0]),x[1],S.filter(y=>y!==x).map(y=>y[1]),"Probability goes from 0 (impossible) through 1/2 (even chance) to 1 (certain). "+x[0]+" means "+x[1]+".")}
+   const W=pick(["ETHIOPIA","ADDIS","LALIBELA","GONDAR","AKSUM"]),v=[...W].filter(c=>"AEIOU".includes(c)).length,p=F(v,W.length);
+   return QF("A letter is picked at random from the word "+W+". What is the probability that it is a vowel (A, E, I, O, U)?",big(W.split("").join(" ")),p,[F(W.length-v,W.length),F(v,W.length-v),F(1,5)],"There are "+v+" vowels out of "+W.length+" letters, so P(vowel) = "+v+"/"+W.length+(p.d!==W.length?" = "+fs(p):"")+".")},
+  ()=>{const d=pick([4,5,10]),n=rnd(1,d-1),T=d*rnd(4,20),E=n*T/d;
+   return Q("A bag has "+n+" red ball"+(n>1?"s":"")+" out of "+d+". A ball is picked and put back, "+T+" times. About how many times would you expect red?",big("P(red) = "+n+"/"+d+"  ·  "+T+" picks"),E,[T-E,n*T,T/d],"Expected number = P × number of tries = "+n+"/"+d+" × "+T+" = "+E+". (The real result can be a little different.)","num")}]
+};
+const LVX={nl7:(lo,hi,k,op)=>nline(lo,hi,[],op?[k,op]:null),rt8:(a,b,c)=>rtri(a,b,c),tri8:(a,b,c,e)=>tri3(a,b,c,e),circ8:k=>circ8(k),ins8:(c,i)=>inscr(c,i),semi8:(a,b)=>semi(a,b),tan8:x=>tang(x),sim8:(a,b,A,B)=>sim2(a,b,A,B),simT8:(a,b,A,B)=>simT(a,b,A,B),
+ cub8:(l,w,h)=>cuboid(l,w,h),cyl8:(r,h)=>cyl(r,h),bag8:(...n)=>bag(n.map((v,i)=>[v,COL[i][1]])),set7:s=>'<div class="g7set">'+s+'</div>'};
+
+const UL=U[UNIT],NL=UL.length;
+const GAME={key:UNIT,nQ:10,tut1:TX.tut1,
+ make(lvl,tut){const lv=tut?0:lvl>=NL?rnd(0,NL-1):lvl;const q=UL[lv]();return Object.assign({lv:lvl,src:lv},q)},
+ view(d){return{q:d.q,type:"choice",ccls:d.cls==="num"?"num":"txt",vis:d.vis,opts:d.opts.map(k=>({k,html:esc(k)})),ans:d.ans,note:d.note}}};
+PAGE_T=page46(TX.title[0],TX.title[1],Array(NL+1).fill("8"),"Well done!");
+/* Release 5 question engine. A game defines GAME = {key, make(lvl,tut) -> data, view(data) -> R, tut1, levels...}
+   R = {q, vis (html), type: "choice" | "tap" | "order" | "multi", opts: [{k, html, label}], ans: key or [keys], note, ccls}
+   - choice: tap the right button; tap: tap the right [data-k] inside the picture;
+   - order: tap buttons in the right order, filling [data-slot] boxes in the picture; multi: tap every right button. */
+const img=(k,cls)=>'<span class="pi '+(cls||"")+'">'+(PICS[k]||"").replace("<svg ",'<svg aria-hidden="true" ')+'</span>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const L2=(en,am)=>LANG==="am"?am:en;
+/* question banks. W = {key:[en, am, picture?]}. A bank item: {q:[en,am], v: picture or html, a: right key, alt: [other right keys], from: [keys to pick wrong answers from], n:[en,am] note}
+   bankMake picks an item and 2 wrong answers; bankView draws it. True/false items: {s:[en,am], t:true|false, v, n} */
+function bankMake(lv,items,n){const i=rnd(0,items.length-1),it=items[i];const ds=shuffle(it.from.filter(k=>k!==it.a&&!(it.alt||[]).includes(k))).slice(0,(n||3)-1);return{lv,i,opts:shuffle([it.a].concat(ds))}}
+function optHtml(W,k){const w=W[k],L=LANG==="am"?1:0;return w[2]?img(w[2])+"<small>"+esc(w[L])+"</small>":esc(w[L])}
+function visHtml(v){return !v?"":v.charAt(0)==="<"?v:v.length<3?'<span style="font-size:4rem">'+v+'</span>':img(v,"big")}
+function bankView(items,W,d){const it=items[d.i],L=LANG==="am"?1:0;const pics=d.opts.some(k=>W[k][2]);
+ return{q:it.q[L],type:"choice",ccls:pics?"":"txt",vis:visHtml(it.v),opts:d.opts.map(k=>({k,html:optHtml(W,k),label:W[k][L]})),ans:it.a,alt:it.alt||[],note:it.n?it.n[L]:""}}
+function tfMake(lv,items){return{lv,i:rnd(0,items.length-1)}}
+function tfView(items,d,qEn,qAm){const it=items[d.i],L=LANG==="am"?1:0;
+ return{q:L2(qEn||"True or false?",qAm||"እውነት ነው ወይስ ሐሰት?"),type:"choice",ccls:"tf",vis:visHtml(it.v)+'<div class="tfs">'+esc(it.s[L])+'</div>',
+  opts:[{k:"t",html:'<b class="tfm">✓</b><small>'+L2("True","እውነት")+'</small>',label:L2("True","እውነት")},{k:"f",html:'<b class="tfm">✗</b><small>'+L2("False","ሐሰት")+'</small>',label:L2("False","ሐሰት")}],
+  ans:it.t?"t":"f",note:it.n?it.n[L]:""}}
+/* odd one out: 3 from one group, 1 from another. groups = {name:[keys]} */
+function oddMake(lv,groups){const gs=Object.keys(groups),g=pick(gs),o=pick(gs.filter(x=>x!==g));const odd=pick(groups[o]);return{lv,g,odd,opts:shuffle(shuffle(groups[g]).slice(0,3).concat([odd]))}}
+/* item lists: one level = a list of items, picked at random (x = how often).
+   choice: {q:[en,am], v:picture, a:option or [options] (one is picked), w:[wrong options] (2 are picked), n:[en,am] note, num:true for big numbers}
+   option = [picture or "", en, am].  yes/no: {yn:true|false, q, v, n}.  true/false sentence: {tf:true|false, s:[en,am], v}.  order: {set:[options], q, n} */
+function itemMake(lv,items){const bag=[];items.forEach((it,i)=>{for(let x=0;x<(it.x||1);x++)bag.push(i)});const i=pick(bag),it=items[i];
+ if(it.set)return{lv,i,o:shuffle(it.set.map((_,j)=>String(j)))};
+ if(it.yn!=null||it.tf!=null)return{lv,i};
+ const r=Array.isArray(it.a[0])?rnd(0,it.a.length-1):-1;const w=shuffle(it.w.map((_,j)=>j)).slice(0,it.wn||2);
+ return{lv,i,r,o:shuffle(["a"].concat(w.map(j=>"w"+j)))}}
+function optOf(o,big){const L=LANG==="am"?2:1;return o[0]?img(o[0])+"<small>"+esc(o[L])+"</small>":big?'<span class="bignum">'+esc(o[L])+'</span>':esc(o[L])}
+function itemView(items,d){const it=items[d.i],l=LANG==="am"?1:0,L=l+1,note=it.n?it.n[l]:"";
+ if(it.set){const n=it.set.length;return{q:it.q[l],type:"order",vis:(it.v?visHtml(it.v):"")+'<div class="steps" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">'+it.set.map((_,j)=>'<div><div class="slot" data-slot="'+j+'"></div><div class="n">'+(j+1)+'</div></div>').join("")+'</div>',
+  opts:d.o.map(k=>({k,html:optOf(it.set[+k]),label:it.set[+k][L]})),ans:it.set.map((_,j)=>String(j)),note}}
+ if(it.tf!=null)return tfView([{s:it.s,t:it.tf,v:it.v,n:it.n}],{i:0});
+ if(it.yn!=null){const Y=["","Yes","አዎ"],N=["","No","አይደለም"];return{q:it.q[l],type:"choice",ccls:"txt",vis:visHtml(it.v),opts:[{k:"y",html:esc(Y[L])},{k:"n",html:esc(N[L])}],ans:it.yn?"y":"n",note}}
+ const right=d.r>=0?it.a[d.r]:it.a,opt=k=>k==="a"?right:it.w[+k.slice(1)];const pics=!!right[0];
+ return{q:it.q[l],type:"choice",ccls:it.num?"num":pics?"":"txt",vis:visHtml(it.v)+(it.lab?'<b style="flex-basis:100%;text-align:center;font-size:1.5rem">'+esc(it.lab[l])+'</b>':""),opts:d.o.map(k=>({k,html:optOf(opt(k),it.num),label:opt(k)[L]})),ans:"a",note}}
+let cur=null,lastSig="";
+const G=makeGame({key:GAME.key,nQ:GAME.nQ,renderQ,onLang:draw,tutStart:()=>{G.coach(()=>L2(GAME.tut1[0],GAME.tut1[1]));draw()}});
+/* no repeats: a round never shows the same question twice, and the last 40 questions of each level are kept on this device and avoided */
+let roundSeen=[];const seenKey=()=>"seen."+GAME.key+"."+G.lvl;
+const qSig=d=>JSON.stringify(d,(k,v)=>k==="opts"||k==="o"?undefined:v);
+/* the same question wording also shows at most once a round (true/false counts each sentence) */
+let roundText=[];const qText=d=>{try{const R=GAME.view(d),m=(R.vis||"").match(/class="tfs">([^<]*)/);return R.q+(m?m[1]:"")}catch(e){return""}};
+function renderQ(){G.say("");$("note").textContent="";if(G.qi===0){roundSeen=[];roundText=[]}const recent=G.tut?[]:LS.get(seenKey(),[]);let d,guard=0,sig,tx;
+ do{d=GAME.make(G.lvl,!!G.tut);sig=qSig(d);tx=qText(d);guard++}while(guard<80&&(sig===lastSig||roundSeen.includes(sig)||(guard<60&&roundText.includes(tx))||(guard<40&&recent.includes(sig))));
+ lastSig=sig;roundSeen.push(sig);roundText.push(tx);if(!G.tut)LS.set(seenKey(),recent.filter(x=>x!==sig).concat([sig]).slice(-40));
+ cur={d,got:[],done:false,no:[]};draw()}
+function view(){return GAME.view(cur.d)}
+function draw(){if(!cur)return;const R=view();$("q").textContent=R.q;const v=$("vis");v.innerHTML=R.vis||"";
+ if(R.type==="tap")v.querySelectorAll("[data-k]").forEach(e=>{e.setAttribute("role","button");e.setAttribute("tabindex","0");e.classList.add("tapk");
+  if(cur.done&&e.dataset.k===R.ans)e.classList.add("ok");if(cur.no.includes(e.dataset.k))e.classList.add("no");
+  const go=()=>answer(e.dataset.k,e);e.onclick=go;e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go()}}});
+ if(R.type==="order"){const sl=[...v.querySelectorAll("[data-slot]")];cur.got.forEach((k,i)=>{const o=R.opts.find(x=>x.k===k);if(sl[i]&&o){sl[i].innerHTML=o.html;sl[i].classList.add("f")}})}
+ const ch=$("choices");ch.innerHTML="";ch.className="choices "+(R.ccls||"");
+ (R.opts||[]).forEach(o=>{if(R.type==="tap")return;const b=document.createElement("button");b.type="button";b.className="choice opt";b.dataset.k=o.k;b.innerHTML=o.html;if(o.label)b.setAttribute("aria-label",o.label);
+  const used=(R.type==="order"||R.type==="multi")&&cur.got.includes(o.k);if(used)b.classList.add(R.type==="order"?"used":"ok");
+  if(cur.done&&R.type==="choice"&&o.k===R.ans)b.classList.add("ok");if(cur.no.includes(o.k))b.classList.add("no");
+  b.onclick=()=>answer(o.k,b);ch.appendChild(b)});
+ $("note").textContent=cur.done&&R.note?R.note:"";if(G.tut)tutGlow(R)}
+function want(R){if(R.type==="order")return R.ans[cur.got.length];if(R.type==="multi")return R.ans.find(k=>!cur.got.includes(k));return R.ans}
+function tutGlow(R){if(cur.done){coach.glow([]);return}const k=want(R);const el=R.type==="tap"?document.querySelector('#vis [data-k="'+k+'"]'):document.querySelector('#choices [data-k="'+k+'"]');coach.glow([el])}
+function answer(k,el){if(!cur||cur.done)return;const R=view();
+ if(G.tut&&k!==want(R))return;
+ const ok=R.type==="order"?k===R.ans[cur.got.length]:R.type==="multi"?R.ans.includes(k)&&!cur.got.includes(k):k===R.ans||(R.alt||[]).includes(k);
+ if(!ok){if(R.type==="multi"&&cur.got.includes(k))return;el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),450);if(R.type!=="order"&&!cur.no.includes(k))cur.no.push(k);
+  if(R.type!=="order")el.classList.add("no");if(GAME.onWrong)GAME.onWrong(cur.d,k);G.say(R.wrong||t("tryAgain"),"hmm");return}
+ if(R.type==="order"||R.type==="multi"){cur.got.push(k);G.say("");const need=R.type==="order"?R.ans.length:R.ans.length;if(cur.got.length<need){draw();return}}
+ cur.done=true;cur.no=[];draw();if(GAME.onRight)GAME.onRight(cur.d);G.right()}
+G.renderSetup();applyLang();G.show("setup");
+
+/* Lessons (ትምህርት): taught before a level is played. LES[level] = {goal, steps, ex, words, rem}; LUI = button words. */
+const LES=[{"goal": ["Learn the names of the parts of a circle.", "የክብ ክፍሎችን ስሞች ተማሩ።"], "steps": [["Radius: centre to the circle. Diameter: across through the centre = 2 × radius.", "ራዲየስ፦ ከመሃል እስከ ክቡ። ዲያሜትር፦ በመሃሉ በኩል የሚያቋርጥ = 2 × ራዲየስ።", ["circ8", "diameter"]], ["Chord: a line joining two points on the circle. Arc: part of the circle itself.", "ኮርድ፦ በክቡ ላይ ያሉ ሁለት ነጥቦችን የሚያገናኝ መስመር። አርክ፦ የክቡ ራሱ ክፍል።", ["circ8", "chord"]], ["Tangent: a line that touches the circle at exactly one point.", "ታንጀንት፦ ክቡን በአንድ ነጥብ ብቻ የሚነካ መስመር።", ["circ8", "tangent"]]], "ex": ["The radius is 7 cm. How long is the diameter?", "ራዲየሱ 7 ሴ.ሜ ነው። ዲያሜትሩ ስንት ነው?", ["circ8", "radius"], [["Diameter = 2 × radius.", "ዲያሜትር = 2 × ራዲየስ።"]], "14 cm", "14 ሴ.ሜ"], "words": [["ራዲየስ", "radius"], ["ዲያሜትር", "diameter"], ["ኮርድ", "chord"], ["ታንጀንት", "tangent"], ["አርክ", "arc"]], "rem": ["The diameter is the longest chord.", "ዲያሜትር ረጅሙ ኮርድ ነው።"]}, {"goal": ["The angle at the centre is twice the angle at the circle on the same arc.", "በአንድ አርክ ላይ በመሃል ያለው ማዕዘን በክቡ ላይ ካለው ማዕዘን እጥፍ ነው።"], "steps": [["Angle AOB at the centre, angle APB at the circle, both on arc AB.", "በመሃል ያለው ማዕዘን AOB፣ በክቡ ላይ ያለው APB፣ ሁለቱም በአርክ AB ላይ።", ["ins8", "100°", "50°"]], ["Centre = 2 × circle: 2 × 50° = 100°.", "መሃል = 2 × ክብ፦ 2 × 50° = 100°።", ["eq", "AOB = 2 × APB"]], ["So the angle at the circle = half the angle at the centre.", "ስለዚህ በክቡ ላይ ያለው ማዕዘን = በመሃል ካለው ግማሽ።", ["eq", "APB = AOB ÷ 2"]]], "ex": ["The angle at the centre is 140°. Find the angle at the circle.", "በመሃል ያለው ማዕዘን 140° ነው። በክቡ ላይ ያለውን ፈልጉ።", ["ins8", "140°", "?"], [["140 ÷ 2 = 70.", "140 ÷ 2 = 70።"]], "70°", "70°"], "words": [["የመሃል ማዕዘን", "angle at the centre"], ["በክብ ላይ ያለ ማዕዘን", "angle at the circumference"]], "rem": ["Centre is double.", "መሃል እጥፍ ነው።"]}, {"goal": ["An angle in a semicircle is always a right angle (90°).", "በግማሽ ክብ ውስጥ ያለ ማዕዘን ሁልጊዜ ቀኝ ማዕዘን (90°) ነው።"], "steps": [["If AB is a diameter and P is on the circle, angle APB = 90°.", "AB ዲያሜትር ከሆነና P በክቡ ላይ ካለ፣ ማዕዘን APB = 90°።", ["semi8", "30°", "60°"]], ["Why? The angle at the centre is 180° (a straight line), and half of 180° is 90°.", "ለምን? በመሃል ያለው ማዕዘን 180° (ቀጥ ያለ መስመር) ነው፤ የ180° ግማሽ 90° ነው።", ["eq", "180 ÷ 2 = 90°"]], ["Then the other two angles add up to 90°.", "ከዚያ ሌሎቹ ሁለት ማዕዘኖች ድምራቸው 90° ይሆናል።", ["eq", "30 + 60 = 90°"]]], "ex": ["In a semicircle triangle, one angle at the diameter is 35°. Find the other angle at the diameter.", "በግማሽ ክብ ውስጥ ባለ ሦስት ማዕዘን በዲያሜትሩ ላይ ያለው አንዱ ማዕዘን 35° ነው። ሌላውን ፈልጉ።", null, [["The top angle is 90°.", "የላይኛው ማዕዘን 90° ነው።"], ["180 − 90 − 35 = 55.", "180 − 90 − 35 = 55።"]], "55°", "55°"], "words": [["ግማሽ ክብ", "semicircle"], ["ቀኝ ማዕዘን", "right angle"]], "rem": ["Diameter + point on circle = 90°.", "ዲያሜትር + በክቡ ላይ ያለ ነጥብ = 90°።"]}, {"goal": ["A tangent meets the radius at 90° at the point where it touches.", "ታንጀንት በሚነካበት ነጥብ ላይ ራዲየሱን በ90° ያገኘዋል።"], "steps": [["The radius to the touching point is perpendicular to the tangent.", "ወደሚነካበት ነጥብ የሚሄደው ራዲየስ ለታንጀንቱ ቀጥ ያለ (perpendicular) ነው።", ["tan8", "30°"]], ["In triangle OAP the angle at A is 90°, so angle O = 90° − angle P.", "በሦስት ማዕዘን OAP በA ያለው ማዕዘን 90° ነው፤ ስለዚህ ማዕዘን O = 90° − ማዕዘን P።", ["eq", "O = 90 − 30 = 60°"]], ["Use Pythagoras for lengths: OP² = OA² + AP².", "ለርዝመቶች ፓይታጎረስን ተጠቀሙ፦ OP² = OA² + AP²።", ["eq", "OP² = r² + t²"]]], "ex": ["The angle at P is 25°. Find the angle at O.", "በP ያለው ማዕዘን 25° ነው። በO ያለውን ፈልጉ።", ["tan8", "25°"], [["90 − 25 = 65.", "90 − 25 = 65።"]], "65°", "65°"], "words": [["ታንጀንት", "tangent"], ["ቀጥ ያለ (90°)", "perpendicular"]], "rem": ["Tangent ⊥ radius.", "ታንጀንት ⊥ ራዲየስ።"]}],LUI={"learn": ["📖 Learn first", "📖 መጀመሪያ ተማሩ"], "lesson": ["Lesson", "ትምህርት"], "goal": ["What you will learn", "የምትማሩት"], "step": ["Step", "ደረጃ"], "example": ["Worked example", "የተሠራ ምሳሌ"], "showStep": ["Show the next step", "ቀጣዩን ደረጃ አሳይ"], "answer": ["Answer", "መልስ"], "words": ["Key words", "ቁልፍ ቃላት"], "check": ["Check yourself", "ራሳችሁን ፈትሹ"], "checkNote": ["No score — just practice.", "ነጥብ የለም፤ ልምምድ ብቻ ነው።"], "lookBack": ["Not yet. Look back at the lesson, then try again.", "ገና ነው። ትምህርቱን መለስ ብላችሁ ተመልከቱ፤ ከዚያ እንደገና ሞክሩ።"], "right": ["Right!", "ትክክል!"], "remember": ["Remember", "አስታውሱ"], "play": ["▶ Now practise in the game", "▶ አሁን በጨዋታው ተለማመዱ"], "skip": ["I know this — let me play", "ይህን አውቀዋለሁ፤ ልጫወት"], "back": ["Back", "ተመለስ"], "next": ["Next", "ቀጣይ"], "done": ["✓ Lesson done", "✓ ትምህርቱ ተጠናቋል"], "print": ["🖨 Print handout", "🖨 መማሪያውን አትም"], "practice": ["Practice", "ልምምድ"], "key": ["Answer key (for parents and teachers)", "የመልስ ቁልፍ (ለወላጆችና ለመምህራን)"], "name": ["Name", "ስም"], "date": ["Date", "ቀን"], "lessons": ["Lessons", "ትምህርቶች"], "open": ["Open lesson", "ትምህርቱን ክፈቱ"], "circle": ["Circle the right answer.", "ትክክለኛውን መልስ አክብቡ።"]};
+const lu=k=>(LUI[k]||[k,k])[LANG==="am"?1:0],tw=x=>x?x[LANG==="am"?1:0]:"";
+(function(){const st=document.createElement("style");st.textContent=`.m46big{flex-basis:100%;text-align:center;font-weight:800;line-height:1.3}.colsum{display:inline-block;text-align:right;font-size:clamp(1.8rem,8vw,2.6rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}.colsum .ln{border-top:4px solid #1F3A4D;margin-top:4px}.pv{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.pv span{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:clamp(1.6rem,7vw,2.4rem);min-width:1.4em;border:2px solid #CFE3EE;border-radius:10px;padding:2px 4px}.pv span small{font-size:.6rem;font-weight:700}.pv span.hl{border-color:#E0533D;background:#FDE2DD;color:#E0533D}
+
+#v-lesson .lhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}#v-lesson .lhead h2{margin:0;flex:1;font-size:1.25rem}
+#v-lesson .ldots{display:flex;gap:6px;justify-content:center;margin:6px 0 12px}#v-lesson .ldots i{width:12px;height:12px;border-radius:50%;background:var(--line)}#v-lesson .ldots i.on{background:var(--leaf2)}
+#v-lesson .lcard{background:var(--surface);border:3px solid var(--line);border-radius:var(--r);padding:18px;min-height:280px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+#v-lesson .lkick{font-weight:800;color:var(--sky3);text-transform:uppercase;letter-spacing:.04em;font-size:.85rem}
+#v-lesson .ltext{font-size:1.3rem;font-weight:700;line-height:1.5;max-width:620px}
+#v-lesson .lvis{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;width:100%}
+#v-lesson .lex{display:grid;gap:8px;width:100%;max-width:560px;text-align:left}
+#v-lesson .lex div{background:#F4FBFF;border-left:6px solid var(--sky2);border-radius:10px;padding:8px 12px;font-weight:700;font-size:1.15rem;animation:lin .35s ease}
+#v-lesson .lex .ans{background:#E4F6E6;border-color:var(--leaf2);font-size:1.3rem}
+@keyframes lin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#v-lesson table.lw{border-collapse:collapse;font-size:1.2rem}#v-lesson table.lw td{border:2px solid var(--line);padding:6px 14px}#v-lesson table.lw td:first-child{font-weight:800}
+#v-lesson .rem{background:#FFF8DD;border:3px solid #F5B700;border-radius:18px;padding:14px 18px;font-size:1.35rem;font-weight:800;max-width:600px}
+#v-lesson .chk{width:100%;border-top:2px dashed var(--line);padding-top:10px}#v-lesson .chk .choices{justify-content:center}
+#v-lesson .lnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.learnb.done:after{content:" ✓";color:var(--leaf2)}
+.lesson-print{display:none}
+@media print{body.lprint{background:#fff!important}body.lprint main.wrap,body.lprint .tibeb,body.lprint #party,body.lprint .coach{display:none!important}body.lprint .lesson-print{display:block}
+ .lesson-print{font-size:12pt}.lesson-print h1{font-size:18pt;margin:0 0 4pt}.lesson-print h2{font-size:14pt;margin:12pt 0 4pt;border-bottom:2px solid #F5B700}
+ .lesson-print .pb{page-break-before:always;break-before:page}.lesson-print .lp-step{display:flex;gap:10pt;align-items:center;margin:6pt 0;page-break-inside:avoid}
+ .lesson-print .lp-step .v{flex:0 0 45%}.lesson-print .lp-step .v svg,.lesson-print .lp-q svg{max-width:100%;height:auto;max-height:55mm}
+ .lesson-print .am{font-weight:700}.lesson-print .en{color:#555;font-size:10pt}
+ .lesson-print .lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6pt}.lesson-print .lp-q{page-break-inside:avoid;break-inside:avoid;border:1px solid #ccc;border-radius:8pt;padding:6pt}.lesson-print .lp-q svg{max-height:38mm!important;width:auto!important;max-width:100%}.lesson-print .lp-q .pi{width:40px;height:40px}
+ .lesson-print .lp-opts{display:flex;gap:18pt;flex-wrap:wrap;margin-top:4pt;font-size:13pt}.lesson-print .lp-opts span{display:inline-flex;gap:4pt;align-items:center}
+ .lesson-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;document.head.appendChild(st)})();
+/* drawings used by lessons; each game page supplies the ones it needs (injera, angleSvg, grid…) */
+const LESV={eq:s=>'<div class="m46big" style="font-size:clamp(1.5rem,6vw,2.2rem)">'+String(s).replace(/(\d+)\/(\d+)/g,(m,a,b)=>FR(a,b))+'</div>',
+ icon:k=>img(k,"big"),icons:(...ks)=>'<span style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+ks.map(k=>img(k,"md")).join("")+'</span>',html:s=>s,
+ pv:(n,p)=>{const s=String(n),len=s.length,P=[1,10,100,1000,10000,100000];return '<div class="pv">'+s.split("").map((c,i)=>'<span class="'+(i===p?"hl":"")+'">'+c+'<small>'+(typeof N==="function"?N(P[len-1-i]):P[len-1-i])+'</small></span>').join("")+'</div>'},
+ round:(n,p)=>{const lo=Math.floor(n/p)*p,hi=lo+p,x=40+(n-lo)/p*320;return '<svg class="svgvis" viewBox="0 0 400 90"><line x1="40" x2="360" y1="50" y2="50" stroke="#1F3A4D" stroke-width="4"/><line x1="40" x2="40" y1="38" y2="62" stroke="#1F3A4D" stroke-width="4"/><line x1="360" x2="360" y1="38" y2="62" stroke="#1F3A4D" stroke-width="4"/><line x1="200" x2="200" y1="42" y2="58" stroke="#9DB3C4" stroke-width="3"/><text x="40" y="84" text-anchor="middle" font-size="16" font-weight="700">'+N(lo)+'</text><text x="360" y="84" text-anchor="middle" font-size="16" font-weight="700">'+N(hi)+'</text><circle cx="'+x+'" cy="50" r="9" fill="#E0533D"/><text x="'+x+'" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#E0533D">'+N(n)+'</text></svg>'},
+ col:(a,b,op)=>{const F=typeof N==="function"?N:x=>x;return '<div class="colsum">'+F(a)+'<br>'+op+' '+F(b)+'<div class="ln"></div><span class="qm">?</span></div>'},
+ inj:(n,d)=>typeof injera==="function"?injera(n,d):"",inj2:(a,b,c,d)=>typeof injera==="function"?'<div class="two">'+injera(a,b)+injera(c,d)+'</div>':"",
+ grid100:n=>{let s='<svg class="svgvis" viewBox="0 0 220 220" style="max-width:220px">';for(let i=0;i<100;i++)s+='<rect x="'+(10+(i%10)*20)+'" y="'+(10+Math.floor(i/10)*20)+'" width="20" height="20" fill="'+(i<n?"#2D8FC4":"#fff")+'" stroke="#9DB3C4"/>';return s+'</svg>'},
+ ang:d=>typeof angleSvg==="function"?angleSvg(d,true):"",prot:d=>typeof protractor==="function"?protractor(d):"",
+ tri:k=>typeof triSvg==="function"?triSvg(k==="equi"?[[160,25],[60,198],[260,198]]:k==="isos"?[[160,25],[90,198],[230,198]]:[[110,30],[40,198],[280,198]],k==="equi"?["6 cm","6 cm","6 cm"]:k==="isos"?["5 cm","8 cm","5 cm"]:["4 cm","7 cm","6 cm"]):"",
+ triang:(a,b)=>typeof triSvg==="function"?triSvg([[150,30],[40,198],[280,198]],null,[(180-a-b)+"°",a+"°",b+"°"].map((x,i)=>i===0?"?":x)):"",
+ quad:k=>typeof QUAD!=="undefined"?'<svg class="svgvis" viewBox="0 0 320 220" style="max-width:300px"><path d="'+QUAD[k]+'" fill="#DCEFFB" stroke="#1F3A4D" stroke-width="4" stroke-linejoin="round"/></svg>':"",
+ solid:k=>typeof SOLID!=="undefined"?'<svg class="svgvis" viewBox="0 0 320 210" style="max-width:280px">'+SOLID[k][1]+'</svg>':"",
+ grid:(w,h,f)=>typeof grid==="function"?grid(w,h,!!f):"",box:(l,w,h)=>typeof box==="function"?box(l,w,h):"",
+ clock:t=>'<span class="clk">'+t+'</span>',tally:n=>typeof tally==="function"?tally(n):"",
+ bars:()=>typeof bars==="function"&&typeof ANIM!=="undefined"?bars(ANIM.slice(0,4),[7,3,5,2],1):"",
+ scale:(l,r)=>typeof scale==="function"?scale(l,r,0):"",
+ array:(r,c)=>{let s='<svg class="svgvis" viewBox="0 0 '+(c*30+20)+' '+(r*30+20)+'" style="max-width:'+Math.min(360,c*30+20)+'px">';for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+='<circle cx="'+(25+j*30)+'" cy="'+(25+i*30)+'" r="11" fill="#F5B700"/>';return s+'</svg>'}};
+function lvis(v){if(!v)return"";const f=LESV[v[0]]||(typeof LVX!=="undefined"&&LVX[v[0]]);try{return f?f(...v.slice(1)):""}catch(e){return""}}
+const lesDone=l=>LS.get("les."+GAME.key+"."+l,false);
+let LS_={l:0,p:0,fromStart:false,exN:0,chk:null};
+function lesPages(l){const x=LES[l];const P=[{k:"goal"}];x.steps.forEach((s,i)=>P.push({k:"step",i}));P.push({k:"ex"});if(x.words&&x.words.length)P.push({k:"words"});P.push({k:"check"});P.push({k:"rem"});return P}
+function ensureLessonView(){if($("v-lesson"))return;const s=document.createElement("section");s.id="v-lesson";s.hidden=true;
+ s.innerHTML='<div class="lhead"><span style="font-size:1.8rem">📖</span><h2 id="lTitle"></h2></div><div class="ldots" id="lDots"></div><div class="lcard" id="lCard"></div><div class="lnav"><button class="btn ghost" type="button" id="lBack"></button><button class="btn ghost sm" type="button" id="lSkip"></button><button class="btn go" type="button" id="lNext"></button></div>';
+ $("v-play").after(s);const pr=document.createElement("div");pr.className="lesson-print";pr.id="lPrint";document.body.appendChild(pr);
+ $("lBack").onclick=()=>{if(LS_.p>0){LS_.p--;LS_.exN=0;drawLesson()}else closeLesson()};$("lNext").onclick=()=>{const P=lesPages(LS_.l);if(LS_.p<P.length-1){LS_.p++;LS_.exN=0;LS_.chk=null;drawLesson()}else finishLesson()};
+ $("lSkip").onclick=()=>{LS.set("les."+GAME.key+"."+LS_.l,"skip");G.lvl=LS_.l;closeLesson(true)}}
+function openLesson(l,fromStart){ensureLessonView();LS_={l,p:0,fromStart:!!fromStart,exN:0,chk:null};$("v-setup").hidden=true;$("v-play").hidden=true;$("v-lesson").hidden=false;drawLesson();window.scrollTo(0,0);track("lesson-open",{game:GAME.key,level:l+1})}
+function closeLesson(play){$("v-lesson").hidden=true;if(play)startOrig();else{G.show("setup");addLearn()}}
+function finishLesson(){LS.set("les."+GAME.key+"."+LS_.l,true);track("lesson-done",{game:GAME.key,level:LS_.l+1});G.lvl=LS_.l;$("v-lesson").hidden=true;startOrig()}
+function drawLesson(){const x=LES[LS_.l],P=lesPages(LS_.l),pg=P[LS_.p],lvName=t("levels")[LS_.l]?t("levels")[LS_.l][0]:"";
+ $("lTitle").textContent=lu("lesson")+" · "+lvName;$("lDots").innerHTML=P.map((_,i)=>'<i class="'+(i<=LS_.p?"on":"")+'"></i>').join("");
+ const c=$("lCard");let h="";
+ if(pg.k==="goal")h='<div class="lkick">'+esc(lu("goal"))+'</div><div class="ltext">'+esc(tw(x.goal))+'</div><div class="lvis">'+lvis(x.steps[0][2])+'</div>';
+ if(pg.k==="step"){const s=x.steps[pg.i];h='<div class="lkick">'+esc(lu("step"))+' '+(pg.i+1)+'</div><div class="ltext">'+esc(tw(s))+'</div><div class="lvis">'+lvis(s[2])+'</div>'}
+ if(pg.k==="ex"){const e=x.ex,steps=e[3],n=LS_.exN;h='<div class="lkick">'+esc(lu("example"))+'</div><div class="ltext">'+esc(LANG==="am"?e[1]:e[0])+'</div><div class="lvis">'+lvis(e[2])+'</div><div class="lex">'+
+   steps.slice(0,n).map((s,i)=>'<div>'+(i+1)+'. '+esc(tw(s))+'</div>').join("")+(n>=steps.length?'<div class="ans">'+esc(lu("answer"))+': '+esc(LANG==="am"?e[5]:e[4])+'</div>':'')+'</div>'+
+   (n<steps.length?'<button class="btn sun" type="button" id="exMore">'+esc(lu("showStep"))+'</button>':'')}
+ if(pg.k==="words")h='<div class="lkick">'+esc(lu("words"))+'</div><table class="lw">'+x.words.map(w=>'<tr><td>'+esc(w[0])+'</td><td>'+esc(w[1])+'</td></tr>').join("")+'</table>';
+ if(pg.k==="check"){if(!LS_.chk)LS_.chk=[0,1].map(()=>checkQ(LS_.l));h='<div class="lkick">'+esc(lu("check"))+'</div><div class="muted">'+esc(lu("checkNote"))+'</div>'+LS_.chk.map((q,i)=>chkHtml(q,i)).join("")}
+ if(pg.k==="rem")h='<div class="lkick">'+esc(lu("remember"))+'</div><div class="rem">'+esc(tw(x.rem))+'</div><button class="btn ghost" type="button" id="lPrintB">'+esc(lu("print"))+'</button>';
+ c.innerHTML=h;
+ const more=$("exMore");if(more)more.onclick=()=>{LS_.exN++;drawLesson()};const pb=$("lPrintB");if(pb)pb.onclick=()=>printLesson(LS_.l);
+ c.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.ck.split("|");const q=LS_.chk[+i];if(q.got)return;if(k===q.R.ans||(q.R.alt||[]).includes(k)){q.got=true;q.msg="right"}else{q.no=(q.no||[]).concat(k);q.msg="no"}drawLesson()});
+ c.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{LS_.p=1;drawLesson()});
+ $("lBack").textContent="← "+lu("back");
+ $("lNext").textContent=LS_.p<P.length-1?lu("next")+" →":lu("play");
+ $("lSkip").hidden=!(LS_.fromStart&&LS_.p===0);$("lSkip").textContent=lu("skip")}
+function checkQ(l){for(let i=0;i<20;i++){const d=GAME.make(l,false),R=GAME.view(d);if(R.type==="choice")return{d,R}}return{d:null,R:{q:"",opts:[],ans:""}}}
+function chkHtml(q,i){const R=q.R;return '<div class="chk"><div class="ltext" style="font-size:1.1rem">'+esc(R.q)+'</div><div class="vis" style="border:0;box-shadow:none;min-height:0">'+(R.vis||"")+'</div><div class="choices '+(R.ccls||"")+'">'+
+ R.opts.map(o=>'<button class="choice opt'+(q.got&&o.k===R.ans?" ok":"")+((q.no||[]).includes(o.k)?" no":"")+'" type="button" data-ck="'+i+'|'+esc(o.k)+'">'+o.html+'</button>').join("")+'</div>'+
+ (q.msg==="right"?'<div class="note">'+esc(lu("right"))+(R.note?" "+esc(R.note):"")+'</div>':q.msg==="no"?'<div class="note" style="color:#C0392B">'+esc(lu("lookBack"))+' <button class="btn ghost sm" type="button" data-goto="1">↩ '+esc(lu("step"))+' 1</button></div>':"")+'</div>'}
+/* printable handout: the lesson in both languages, 10 practice questions, then the answer key */
+function printLesson(l){const x=LES[l],lvn=PAGE_T.am.levels[l][0]+" · "+PAGE_T.en.levels[l][0],B=(p)=>'<div class="am">'+esc(p[1])+'</div><div class="en">'+esc(p[0])+'</div>';
+ const saveL=LANG;let h='<h1>📖 '+esc(PAGE_T.am.title)+' · '+esc(PAGE_T.en.title)+'</h1><div>'+esc(lvn)+'</div><div style="margin:6pt 0">'+esc(LUI.name[1])+' / '+esc(LUI.name[0])+': ____________________ &nbsp; '+esc(LUI.date[1])+' / '+esc(LUI.date[0])+': __________</div>';
+ h+='<h2>'+esc(LUI.goal[1])+' · '+esc(LUI.goal[0])+'</h2>'+B(x.goal);
+ x.steps.forEach((s,i)=>{h+='<div class="lp-step"><div style="flex:1"><b>'+(i+1)+'.</b> '+B(s)+'</div><div class="v">'+lvis(s[2])+'</div></div>'});
+ const e=x.ex;h+='<h2>'+esc(LUI.example[1])+' · '+esc(LUI.example[0])+'</h2><div class="lp-step"><div style="flex:1">'+B([e[0],e[1]])+e[3].map((s,i)=>'<div>'+(i+1)+'. '+esc(s[1])+' <span class="en">'+esc(s[0])+'</span></div>').join("")+'<div><b>'+esc(LUI.answer[1])+': '+esc(e[5])+'</b> <span class="en">'+esc(e[4])+'</span></div></div><div class="v">'+lvis(e[2])+'</div></div>';
+ if(x.words&&x.words.length)h+='<h2>'+esc(LUI.words[1])+' · '+esc(LUI.words[0])+'</h2>'+x.words.map(w=>'<span style="display:inline-block;margin:2pt 10pt 2pt 0"><b>'+esc(w[0])+'</b> — '+esc(w[1])+'</span>').join("");
+ h+='<h2>'+esc(LUI.remember[1])+' · '+esc(LUI.remember[0])+'</h2>'+B(x.rem);
+ const qs=[];for(let i=0;i<40&&qs.length<10;i++){const q=checkQ(l);if(q.d&&!qs.some(z=>JSON.stringify(z.d)===JSON.stringify(q.d)))qs.push(q)}
+ const L=["A","B","C","D"];h+='<div class="pb"></div><h2>'+esc(LUI.practice[1])+' · '+esc(LUI.practice[0])+'</h2><div class="en">'+esc(LUI.circle[1])+' '+esc(LUI.circle[0])+'</div>';
+ h+='<div class="lp-grid">';qs.forEach((q,i)=>{h+='<div class="lp-q"><b>'+(i+1)+'. '+esc(q.R.q)+'</b><div>'+(q.R.vis||"")+'</div><div class="lp-opts">'+q.R.opts.map((o,j)=>'<span>'+L[j]+') '+o.html+'</span>').join("")+'</div></div>'});h+='</div>';
+ h+='<div class="pb"></div><h2>'+esc(LUI.key[1])+' · '+esc(LUI.key[0])+'</h2>'+qs.map((q,i)=>{const j=q.R.opts.findIndex(o=>o.k===q.R.ans);return '<div>'+(i+1)+'. '+L[j]+') '+q.R.opts[j].html+(q.R.note?' <span class="en">— '+esc(q.R.note)+'</span>':'')+'</div>'}).join("");
+ $("lPrint").innerHTML=h;document.body.classList.add("lprint");track("lesson-print",{game:GAME.key,level:l+1});setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("lprint"),600)},80)}
+/* setup screen: a Learn first button; Start opens the lesson the first time */
+const startOrig=$("startBtn").onclick;
+function addLearn(){let b=$("learnBtn");if(!LES[G.lvl]){if(b)b.hidden=true;return}if(!b){b=document.createElement("button");b.type="button";b.id="learnBtn";b.className="btn sun learnb";$("startBtn").before(b);b.onclick=()=>openLesson(G.lvl,false)}
+ b.hidden=false;b.textContent=lu("learn");b.classList.toggle("done",lesDone(G.lvl)===true)}
+const _gshow=G.show;G.show=v=>{if($("v-lesson"))$("v-lesson").hidden=true;_gshow(v);if(v==="setup")addLearn()};
+$("startBtn").onclick=()=>{if(LES[G.lvl]&&!lesDone(G.lvl))openLesson(G.lvl,true);else startOrig()};
+$("levels").addEventListener("click",()=>setTimeout(addLearn,0));onLang.push(()=>{addLearn();if($("v-lesson")&&!$("v-lesson").hidden)drawLesson()});addLearn();
+(function(){const q=new URLSearchParams(location.search).get("learn");if(q!=null&&LES[+q]){G.lvl=+q;openLesson(+q,false)}})();
+
+
+</script>
+</body>
+</html>
