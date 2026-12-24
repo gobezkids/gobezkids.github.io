@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gobez Kids</title>
+<meta name="theme-color" content="#6EC6F0">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gobez Kids">
+<style>@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(../fonts/andika-400.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url(../fonts/andika-700.woff2) format("woff2")}
+@font-face{font-family:"Fidel";font-weight:400;font-display:swap;src:url(../fonts/fidel-400.woff2) format("woff2")}
+@font-face{font-family:"Fidel";font-weight:700;font-display:swap;src:url(../fonts/fidel-700.woff2) format("woff2")}
+:root{--sky:#BFE6FA;--sky2:#6EC6F0;--sky3:#2D8FC4;--sun:#FFD54A;--sun2:#F5B700;--leaf:#5DBB63;--leaf2:#2E8B3E;--ink:#1F3A4D;--muted:#4F6577;
+ --bg:#EAF7FE;--surface:#FFFFFF;--line:#CFE6F3;--red:#E0533D;--r:24px;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika","Fidel",system-ui,sans-serif;font-size:19px;line-height:1.45;min-height:100vh;display:flex;flex-direction:column}
+:lang(am) body,body:lang(am){font-family:"Fidel","Andika",system-ui,sans-serif}
+.fidel{font-family:"Fidel",system-ui,sans-serif}.latin{font-family:"Andika",system-ui,sans-serif}
+button{font:inherit;color:inherit}
+a{color:var(--sky3)}
+[hidden]{display:none!important}
+/* the Ethiopian pattern border (ጥበብ) */
+.tibeb{height:18px;flex:none;background-color:var(--leaf2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='18'%3E%3Crect width='28' height='3' fill='%232D8FC4'/%3E%3Crect y='15' width='28' height='3' fill='%232D8FC4'/%3E%3Cpath d='M14 4.5l4.5 4.5-4.5 4.5-4.5-4.5z' fill='%23FFD54A'/%3E%3Cpath d='M0 4.5l4.5 4.5L0 13.5zM28 4.5l-4.5 4.5 4.5 4.5z' fill='%23FFD54A'/%3E%3Ccircle cx='14' cy='9' r='1.4' fill='%23E0533D'/%3E%3C/svg%3E");background-size:28px 18px}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));flex:1}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top .grow{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 22px;border-radius:999px;border:3px solid transparent;background:var(--surface);color:var(--ink);font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 rgba(31,58,77,.15);transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(31,58,77,.15)}
+.btn:focus-visible,.tile:focus-visible,.pick:focus-visible{outline:4px solid var(--sun2);outline-offset:3px}
+.btn.go{background:var(--leaf2);color:#fff}.btn.sun{background:var(--sun);color:var(--ink)}.btn.sky{background:var(--sky3);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line);box-shadow:none}.btn.sm{min-height:46px;padding:6px 16px;font-size:.95rem}
+.btn:disabled{opacity:.45;cursor:default}
+.langb{min-width:96px}
+.panel{background:var(--surface);border-radius:var(--r);padding:18px;box-shadow:0 4px 0 rgba(31,58,77,.08);border:2px solid var(--line)}
+.stack{display:flex;flex-direction:column;gap:12px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1,h2,h3{margin:0;line-height:1.2}
+.muted{color:var(--muted)}.small{font-size:.9rem}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg button{min-height:56px;padding:8px 18px;border-radius:18px;border:3px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--leaf2);background:#E4F6E6}
+.stars{display:inline-flex;align-items:center;gap:4px;font-weight:700;background:#FFF6D6;border-radius:999px;padding:4px 12px;border:2px solid var(--sun)}
+.pic{display:block;width:100%;height:100%}
+.voice{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);background:var(--surface);border:2px dashed var(--sky2);border-radius:999px;padding:6px 14px}
+/* coach (practice round) */
+.coach{position:sticky;bottom:8px;z-index:45;margin-top:14px;background:var(--surface);border:3px solid var(--sun2);border-left-width:12px;border-radius:var(--r);padding:12px 16px;box-shadow:0 8px 22px rgba(31,58,77,.22);display:flex;flex-direction:column;gap:8px}
+.coach .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.coach p{margin:0;font-size:1.15rem}
+.glow{outline:5px solid var(--sun2)!important;outline-offset:4px;animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{from{outline-color:var(--sun2)}to{outline-color:rgba(245,183,0,.2)}}
+/* celebration */
+.party{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(31,58,77,.45)}
+.party .bx{background:var(--surface);border-radius:28px;padding:24px;max-width:440px;width:100%;text-align:center;border:4px solid var(--sun);display:flex;flex-direction:column;gap:14px;align-items:center}
+.party .big{font-size:2.6rem;font-weight:700;color:var(--leaf2)}
+.rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;border-top:2px dashed var(--line);padding-top:12px;width:100%}
+.rate button{width:64px;height:56px;border-radius:18px;border:3px solid var(--line);background:#fff;font-size:1.8rem;cursor:pointer}
+.rate button:active{transform:scale(.95)}
+.party .star{width:96px;height:96px;animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.2) rotate(-30deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:4px;z-index:49;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.msg{min-height:1.6em;font-weight:700;font-size:1.15rem;text-align:center}
+.msg.yay{color:var(--leaf2)}
+.nextwrap{display:flex;justify-content:center;margin:8px 0}.nextbtn{min-width:200px;font-size:1.25rem;min-height:62px}.msg.hmm{color:var(--sky3)}
+.foot{font-size:.9rem;color:var(--muted);text-align:center;padding:6px 16px 14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* shared game pieces: level list, progress dots, answer buttons */
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.levels button{min-height:84px;border-radius:20px;border:3px solid var(--line);background:var(--surface);text-align:left;padding:12px 16px;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:0 3px 0 rgba(31,58,77,.1)}
+.levels button b{font-size:1.15rem}.levels button span{color:var(--muted);font-size:.9rem}
+.levels button[aria-pressed="true"]{border-color:var(--leaf2);background:#E4F6E6}
+.prog{display:flex;gap:8px;justify-content:center;margin:4px 0 10px}
+.prog i{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--line);display:block}.prog i.on{background:var(--sun);border-color:var(--sun2)}
+.q{font-size:1.3rem;font-weight:700;text-align:center;min-height:1.6em;margin:2px 0 10px}
+.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.choice{min-width:84px;min-height:84px;padding:6px 14px;border-radius:22px;border:0;background:var(--sun);font-size:2.2rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 var(--sun2);color:var(--ink)}
+.choice:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sun2)}
+.choice.used{visibility:hidden}.choice.no{opacity:.4}.choice.ok{background:var(--leaf);box-shadow:0 5px 0 var(--leaf2);color:#fff}
+@media (max-width:420px){.choice{min-width:70px;min-height:70px;font-size:1.9rem}}
+
+.vis{max-width:640px;margin:0 auto;background:var(--surface);border-radius:var(--r);border:3px solid var(--line);padding:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;box-shadow:0 4px 0 rgba(31,58,77,.08);min-height:120px}
+.pi{display:inline-block;width:56px;height:56px;vertical-align:middle}.pi svg{width:100%;height:100%;display:block}
+.pi.big{width:min(150px,38vw);height:min(150px,38vw)}.pi.md{width:84px;height:84px}.pi.sm{width:40px;height:40px}
+.choice.opt{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:1.35rem;line-height:1.15;padding:8px 14px;min-width:96px}
+.choice.opt .pi{width:58px;height:58px}.choice.opt small{font-size:.95rem;font-weight:700}
+.choices.txt .choice.opt{font-size:1.25rem;min-width:120px}
+.choices.num .choice.opt{font-size:2rem;min-width:84px}
+.tapk{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tapk.ok{outline:5px solid var(--leaf2);outline-offset:3px;border-radius:12px}
+.tapk.no{opacity:.45}
+.note{text-align:center;color:var(--leaf2);font-weight:700;min-height:1.3em;margin-top:6px}
+.slot{display:inline-grid;place-items:center;min-width:64px;min-height:64px;border:3px dashed var(--sky2);border-radius:16px;background:#F4FBFF;padding:4px 8px;font-weight:700}
+.slot.f{border-style:solid;border-color:var(--leaf2);background:#E4F6E6}
+.slot .pi{width:48px;height:48px}
+
+.tfs{flex-basis:100%;text-align:center;font-size:1.45rem;font-weight:800;line-height:1.35;padding:4px 8px}
+.choices.tf .choice.opt{min-width:130px}.tfm{font-size:2rem;line-height:1}
+.steps{display:grid;gap:8px;width:100%}
+.steps .slot{width:100%;min-height:92px;flex-direction:column;display:flex;align-items:center;justify-content:center;padding:4px 2px;font-size:.9rem}
+.steps .slot small{font-size:.8rem;line-height:1.1;text-align:center}
+.steps .n{font-weight:700;color:var(--muted);text-align:center}
+.bignum{font-size:2rem;font-weight:800}
+.choice.opt small{max-width:170px}
+.m46big{flex-basis:100%;text-align:center;font-size:clamp(2rem,9vw,3rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.m46big .hl{color:#E0533D;text-decoration:underline;text-decoration-thickness:4px}
+.m46big .box{display:inline-block;min-width:1.3em;border:3px dashed var(--sky2);border-radius:12px;color:var(--sky3);padding:0 .2em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em;font-weight:800}
+.fr b{padding:0 .15em .08em;border-bottom:3px solid currentColor}.fr i{font-style:normal;padding-top:.08em}
+.wp{flex-basis:100%;display:flex;gap:12px;align-items:center;text-align:left;font-size:1.25rem;font-weight:700;line-height:1.45}
+.wp .pi{width:64px;height:64px;flex:none}
+.colsum{display:inline-block;text-align:right;font-size:clamp(1.8rem,8vw,2.6rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}
+.colsum .ln{border-top:4px solid #1F3A4D;margin-top:4px}.colsum .qm{color:var(--sky3)}
+.choices.num .choice.opt .fr{font-size:1.6rem}
+.svgvis{width:min(420px,88vw);height:auto;display:block;margin:0 auto}
+
+.vis:empty{display:none}
+.sent{font:700 clamp(1.25rem,5vw,1.7rem)/1.5 "Andika","Fidel",system-ui,sans-serif;text-align:center;padding:4px 10px}
+.psg{text-align:left;font:1.08rem/1.65 "Andika","Fidel",system-ui,sans-serif;max-height:42vh;overflow:auto;padding:4px 12px;flex-basis:100%}.psg b{font-size:1.15rem}
+.choices.txt .choice.opt{font-size:1.1rem;max-width:280px}
+.choice.opt small{max-width:200px}
+</style>
+<script src="../analytics-config.js"></script><script src="../telemetry.js"></script>
+</head>
+<body>
+<div class="tibeb" aria-hidden="true"></div>
+<main class="wrap">
+ <div class="top">
+  <a class="btn ghost sm" href="../index.html">← <span data-t="home"></span></a>
+  <h1 class="grow" style="font-size:clamp(1.15rem,4.6vw,1.5rem);flex:1 1 120px" data-t="title"></h1>
+  <span class="stars" id="starCount" aria-live="polite"></span>
+  <button class="btn ghost sm langb" type="button" data-lang data-t="lang"></button>
+ </div>
+ <section id="v-setup" class="panel stack">
+  <h2 data-t="chooseLvl"></h2>
+  <div class="levels" id="levels"></div>
+  <div class="row"><button class="btn go" type="button" id="startBtn" data-t="start"></button><button class="btn ghost" type="button" id="tutBtn" data-t="practice"></button></div>
+  <p class="muted small" data-t="howTo"></p>
+  <span class="voice">🔈 <span data-t="voice"></span></span>
+ </section>
+ <section id="v-play" hidden>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <div class="q" id="q" aria-live="polite"></div>
+
+  <div class="vis" id="vis"></div>
+  <div class="choices" id="choices"></div>
+  <div class="note" id="note"></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><span id="extraBtns" class="row"></span><button class="btn ghost sm" type="button" id="backBtn" data-t="newLvl"></button></div>
+ </section>
+</main>
+<div class="tibeb" aria-hidden="true"></div>
+<script>/* Gobez Kids — shared helpers: language, storage, stars, celebration, practice coach, anonymous counting. */
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem("gk."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("gk."+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const COMMON_T={
+ en:{lang:"አማርኛ",home:"Home",playAgain:"Play again",next:"Next",skip:"Skip practice",practice:"Practice round",gotIt:"Let's play!",
+  voice:"Voices coming soon",rateQ:"Did you like this game?",rateThanks:"Thank you!",starEarned:"You earned a star!",yay:["Great job!","Well done!","You did it!","Super!","Gobez!"],tryAgain:"Try again — you can do it!",
+  coachTitle:"Practice round",soon:"Coming soon",grade:"Grade",nextQ:"Next →"},
+ am:{lang:"English",home:"መነሻ",playAgain:"እንደገና ተጫወቱ",next:"ቀጥል",skip:"ልምምዱን ዝለሉ",practice:"የልምምድ ዙር",gotIt:"እንጫወት!",
+  voice:"ድምፅ በቅርቡ",rateQ:"ጨዋታውን ወደዳችሁት?",rateThanks:"እናመሰግናለን!",starEarned:"ኮከብ አገኛችሁ!",yay:["ጎበዝ!","በጣም ጥሩ!","አደረጋችሁት!","ጎበዝ ልጆች!","ዋው!"],tryAgain:"እንደገና ሞክሩ፤ ትችላላችሁ!",
+  coachTitle:"የልምምድ ዙር",soon:"በቅርቡ",grade:"ክፍል",nextQ:"ቀጣይ →"}};
+let LANG=LS.get("lang",null)||((navigator.language||"").toLowerCase().indexOf("am")===0?"am":"en");
+let PAGE_T={en:{},am:{}};
+const t=k=>{const d=PAGE_T[LANG][k]!==undefined?PAGE_T[LANG][k]:COMMON_T[LANG][k];return d===undefined?k:d};
+const yay=()=>{const a=t("yay");return a[Math.floor(Math.random()*a.length)]};
+const onLang=[];
+function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});
+ document.querySelectorAll("[data-tt]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.tt)));if(PAGE_T[LANG].pageTitle)document.title=PAGE_T[LANG].pageTitle;onLang.forEach(f=>f())}
+function setLang(l){LANG=l;LS.set("lang",l);applyLang()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b)setLang(LANG==="am"?"en":"am")});
+/* stars: one per finished board or round, kept per game and level */
+const stars={get(g,l){const s=LS.get("stars",{});return l==null?Object.keys(s).filter(k=>k.split(".")[0]===g).reduce((a,k)=>a+s[k],0):(s[g+"."+l]||0)},
+ add(g,l){const s=LS.get("stars",{});s[g+"."+l]=(s[g+"."+l]||0)+1;LS.set("stars",s)},
+ total(){const s=LS.get("stars",{});return Object.values(s).reduce((a,b)=>a+b,0)}};
+const STAR_SVG='<svg viewBox="0 0 36 36" class="star" aria-hidden="true"><path fill="#FFAC33" d="M27.287 34.627c-.404 0-.806-.124-1.152-.371L18 28.422l-8.135 5.834a1.97 1.97 0 0 1-2.312-.008 1.971 1.971 0 0 1-.721-2.194l3.034-9.792-8.062-5.681a1.98 1.98 0 0 1-.708-2.203 1.978 1.978 0 0 1 1.866-1.363L12.947 13l3.179-9.549a1.976 1.976 0 0 1 3.749 0L23 13l10.036.015a1.975 1.975 0 0 1 1.159 3.566l-8.062 5.681 3.034 9.792a1.97 1.97 0 0 1-.72 2.194 1.957 1.957 0 0 1-1.16.379z"/></svg>';
+/* celebration with a star */
+function party(title,sub,buttons){const old=$("party");if(old)old.remove();const p=document.createElement("div");p.className="party";p.id="party";p.setAttribute("role","dialog");p.setAttribute("aria-modal","true");
+ p.innerHTML='<div class="bx">'+STAR_SVG+'<div class="big"></div><div class="muted sub"></div><div class="row" style="justify-content:center"></div></div>';
+ p.querySelector(".big").textContent=title;p.querySelector(".sub").textContent=sub||"";const row=p.querySelector(".row");
+ buttons.forEach(([label,cls,fn])=>{const b=document.createElement("button");b.type="button";b.className="btn "+cls;b.textContent=label;b.onclick=()=>{p.remove();fn()};row.appendChild(b)});
+ rateRow(p.querySelector(".bx"));document.body.appendChild(p);row.firstChild&&row.firstChild.focus();confetti()}
+/* 👍 / 👎 after a finished round, at most once per game per day; sent only as an anonymous count */
+function rateRow(box){const parts=location.pathname.split("/").filter(Boolean);if(parts.length&&/\.html$/.test(parts[parts.length-1]))parts.pop();const game=parts.pop()||"home";
+ const key="rated."+game+"."+new Date().toISOString().slice(0,10);if(LS.get(key,false))return;
+ const r=document.createElement("div");r.className="rate";r.innerHTML='<span></span><button type="button" data-v="like" aria-label="Like">👍</button><button type="button" data-v="dislike" aria-label="Dislike">👎</button>';
+ r.firstChild.textContent=t("rateQ");r.querySelectorAll("button").forEach(b=>b.onclick=()=>{LS.set(key,true);track("rating",{game,value:b.dataset.v});r.innerHTML="";const s=document.createElement("b");s.textContent=t("rateThanks");r.appendChild(s)});box.appendChild(r)}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const cols=["#FFD54A","#5DBB63","#6EC6F0","#E0533D","#F5B700"];
+ for(let i=0;i<40;i++){const c=document.createElement("div");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%cols.length];c.style.animationDuration=(1.6+Math.random()*1.6)+"s";c.style.animationDelay=(Math.random()*.4)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
+/* the practice-round coach: a box with text, optional buttons, and a glow on the thing to tap */
+const coach={el:null,
+ show(text,opts={}){let c=this.el;if(!c){c=document.createElement("div");c.className="coach";c.id="coach";c.innerHTML='<div class="ch"><b></b><button type="button" class="btn ghost sm skip"></button></div><p aria-live="polite"></p><div class="row btns"></div>';
+   (opts.parent||document.querySelector(".wrap")).appendChild(c);this.el=c}
+  c.querySelector("b").textContent=t("coachTitle");const sk=c.querySelector(".skip");sk.textContent=t("skip");sk.hidden=!opts.onSkip;sk.onclick=()=>opts.onSkip&&opts.onSkip();
+  c.querySelector("p").textContent=text;const row=c.querySelector(".btns");row.innerHTML="";
+  (opts.buttons||[]).forEach(([label,cls,fn])=>{const b=document.createElement("button");b.type="button";b.className="btn "+cls;b.textContent=label;b.onclick=fn;row.appendChild(b)});row.hidden=!(opts.buttons||[]).length},
+ glow(els){document.querySelectorAll(".glow").forEach(e=>e.classList.remove("glow"));(els||[]).forEach(e=>e&&e.classList.add("glow"));
+  const f=(els||[]).find(Boolean);if(f&&this.el){requestAnimationFrame(()=>{const r=f.getBoundingClientRect(),c=this.el.getBoundingClientRect();if(r.bottom>c.top-8||r.top<0)window.scrollBy({top:r.bottom-(c.top-24),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}},
+ hide(){this.glow([]);if(this.el){this.el.remove();this.el=null}}};
+/* the Next button: after a right answer the screen waits until the child is ready */
+function showNext(cb){let w=$("nextWrap");if(!w){w=document.createElement("div");w.id="nextWrap";w.className="nextwrap";const m=$("msg");m.parentNode.insertBefore(w,m.nextSibling)}
+ w.innerHTML="";const b=document.createElement("button");b.type="button";b.className="btn go nextbtn";b.id="nextBtn";b.textContent=t("nextQ");b.onclick=()=>{w.innerHTML="";cb()};w.appendChild(b);
+ requestAnimationFrame(()=>{const r=b.getBoundingClientRect();if(r.bottom>innerHeight-8)b.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}
+function clearNext(){const w=$("nextWrap");if(w)w.innerHTML=""}
+onLang.push(()=>{const b=$("nextBtn");if(b)b.textContent=t("nextQ")});
+/* anonymous counting (only if the site has an analytics ID; never names or anything typed) */
+const track=(name,data)=>{try{if(window.gamesTrack)window.gamesTrack(name,Object.assign({lang:LANG},data||{}))}catch(e){}};
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{})}
+
+/* Shared round flow for the level-based games: level list, 5 questions per round, star, practice round. */
+function makeGame(o){/* o: {key, nQ, renderQ(), onLang()} */
+ const G={lvl:LS.get(o.key+".lvl",0),qi:0,tut:null,timers:[]};
+ G.later=(ms,f)=>G.timers.push(setTimeout(f,ms));
+ G.say=(s,cls)=>{const m=$("msg");m.textContent=s||"";m.className="msg "+(cls||"")};
+ G.prog=()=>{const p=$("prog");p.innerHTML="";for(let i=0;i<(o.nQ||5);i++){const e=document.createElement("i");if(i<G.qi)e.className="on";p.appendChild(e)}p.hidden=!!G.tut};
+ G.renderSetup=()=>{$("starCount").innerHTML="⭐ "+stars.get(o.key);const box=$("levels");box.innerHTML="";const L=t("levels");if(G.lvl>=L.length)G.lvl=0;
+  L.forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(i===G.lvl));b.innerHTML="<b></b><span></span>";
+   b.firstChild.textContent=(i+1)+". "+l[0]+(stars.get(o.key,i)?"  ⭐"+stars.get(o.key,i):"");b.lastChild.textContent=l[1];b.onclick=()=>{G.lvl=i;LS.set(o.key+".lvl",i);G.renderSetup()};box.appendChild(b)})};
+ G.show=v=>{clearNext();G.timers.forEach(clearTimeout);G.timers=[];$("v-setup").hidden=v!=="setup";$("v-play").hidden=v!=="play";if(v==="setup"){coach.hide();G.tut=null;G.renderSetup()}window.scrollTo(0,0)};
+ G.right=()=>{G.say(yay(),"yay");if(G.tut){coach.glow([]);coach.show(t("tutDone"),{buttons:[[t("gotIt"),"go",()=>G.tut.end("done")]]});return}
+  G.qi++;G.prog();showNext(()=>{if(G.qi>=(o.nQ||5))G.finish();else o.renderQ()})};
+ G.finish=()=>{stars.add(o.key,G.lvl);$("starCount").innerHTML="⭐ "+stars.get(o.key);track("board-done",{game:o.key,level:G.lvl+1});
+  party(t("roundDone"),t("starEarned"),[[t("playAgain"),"go",G.start],[t("newLvl"),"ghost",()=>G.show("setup")]])};
+ G.start=()=>{coach.hide();G.tut=null;G.qi=0;G.show("play");G.prog();o.renderQ();track("game-start",{game:o.key,level:G.lvl+1})};
+ G.startTut=()=>{G.qi=0;G.show("play");G.tut={stage:0,end:how=>{LS.set(o.key+"Tut",true);track("practice-end",{game:o.key,how});G.start()}};G.prog();track("practice-start",{game:o.key});o.renderQ();o.tutStart&&o.tutStart()};
+ G.coach=(k,glow)=>{coach.show(typeof k==="function"?k():t(k),{onSkip:()=>G.tut&&G.tut.end("skip")});coach.glow(glow||[])};
+ $("startBtn").onclick=()=>{if(!LS.get(o.key+"Tut",false))G.startTut();else G.start()};
+ $("tutBtn").onclick=G.startTut;$("backBtn").onclick=()=>G.show("setup");
+ onLang.push(()=>{G.renderSetup();if(!$("v-play").hidden&&o.onLang)o.onLang();if(G.tut&&coach.el){coach.el.querySelector("b").textContent=t("coachTitle");coach.el.querySelector(".skip").textContent=t("skip")}});
+ return G}
+</script>
+<script>
+const CFG={},PICS={"27a1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#3B88C3\" d=\"M36 32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v28z\"/><path fill=\"#FFF\" d=\"M7 14h9V7l13 11-13 11v-7H7z\"/></svg>", "1f504": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#3B88C3\" d=\"M36 32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v28z\"/><path fill=\"#FFF\" d=\"m22.242 22.242 2.829 2.829c-3.905 3.905-10.237 3.904-14.143-.001a9.968 9.968 0 0 1-2.854-8.225l-4.037.367c-.215 3.84 1.128 7.752 4.062 10.687 5.467 5.467 14.333 5.468 19.799 0l2.828 2.828.849-9.334-9.333.849zM27.899 8.1C22.431 2.633 13.568 2.633 8.1 8.1L5.272 5.272l-.849 9.334 9.334-.849-2.829-2.829c3.906-3.905 10.236-3.905 14.142 0a9.975 9.975 0 0 1 2.856 8.226l4.036-.366c.216-3.841-1.128-7.753-4.063-10.688z\"/></svg>", "1f4ad": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#BDDDF4\" d=\"M35 12a7 7 0 0 0-7-7c-1.167 0-2.265.29-3.232.794-2.082-2.827-5.425-4.669-9.205-4.669-5.132 0-9.475 3.38-10.923 8.036A5.997 5.997 0 0 0 0 15a5.996 5.996 0 0 0 5.021 5.913C5.237 24.862 8.498 28 12.5 28c2.176 0 4.13-.933 5.5-2.413A7.472 7.472 0 0 0 23.5 28c4.143 0 7.5-3.357 7.5-7.5a7.5 7.5 0 0 0-.289-2.045A7.001 7.001 0 0 0 35 12z\"/><circle cx=\"4\" cy=\"31\" r=\"3\" fill=\"#BDDDF4\"/></svg>", "2709": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#CCD6DD\" d=\"M36 27a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v18z\"/><path fill=\"#99AAB5\" d=\"M11.95 17.636.637 28.949c-.027.028-.037.063-.06.091.34.57.814 1.043 1.384 1.384.029-.023.063-.033.09-.06L13.365 19.05a1 1 0 0 0-1.415-1.414M35.423 29.04c-.021-.028-.033-.063-.06-.09L24.051 17.636a1 1 0 1 0-1.415 1.414l11.313 11.314c.026.026.062.037.09.06a3.978 3.978 0 0 0 1.384-1.384\"/><path fill=\"#99AAB5\" d=\"M32 5H4a4 4 0 0 0-4 4v1.03l14.528 14.496a4.882 4.882 0 0 0 6.884 0L36 10.009V9a4 4 0 0 0-4-4z\"/><path fill=\"#E1E8ED\" d=\"M32 5H4A3.992 3.992 0 0 0 .405 7.275l14.766 14.767a4 4 0 0 0 5.657 0L35.595 7.275A3.991 3.991 0 0 0 32 5z\"/></svg>", "1f4a1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#FFD983\" d=\"M29 11.06c0 6.439-5 7.439-5 13.44 0 3.098-3.123 3.359-5.5 3.359-2.053 0-6.586-.779-6.586-3.361C11.914 18.5 7 17.5 7 11.06 7 5.029 12.285.14 18.083.14 23.883.14 29 5.029 29 11.06z\"/><path fill=\"#CCD6DD\" d=\"M22.167 32.5c0 .828-2.234 2.5-4.167 2.5-1.933 0-4.167-1.672-4.167-2.5 0-.828 2.233-.5 4.167-.5 1.933 0 4.167-.328 4.167.5z\"/><path fill=\"#FFCC4D\" d=\"M22.707 10.293a.999.999 0 0 0-1.414 0L18 13.586l-3.293-3.293a.999.999 0 1 0-1.414 1.414L17 15.414V26a1 1 0 1 0 2 0V15.414l3.707-3.707a.999.999 0 0 0 0-1.414z\"/><path fill=\"#99AAB5\" d=\"M24 31a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-6h12v6z\"/><path fill=\"#CCD6DD\" d=\"M11.999 32a1 1 0 0 1-.163-1.986l12-2a.994.994 0 0 1 1.15.822.999.999 0 0 1-.822 1.15l-12 2a.927.927 0 0 1-.165.014zm0-4a1 1 0 0 1-.163-1.986l12-2a.995.995 0 0 1 1.15.822.999.999 0 0 1-.822 1.15l-12 2a.927.927 0 0 1-.165.014z\"/></svg>", "1f5fa": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#CCD6DD\" d=\"M12 7.607 3 5.196c-1.657-.444-3 .539-3 2.197v20c0 1.656 1.343 3.359 3 3.804l9 2.411V7.607zm12 22.786 9 2.411c1.656.443 3-.54 3-2.196v-20c0-1.657-1.344-3.36-3-3.804l-9-2.411v26z\"/><path fill=\"#E1E8ED\" d=\"m24 30.392-12 3.215v-26l12-3.215z\"/><path fill=\"#55ACEE\" d=\"M12 9.607 4 7.463c-1.104-.296-2 .36-2 1.464v18c0 1.104.896 2.24 2 2.535l8 2.145v-22zm20-1.072-8-2.144v22l8 2.144c1.104.296 2-.359 2-1.465v-18c0-1.103-.896-2.239-2-2.535z\"/><path fill=\"#88C9F9\" d=\"m24 28.392-12 3.215v-22l12-3.215z\"/><path fill=\"#5C913B\" d=\"M12 21.506c-.268.006-.595.104-.845.145-.436.073-.329.517-.463.443a2.844 2.844 0 0 1-.812-.658c-.337-.394.25-.477.418-.622.168-.145-.316-.172-.485-.332-.169-.159-.471.104-.739-.276-.27-.376-.101-.79-.133-1.18-.034-.39.436-.341.739-.334.303.003.538.144.538.602 0 .456.37.708.269.146-.101-.561.101-.657.235-.89.134-.23.37-.55.672-1.04.221-.358.389-.283.606-.164v-3.345c-.055-.044-.11-.09-.165-.113-.303-.132.096.753-.139 1.109-.237.356-.598.193-.97.094-.369-.099-.713-.545-.443-1.007.268-.462.782-.268 1.051-.653.269-.385-.957-.672-1.394-.941-.438-.271-.963-.409-1.4-.146-.437.264-1.373.133-1.743.186-.37.054-.436-.369-.503-.693-.067-.322-.653-.329-1.257-.338-.606-.01-1.741.281-1.547 1.759.068.514.605.124.707.036.101-.088.605.2.671.637.068.439.035.887-.099 1.232-.137.345.336 1.006.604 1.612.269.605.573.686.707.723.135.036.908.587.875.996-.033.411.706.991 1.009 1.34.303.35.494.662.887.846.393.183.852 1.035 1.054 1.165.155.1.418.451.576.58-.208.242-.612.748-.612 1.029 0 .383.44 1.103.608 1.3.167.196.65.442.751.85.101.407-.07 1.646-.372 1.907-.304.262-.414 1.043-.414 1.043s.107.293.465.124c.309-.144.776-.566 1.094-.801v-6.371z\"/><path fill=\"#77B255\" d=\"M12.268 17.413c-.1.016-.187.012-.268.011v-3.345c.254.065.512.317.707.736.234.509.604.066.739.374.134.308.875.758.505.742-.371-.015-.741.008-.841.454-.102.448.168.794-.102.828-.27.033-.37.142-.74.2zm2.59 5.558c-.436-.074-.359-.023-.628-.599-.268-.577-.431-.743-1.036-.656-.605.087-.583.136-.751-.163-.072-.128-.241-.082-.443.031v6.37c.09-.114.17-.211.228-.267a13.37 13.37 0 0 0 1.466-1.646c.47-.621.3-.924.535-1.481.236-.558.541-.617.944-1.145.405-.53.122-.368-.315-.444zM24 15.731V9.417c-.04.004-.068.012-.11.015-.209.011-.482.135-.779.32-.024-.005-.046-.016-.07-.021-.896-.175-1.312 1.205-2.039 1.152-.729-.053-1.7-.344-2.332.514-.631.857-.777 1.53 0 1.294s1.312-1.425 1.7-1.089c.388.336.29.721-.632 1.105-.922.385-1.918.817-2.452.96-.534.143-.655.534-.292.822.364.288-.219.471-.826 1.02-.607.547.146.512.656.705.51.193.898-.323 1.117-.932.217-.608 1.158-1.521 1.55-1.544.392-.023.392.197.318.602-.013.071.001.103.011.138-.17.54-.31 1.03-.365 1.306a3.332 3.332 0 0 0-.027.595c-.086.004-.183.021-.248.001-.438-.129-1.434-.22-1.701.043-.267.265-.412.502-.728.723-.317.219-1.603 1.224-1.627 2.084-.025.859-.049 1.83.461 1.721.51-.109 1.749-.826 2.137-1.288.387-.463.921-.522 1.092-.156.17.369.048.649-.12 1.354-.171.708.11.963.381 1.468.273.504.491.775.491 1.189 0 .412.389.723.97-.123a7.14 7.14 0 0 0 .536-.957c.409-.469.768-.923.758-1.096a13.53 13.53 0 0 1-.024-.624l.091-.22c.127-.293.241-.746.362-1.155a.17.17 0 0 1 .02-.024c.237-.337.185-.353.58-.756.264-.27.254-.512.214-.678.105-.175.134-.28-.033-.235l-.016.004c-.002 0-.005.019-.006.014-.023-.149-.206.003-.501.148-.284.008-.566-.066-.668-.368-.133-.396-.602-.996-.639-1.336.003-.041.005-.077.01-.124a.165.165 0 0 1 .069-.088.29.29 0 0 1 .112-.035c.041.111.075.279.086.464.026.477.394.196.394.498 0 .303.53.492.661.548.037.016.094-.027.159-.098.031.011.06.033.093.037.292.031.922-.984 1.117-1.164.102-.095.104-.269.033-.394l.056-.025z\"/><path fill=\"#5C913B\" d=\"M27.634 20.221c-.053.44.184.201.606.705.423.508-.104.394-.289.316-.185-.08-.37-.131-.579-.518-.213-.391 0-.695 0-1.027 0 0 .316.084.262.524zm.362-.901c.389.166.114-.482.244-.841.132-.356.316-.368.555-.363.236.002.422-.191.581-.389.157-.199.448-.454.422-.733-.026-.279-.104-.482-.212-.843-.105-.36.316-.368.502-.711.184-.343 0 0 .421-.008.422-.008.238-.058.316-.218.08-.159.133-.327.054-.68-.078-.353-.37-.1-.66-.177-.289-.077.106-.425.132-.78.026-.356.397-.165.661-.125.263.039.342.484.421.597.081.112.895-.365 1.108-.641.211-.275-.186-.291-.079-.403.106-.111-.632-.337-.925-.469-.289-.133-1.028-.367-1.318-.649-.289-.283-1.396-.426-1.688-.337-.291.086-.476-.143-.606-.406-.131-.262-.686-.297-.844-.467-.158-.17-.316.127-.529.16-.21.035-.289.043-.554-.209-.263-.252.08-.371-.288-.621-.355-.238-.813-.182-1.71-.591v6.314c.157.014.309.036.364.051.131.035.448.573.448.784 0 .211.158.828.291 1.195.131.366.42.506.686.818.264.312.394.137.394.137s-.105-.544-.105-.965c0-.424.316-.701.316-.701s.5.558.528.685c.026.128.421.656.449.876.026.219.237.546.625.71zm2.092-2.068c.184.08.976.171.554-.334-.423-.506-.106-.299-.053-.738.053-.44-.264-.524-.264-.524 0 .332-.211.638 0 1.026.21.39-.423.49-.237.57zm2.004 5.371c-.131-.217-.421-.385-.738-.461-.315-.076-.29-.48-.606-.533-.316-.055-.544-.389-.686-.512-.312-.266-.106.209 0 .699.106.488.501.246.869.586.369.34.397.016.74.229.342.211.475.52.804.578.329.059-.25-.369-.383-.586zm-3.088-1.432c.262.402.159.043.504-.016.343-.059-.291-.561-.502-.799-.211-.238-.42-.301-.605.049-.21.399.342.364.603.766zm2.403 2.579c-.133-.338-.518-.713-.675-.91-.159-.193-.407-.312-.618-.279-.212.031-.343-.092-.448-.361-.106-.266-.29-.233-.449-.244-.157-.012-.791.119-1.161.23-.368.113-.537.252-.778.457-.382.32-.17.105 0 .424.168.318-.187 1.066-.213 1.543-.027.477.676.031.939.039.264.012.186-.189.396-.314.212-.125.349-.129.579.172.233.305.537.611.537.883 0 .27.834.947 1.151.852.316-.098.501-.408.791-.635.291-.225.186-.824.264-1.168.081-.344-.185-.354-.315-.689z\"/></svg>", "1f4d7": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#3E721D\" d=\"M35 26a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V6.313C1 4.104 6.791 0 9 0h20.625C32.719 0 35 2.312 35 5.375V26z\"/><path fill=\"#CCD6DD\" d=\"M33 30a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V6c0-4.119-.021-4 5-4h21a4 4 0 0 1 4 4v24z\"/><path fill=\"#E1E8ED\" d=\"M31 31a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v24z\"/><path fill=\"#5C913B\" d=\"M31 32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4h21a4 4 0 0 1 4 4v22z\"/><path fill=\"#77B255\" d=\"M29 32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4h19.335C27.544 8 29 9.456 29 11.665V32z\"/><path fill=\"#3E721D\" d=\"M6 6C4.312 6 4.269 4.078 5 3.25 5.832 2.309 7.125 2 9.438 2H11V0H8.281C4.312 0 1 2.5 1 5.375V32a4 4 0 0 0 4 4h2V6H6z\"/></svg>", "1f50d": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#9AAAB4\" d=\"M27.388 24.642 24.56 27.47l-4.95-4.95 2.828-2.828z\"/><path fill=\"#66757F\" d=\"m34.683 29.11-5.879-5.879a2 2 0 0 0-2.828 0l-2.828 2.828a2 2 0 0 0 0 2.828l5.879 5.879a4 4 0 1 0 5.656-5.656z\"/><circle cx=\"13.586\" cy=\"13.669\" r=\"13.5\" fill=\"#8899A6\"/><circle cx=\"13.586\" cy=\"13.669\" r=\"9.5\" fill=\"#BBDDF5\"/></svg>"};
+const COMMON_GAME_T={en:{chooseLvl:"Choose a level",start:"Start",newLvl:"Change level"},am:{chooseLvl:"ደረጃ ምረጡ",start:"ጀምሩ",newLvl:"ደረጃ ቀይሩ"}};
+
+/* GAME key:"amh46r" */
+const SCI={"key": "amh46r", "title": ["Amharic reading", "የአማርኛ ንባብ"], "icon": "1f4d7", "grades": [4, 5, 6], "howTo": ["Grades 4–6 · Learn the idea in the lesson first, then practise. The Amharic stays in Amharic; the help is in both languages.", "4ኛ–6ኛ ክፍል · መጀመሪያ ሐሳቡን በትምህርቱ ተማሩ፣ ከዚያ ተለማመዱ። አማርኛው በአማርኛ ይቀራል፤ ማብራሪያው በሁለቱም ቋንቋዎች ነው።"], "tut1": ["Practice round: tap the glowing answer.", "የልምምድ ዙር፦ የሚያበራውን መልስ ንኩ።"], "tutDone": ["Well done! You're ready.", "ጎበዝ! ዝግጁ ናችሁ።"], "roundDone": ["Reading star!", "የንባብ ኮከብ!"], "levels": [{"name": ["Stories", "ታሪኮች"], "g": "4", "items": [{"q": ["When does Selam go to the market?", "ሰላም መቼ ወደ ገበያ ትሄዳለች?"], "v": "<div class=\"psg\"><b>የእሑድ ገበያ</b><br>ሰላም በየእሑዱ ከአባቷ ጋር ወደ ገበያ ትሄዳለች። ገበያው በሰዎች የተሞላ ነው። ሰዎች ቲማቲም፣ ሽንኩርት፣ ጤፍና ቅቤ ይሸጣሉ። ሰላም ትንሿን ቅርጫት ትይዛለች። ዛሬ አባቷ ሁለት ኪሎ ሽንኩርትና አንድ ኪሎ ቲማቲም ገዛ። ወደ ቤት ሲመለሱ የሙዝ ጭማቂ ጠጡ። ሰላም ገበያን ትወዳለች፤ ምክንያቱም ጓደኞቿን ታገኛለች።</div>", "a": ["", "በየእሑዱ", "በየእሑዱ"], "w": [["", "በየሰኞው", "በየሰኞው"], ["", "በየምሽቱ", "በየምሽቱ"]], "n": ["The first sentence says 'በየእሑዱ' (every Sunday).", "የመጀመሪያው ዓረፍተ ነገር 'በየእሑዱ' ይላል።"]}, {"q": ["What does Selam carry?", "ሰላም ምን ትይዛለች?"], "v": "<div class=\"psg\"><b>የእሑድ ገበያ</b><br>ሰላም በየእሑዱ ከአባቷ ጋር ወደ ገበያ ትሄዳለች። ገበያው በሰዎች የተሞላ ነው። ሰዎች ቲማቲም፣ ሽንኩርት፣ ጤፍና ቅቤ ይሸጣሉ። ሰላም ትንሿን ቅርጫት ትይዛለች። ዛሬ አባቷ ሁለት ኪሎ ሽንኩርትና አንድ ኪሎ ቲማቲም ገዛ። ወደ ቤት ሲመለሱ የሙዝ ጭማቂ ጠጡ። ሰላም ገበያን ትወዳለች፤ ምክንያቱም ጓደኞቿን ታገኛለች።</div>", "a": ["", "ትንሿን ቅርጫት", "ትንሿን ቅርጫት"], "w": [["", "ጤፍ", "ጤፍ"], ["", "ቅቤ", "ቅቤ"]], "n": ["'ሰላም ትንሿን ቅርጫት ትይዛለች።'", "'ሰላም ትንሿን ቅርጫት ትይዛለች።'"]}, {"q": ["What did they drink on the way home?", "ወደ ቤት ሲመለሱ ምን ጠጡ?"], "v": "<div class=\"psg\"><b>የእሑድ ገበያ</b><br>ሰላም በየእሑዱ ከአባቷ ጋር ወደ ገበያ ትሄዳለች። ገበያው በሰዎች የተሞላ ነው። ሰዎች ቲማቲም፣ ሽንኩርት፣ ጤፍና ቅቤ ይሸጣሉ። ሰላም ትንሿን ቅርጫት ትይዛለች። ዛሬ አባቷ ሁለት ኪሎ ሽንኩርትና አንድ ኪሎ ቲማቲም ገዛ። ወደ ቤት ሲመለሱ የሙዝ ጭማቂ ጠጡ። ሰላም ገበያን ትወዳለች፤ ምክንያቱም ጓደኞቿን ታገኛለች።</div>", "a": ["", "የሙዝ ጭማቂ", "የሙዝ ጭማቂ"], "w": [["", "ወተት", "ወተት"], ["", "ሻይ", "ሻይ"]], "n": ["'የሙዝ ጭማቂ ጠጡ' (they drank banana juice).", "'የሙዝ ጭማቂ ጠጡ።'"]}, {"q": ["Why does Selam love the market?", "ሰላም ገበያን ለምን ትወዳለች?"], "v": "<div class=\"psg\"><b>የእሑድ ገበያ</b><br>ሰላም በየእሑዱ ከአባቷ ጋር ወደ ገበያ ትሄዳለች። ገበያው በሰዎች የተሞላ ነው። ሰዎች ቲማቲም፣ ሽንኩርት፣ ጤፍና ቅቤ ይሸጣሉ። ሰላም ትንሿን ቅርጫት ትይዛለች። ዛሬ አባቷ ሁለት ኪሎ ሽንኩርትና አንድ ኪሎ ቲማቲም ገዛ። ወደ ቤት ሲመለሱ የሙዝ ጭማቂ ጠጡ። ሰላም ገበያን ትወዳለች፤ ምክንያቱም ጓደኞቿን ታገኛለች።</div>", "a": ["", "ጓደኞቿን ስለምታገኝ", "ጓደኞቿን ስለምታገኝ"], "w": [["", "ስለምትተኛ", "ስለምትተኛ"], ["", "መጫወቻ ስለምትገዛ", "መጫወቻ ስለምትገዛ"]], "n": ["The reason comes after 'ምክንያቱም' (because).", "ምክንያቱ ከ'ምክንያቱም' በኋላ ይመጣል።"]}, {"q": ["How many chicks did the hen have?", "ዶሮዋ ስንት ጫጩቶች ነበሯት?"], "v": "<div class=\"psg\"><b>ትንሿ ጫጩት</b><br>ዶሮዋ አምስት ጫጩቶች ነበሯት። አንድ ቀን ትንሿ ጫጩት ከእናቷ ርቃ ሄደች። ከቁጥቋጦ ሥር ተደብቃ ፈራች። እናቷ ዶሮ \"ቆቅ ቆቅ\" እያለች ፈለገቻት። ጫጩቷ የእናቷን ድምፅ ሰምታ በፍጥነት ሮጠች። ከዚያ ቀን ጀምሮ ጫጩቷ ከእናቷ አትርቅም።</div>", "a": ["", "አምስት", "አምስት"], "w": [["", "ሦስት", "ሦስት"], ["", "ስድስት", "ስድስት"]], "n": ["The first sentence says five (አምስት).", "የመጀመሪያው ዓረፍተ ነገር 'አምስት' ይላል።"]}, {"q": ["Where did the little chick hide?", "ትንሿ ጫጩት የት ተደበቀች?"], "v": "<div class=\"psg\"><b>ትንሿ ጫጩት</b><br>ዶሮዋ አምስት ጫጩቶች ነበሯት። አንድ ቀን ትንሿ ጫጩት ከእናቷ ርቃ ሄደች። ከቁጥቋጦ ሥር ተደብቃ ፈራች። እናቷ ዶሮ \"ቆቅ ቆቅ\" እያለች ፈለገቻት። ጫጩቷ የእናቷን ድምፅ ሰምታ በፍጥነት ሮጠች። ከዚያ ቀን ጀምሮ ጫጩቷ ከእናቷ አትርቅም።</div>", "a": ["", "ከቁጥቋጦ ሥር", "ከቁጥቋጦ ሥር"], "w": [["", "ከዛፍ ላይ", "ከዛፍ ላይ"], ["", "ቤት ውስጥ", "ቤት ውስጥ"]], "n": ["'ከቁጥቋጦ ሥር ተደብቃ ፈራች' (she hid under a bush).", "'ከቁጥቋጦ ሥር ተደብቃ ፈራች።'"]}, {"q": ["How did the chick find its mother?", "ጫጩቷ እናቷን እንዴት አገኘች?"], "v": "<div class=\"psg\"><b>ትንሿ ጫጩት</b><br>ዶሮዋ አምስት ጫጩቶች ነበሯት። አንድ ቀን ትንሿ ጫጩት ከእናቷ ርቃ ሄደች። ከቁጥቋጦ ሥር ተደብቃ ፈራች። እናቷ ዶሮ \"ቆቅ ቆቅ\" እያለች ፈለገቻት። ጫጩቷ የእናቷን ድምፅ ሰምታ በፍጥነት ሮጠች። ከዚያ ቀን ጀምሮ ጫጩቷ ከእናቷ አትርቅም።</div>", "a": ["", "የእናቷን ድምፅ ሰምታ", "የእናቷን ድምፅ ሰምታ"], "w": [["", "ውሻ አሳይቷት", "ውሻ አሳይቷት"], ["", "በመብረር", "በመብረር"]], "n": ["She heard her mother's voice and ran.", "የእናቷን ድምፅ ሰምታ በፍጥነት ሮጠች።"]}, {"q": ["What did the chick learn?", "ጫጩቷ ምን ተማረች?"], "v": "<div class=\"psg\"><b>ትንሿ ጫጩት</b><br>ዶሮዋ አምስት ጫጩቶች ነበሯት። አንድ ቀን ትንሿ ጫጩት ከእናቷ ርቃ ሄደች። ከቁጥቋጦ ሥር ተደብቃ ፈራች። እናቷ ዶሮ \"ቆቅ ቆቅ\" እያለች ፈለገቻት። ጫጩቷ የእናቷን ድምፅ ሰምታ በፍጥነት ሮጠች። ከዚያ ቀን ጀምሮ ጫጩቷ ከእናቷ አትርቅም።</div>", "a": ["", "ከእናቷ አለመራቅ", "ከእናቷ አለመራቅ"], "w": [["", "ብቻዋን መሄድ", "ብቻዋን መሄድ"], ["", "መደበቅ", "መደበቅ"]], "n": ["The last sentence: she no longer goes far from her mother.", "የመጨረሻው ዓረፍተ ነገር፦ ከእናቷ አትርቅም።"]}]}, {"name": ["Clues and main idea", "ፍንጮችና ዋና ሐሳብ"], "g": "5", "items": [{"q": ["Why must a dripping tap be fixed quickly?", "የሚያንጠባጥብ ቧንቧ ለምን ቶሎ መጠገን አለበት?"], "v": "<div class=\"psg\"><b>ውሃን መቆጠብ</b><br>ውሃ ለሕይወት በጣም አስፈላጊ ነው። በብዙ ገጠሮች ሰዎች ውሃ ለመቅዳት ረጅም መንገድ ይሄዳሉ። በቤታችን ውሃን በቀላሉ መቆጠብ እንችላለን። ጥርሳችንን ስንቦርሽ ቧንቧውን መዝጋት አለብን። የዝናብ ውሃን በበርሜል አጠራቅመን አትክልት ለማጠጣት መጠቀም እንችላለን። የሚያንጠባጥብ ቧንቧ በቀን ብዙ ሊትር ውሃ ስለሚያባክን ቶሎ መጠገን አለበት።</div>", "a": ["", "ብዙ ውሃ ስለሚያባክን", "ብዙ ውሃ ስለሚያባክን"], "w": [["", "ድምፅ ስለሚያሰማ", "ድምፅ ስለሚያሰማ"], ["", "ስለሚያምር", "ስለሚያምር"]], "n": ["The last sentence gives the reason.", "የመጨረሻው ዓረፍተ ነገር ምክንያቱን ይሰጣል።"]}, {"q": ["What can rain water be used for?", "የዝናብ ውሃ ለምን ሊጠቅም ይችላል?"], "v": "<div class=\"psg\"><b>ውሃን መቆጠብ</b><br>ውሃ ለሕይወት በጣም አስፈላጊ ነው። በብዙ ገጠሮች ሰዎች ውሃ ለመቅዳት ረጅም መንገድ ይሄዳሉ። በቤታችን ውሃን በቀላሉ መቆጠብ እንችላለን። ጥርሳችንን ስንቦርሽ ቧንቧውን መዝጋት አለብን። የዝናብ ውሃን በበርሜል አጠራቅመን አትክልት ለማጠጣት መጠቀም እንችላለን። የሚያንጠባጥብ ቧንቧ በቀን ብዙ ሊትር ውሃ ስለሚያባክን ቶሎ መጠገን አለበት።</div>", "a": ["", "አትክልት ለማጠጣት", "አትክልት ለማጠጣት"], "w": [["", "ልብስ ለማቅለም", "ልብስ ለማቅለም"], ["", "ለመዋኘት", "ለመዋኘት"]], "n": ["'አትክልት ለማጠጣት መጠቀም እንችላለን' (to water plants).", "'አትክልት ለማጠጣት መጠቀም እንችላለን።'"]}, {"q": ["What does 'መቆጠብ' mean here?", "እዚህ ላይ 'መቆጠብ' ምን ማለት ነው?"], "v": "<div class=\"psg\"><b>ውሃን መቆጠብ</b><br>ውሃ ለሕይወት በጣም አስፈላጊ ነው። በብዙ ገጠሮች ሰዎች ውሃ ለመቅዳት ረጅም መንገድ ይሄዳሉ። በቤታችን ውሃን በቀላሉ መቆጠብ እንችላለን። ጥርሳችንን ስንቦርሽ ቧንቧውን መዝጋት አለብን። የዝናብ ውሃን በበርሜል አጠራቅመን አትክልት ለማጠጣት መጠቀም እንችላለን። የሚያንጠባጥብ ቧንቧ በቀን ብዙ ሊትር ውሃ ስለሚያባክን ቶሎ መጠገን አለበት።</div>", "a": ["", "አለማባከን", "አለማባከን"], "w": [["", "ማባከን", "ማባከን"], ["", "መግዛት", "መግዛት"]], "n": ["To save means not to waste.", "መቆጠብ ማለት አለማባከን ነው።"]}, {"q": ["What is the main idea?", "የጽሑፉ ዋና ሐሳብ ምንድን ነው?"], "v": "<div class=\"psg\"><b>ውሃን መቆጠብ</b><br>ውሃ ለሕይወት በጣም አስፈላጊ ነው። በብዙ ገጠሮች ሰዎች ውሃ ለመቅዳት ረጅም መንገድ ይሄዳሉ። በቤታችን ውሃን በቀላሉ መቆጠብ እንችላለን። ጥርሳችንን ስንቦርሽ ቧንቧውን መዝጋት አለብን። የዝናብ ውሃን በበርሜል አጠራቅመን አትክልት ለማጠጣት መጠቀም እንችላለን። የሚያንጠባጥብ ቧንቧ በቀን ብዙ ሊትር ውሃ ስለሚያባክን ቶሎ መጠገን አለበት።</div>", "a": ["", "ውሃን መቆጠብ እንችላለን", "ውሃን መቆጠብ እንችላለን"], "w": [["", "ዝናብ መጥፎ ነው", "ዝናብ መጥፎ ነው"], ["", "ቧንቧ መጫወቻ ነው", "ቧንቧ መጫወቻ ነው"]], "n": ["The whole text is about saving water.", "ጽሑፉ በሙሉ ስለ ውሃ መቆጠብ ነው።"]}, {"q": ["What do the students plant?", "ተማሪዎቹ ምን ይተክላሉ?"], "v": "<div class=\"psg\"><b>የትምህርት ቤቱ የአትክልት ቦታ</b><br>ተማሪዎቹ ከትምህርት ቤቱ ጀርባ የአትክልት ቦታ አላቸው። ካሮት፣ ጎመንና ቀይ ሥር ይተክላሉ። በየጠዋቱ ሁለት ተማሪዎች አትክልቱን ያጠጣሉ። መምህሯ \"ተክሎች ለማደግ ውሃ፣ የፀሐይ ብርሃንና ጥሩ አፈር ያስፈልጋቸዋል\" አለች። ባለፈው ወር አንዲት ፍየል ገብታ ጎመኑን በላች። አሁን ተማሪዎቹ በአትክልቱ ዙሪያ አጥር ሠርተዋል።</div>", "a": ["", "ካሮት፣ ጎመንና ቀይ ሥር", "ካሮት፣ ጎመንና ቀይ ሥር"], "w": [["", "ጤፍና በቆሎ", "ጤፍና በቆሎ"], ["", "አበቦች ብቻ", "አበቦች ብቻ"]], "n": ["The second sentence lists them.", "ሁለተኛው ዓረፍተ ነገር ይዘረዝራቸዋል።"]}, {"q": ["Who waters the garden every morning?", "በየጠዋቱ አትክልቱን የሚያጠጣው ማን ነው?"], "v": "<div class=\"psg\"><b>የትምህርት ቤቱ የአትክልት ቦታ</b><br>ተማሪዎቹ ከትምህርት ቤቱ ጀርባ የአትክልት ቦታ አላቸው። ካሮት፣ ጎመንና ቀይ ሥር ይተክላሉ። በየጠዋቱ ሁለት ተማሪዎች አትክልቱን ያጠጣሉ። መምህሯ \"ተክሎች ለማደግ ውሃ፣ የፀሐይ ብርሃንና ጥሩ አፈር ያስፈልጋቸዋል\" አለች። ባለፈው ወር አንዲት ፍየል ገብታ ጎመኑን በላች። አሁን ተማሪዎቹ በአትክልቱ ዙሪያ አጥር ሠርተዋል።</div>", "a": ["", "ሁለት ተማሪዎች", "ሁለት ተማሪዎች"], "w": [["", "መምህሯ", "መምህሯ"], ["", "ፍየሏ", "ፍየሏ"]], "n": ["'በየጠዋቱ ሁለት ተማሪዎች አትክልቱን ያጠጣሉ።'", "'በየጠዋቱ ሁለት ተማሪዎች አትክልቱን ያጠጣሉ።'"]}, {"q": ["What do plants need to grow?", "ተክሎች ለማደግ ምን ያስፈልጋቸዋል?"], "v": "<div class=\"psg\"><b>የትምህርት ቤቱ የአትክልት ቦታ</b><br>ተማሪዎቹ ከትምህርት ቤቱ ጀርባ የአትክልት ቦታ አላቸው። ካሮት፣ ጎመንና ቀይ ሥር ይተክላሉ። በየጠዋቱ ሁለት ተማሪዎች አትክልቱን ያጠጣሉ። መምህሯ \"ተክሎች ለማደግ ውሃ፣ የፀሐይ ብርሃንና ጥሩ አፈር ያስፈልጋቸዋል\" አለች። ባለፈው ወር አንዲት ፍየል ገብታ ጎመኑን በላች። አሁን ተማሪዎቹ በአትክልቱ ዙሪያ አጥር ሠርተዋል።</div>", "a": ["", "ውሃ፣ የፀሐይ ብርሃንና ጥሩ አፈር", "ውሃ፣ የፀሐይ ብርሃንና ጥሩ አፈር"], "w": [["", "ውሃ ብቻ", "ውሃ ብቻ"], ["", "ሙዚቃና አየር", "ሙዚቃና አየር"]], "n": ["Look at what the teacher said.", "መምህሯ ያለችውን እዩ።"]}, {"q": ["Why did they build a fence?", "ለምን አጥር ሠሩ?"], "v": "<div class=\"psg\"><b>የትምህርት ቤቱ የአትክልት ቦታ</b><br>ተማሪዎቹ ከትምህርት ቤቱ ጀርባ የአትክልት ቦታ አላቸው። ካሮት፣ ጎመንና ቀይ ሥር ይተክላሉ። በየጠዋቱ ሁለት ተማሪዎች አትክልቱን ያጠጣሉ። መምህሯ \"ተክሎች ለማደግ ውሃ፣ የፀሐይ ብርሃንና ጥሩ አፈር ያስፈልጋቸዋል\" አለች። ባለፈው ወር አንዲት ፍየል ገብታ ጎመኑን በላች። አሁን ተማሪዎቹ በአትክልቱ ዙሪያ አጥር ሠርተዋል።</div>", "a": ["", "ፍየል ጎመኑን ስለበላች", "ፍየል ጎመኑን ስለበላች"], "w": [["", "ነፋስ ስለነበር", "ነፋስ ስለነበር"], ["", "እንዲያምር", "እንዲያምር"]], "n": ["A goat came in last month and ate the cabbage.", "ባለፈው ወር ፍየል ገብታ ጎመኑን በላች።"]}]}, {"name": ["Facts and letters", "እውነታዎችና ደብዳቤዎች"], "g": "6", "items": [{"q": ["Where does the Abay start?", "ዓባይ የሚነሳው ከየት ነው?"], "v": "<div class=\"psg\"><b>ዓባይ ወንዝ</b><br>ዓባይ ከጣና ሐይቅ ተነስቶ ይፈሳል። ከሐይቁ ብዙም ሳይርቅ ጢስ ዓባይ የሚባል ውብ ፏፏቴ አለ፤ ውሃው ሲወድቅ እንደ ጢስ ያለ ጉም ስለሚፈጥር ይህ ስም ተሰጠው። ወንዙ ወደ ሱዳን ይፈሳል፤ በካርቱም ከተማ አጠገብ ከነጭ ዓባይ ጋር ተገናኝቶ የናይል ወንዝን ይሠራል። ወንዙ ለመስኖ፣ ለዓሣ ማጥመድና ለኤሌክትሪክ ኃይል ጠቃሚ ነው።</div>", "a": ["", "ከጣና ሐይቅ", "ከጣና ሐይቅ"], "w": [["", "ከአዋሽ", "ከአዋሽ"], ["", "ከቀይ ባሕር", "ከቀይ ባሕር"]], "n": ["The first sentence: 'ዓባይ ከጣና ሐይቅ ተነስቶ ይፈሳል።'", "የመጀመሪያው ዓረፍተ ነገር ይነግረናል።"]}, {"q": ["Why is the waterfall called ጢስ ዓባይ?", "ፏፏቴው ለምን ጢስ ዓባይ ተባለ?"], "v": "<div class=\"psg\"><b>ዓባይ ወንዝ</b><br>ዓባይ ከጣና ሐይቅ ተነስቶ ይፈሳል። ከሐይቁ ብዙም ሳይርቅ ጢስ ዓባይ የሚባል ውብ ፏፏቴ አለ፤ ውሃው ሲወድቅ እንደ ጢስ ያለ ጉም ስለሚፈጥር ይህ ስም ተሰጠው። ወንዙ ወደ ሱዳን ይፈሳል፤ በካርቱም ከተማ አጠገብ ከነጭ ዓባይ ጋር ተገናኝቶ የናይል ወንዝን ይሠራል። ወንዙ ለመስኖ፣ ለዓሣ ማጥመድና ለኤሌክትሪክ ኃይል ጠቃሚ ነው።</div>", "a": ["", "እንደ ጢስ ያለ ጉም ስለሚፈጥር", "እንደ ጢስ ያለ ጉም ስለሚፈጥር"], "w": [["", "እሳት ስላለበት", "እሳት ስላለበት"], ["", "ውሃው ጥቁር ስለሆነ", "ውሃው ጥቁር ስለሆነ"]], "n": ["The falling water makes a mist like smoke (ጢስ).", "የሚወድቀው ውሃ እንደ ጢስ ያለ ጉም ይፈጥራል።"]}, {"q": ["Where does it meet the White Nile?", "ከነጭ ዓባይ ጋር የሚገናኘው የት ነው?"], "v": "<div class=\"psg\"><b>ዓባይ ወንዝ</b><br>ዓባይ ከጣና ሐይቅ ተነስቶ ይፈሳል። ከሐይቁ ብዙም ሳይርቅ ጢስ ዓባይ የሚባል ውብ ፏፏቴ አለ፤ ውሃው ሲወድቅ እንደ ጢስ ያለ ጉም ስለሚፈጥር ይህ ስም ተሰጠው። ወንዙ ወደ ሱዳን ይፈሳል፤ በካርቱም ከተማ አጠገብ ከነጭ ዓባይ ጋር ተገናኝቶ የናይል ወንዝን ይሠራል። ወንዙ ለመስኖ፣ ለዓሣ ማጥመድና ለኤሌክትሪክ ኃይል ጠቃሚ ነው።</div>", "a": ["", "በካርቱም አጠገብ", "በካርቱም አጠገብ"], "w": [["", "በጎንደር", "በጎንደር"], ["", "በአዲስ አበባ", "በአዲስ አበባ"]], "n": ["'በካርቱም ከተማ አጠገብ' (near Khartoum).", "'በካርቱም ከተማ አጠገብ ከነጭ ዓባይ ጋር ተገናኝቶ…'"]}, {"q": ["Which is one use of the river?", "የወንዙ አንዱ ጥቅም የትኛው ነው?"], "v": "<div class=\"psg\"><b>ዓባይ ወንዝ</b><br>ዓባይ ከጣና ሐይቅ ተነስቶ ይፈሳል። ከሐይቁ ብዙም ሳይርቅ ጢስ ዓባይ የሚባል ውብ ፏፏቴ አለ፤ ውሃው ሲወድቅ እንደ ጢስ ያለ ጉም ስለሚፈጥር ይህ ስም ተሰጠው። ወንዙ ወደ ሱዳን ይፈሳል፤ በካርቱም ከተማ አጠገብ ከነጭ ዓባይ ጋር ተገናኝቶ የናይል ወንዝን ይሠራል። ወንዙ ለመስኖ፣ ለዓሣ ማጥመድና ለኤሌክትሪክ ኃይል ጠቃሚ ነው።</div>", "a": ["", "ለመስኖ", "ለመስኖ"], "w": [["", "ለበረዶ ጨዋታ", "ለበረዶ ጨዋታ"], ["", "ለማዕድን ቁፋሮ", "ለማዕድን ቁፋሮ"]], "n": ["The last sentence lists irrigation, fishing and electricity.", "የመጨረሻው ዓረፍተ ነገር መስኖን፣ ዓሣ ማጥመድንና ኤሌክትሪክን ይዘረዝራል።"]}, {"q": ["Who wrote the letter?", "ደብዳቤውን የጻፈው ማን ነው?"], "v": "<div class=\"psg\"><b>የአያት ደብዳቤ</b><br>ውድ ልጄ ዳዊት፣ እንደምን ሰነበትክ? እዚህ ገጠር ክረምቱ ገብቶ ማሳዎቹ አረንጓዴ ሆነዋል። የአጎትህ ልጅ ዮናስ ባለፈው ሳምንት በቆሎ እንድዘራ ረዳኝ። ለበዓል ስትመጣ አዲሷን ጥጃ አሳይሃለሁ። አስታውስ፤ ትምህርት እንደ ዘር ነው፤ ዛሬ የዘራኸውን ነገ ታጭዳለህ። በፍቅር፣ አያትህ።</div>", "a": ["", "አያቱ", "አያቱ"], "w": [["", "ዳዊት", "ዳዊት"], ["", "ዮናስ", "ዮናስ"]], "n": ["The letter ends 'አያትህ' (your grandfather).", "ደብዳቤው 'አያትህ' ብሎ ያልቃል።"]}, {"q": ["Which season has started?", "የትኛው ወቅት ገብቷል?"], "v": "<div class=\"psg\"><b>የአያት ደብዳቤ</b><br>ውድ ልጄ ዳዊት፣ እንደምን ሰነበትክ? እዚህ ገጠር ክረምቱ ገብቶ ማሳዎቹ አረንጓዴ ሆነዋል። የአጎትህ ልጅ ዮናስ ባለፈው ሳምንት በቆሎ እንድዘራ ረዳኝ። ለበዓል ስትመጣ አዲሷን ጥጃ አሳይሃለሁ። አስታውስ፤ ትምህርት እንደ ዘር ነው፤ ዛሬ የዘራኸውን ነገ ታጭዳለህ። በፍቅር፣ አያትህ።</div>", "a": ["", "ክረምቱ", "ክረምቱ"], "w": [["", "በጋው", "በጋው"], ["", "በዓሉ", "በዓሉ"]], "n": ["'ክረምቱ ገብቶ ማሳዎቹ አረንጓዴ ሆነዋል።'", "'ክረምቱ ገብቶ ማሳዎቹ አረንጓዴ ሆነዋል።'"]}, {"q": ["What will Grandpa show Dawit?", "አያቱ ለዳዊት ምን ያሳዩታል?"], "v": "<div class=\"psg\"><b>የአያት ደብዳቤ</b><br>ውድ ልጄ ዳዊት፣ እንደምን ሰነበትክ? እዚህ ገጠር ክረምቱ ገብቶ ማሳዎቹ አረንጓዴ ሆነዋል። የአጎትህ ልጅ ዮናስ ባለፈው ሳምንት በቆሎ እንድዘራ ረዳኝ። ለበዓል ስትመጣ አዲሷን ጥጃ አሳይሃለሁ። አስታውስ፤ ትምህርት እንደ ዘር ነው፤ ዛሬ የዘራኸውን ነገ ታጭዳለህ። በፍቅር፣ አያትህ።</div>", "a": ["", "አዲሷን ጥጃ", "አዲሷን ጥጃ"], "w": [["", "በቆሎውን", "በቆሎውን"], ["", "መጽሐፍ", "መጽሐፍ"]], "n": ["'አዲሷን ጥጃ አሳይሃለሁ።'", "'አዲሷን ጥጃ አሳይሃለሁ።'"]}, {"q": ["What does 'learning is like a seed' mean?", "'ትምህርት እንደ ዘር ነው' ማለት ምን ማለት ነው?"], "v": "<div class=\"psg\"><b>የአያት ደብዳቤ</b><br>ውድ ልጄ ዳዊት፣ እንደምን ሰነበትክ? እዚህ ገጠር ክረምቱ ገብቶ ማሳዎቹ አረንጓዴ ሆነዋል። የአጎትህ ልጅ ዮናስ ባለፈው ሳምንት በቆሎ እንድዘራ ረዳኝ። ለበዓል ስትመጣ አዲሷን ጥጃ አሳይሃለሁ። አስታውስ፤ ትምህርት እንደ ዘር ነው፤ ዛሬ የዘራኸውን ነገ ታጭዳለህ። በፍቅር፣ አያትህ።</div>", "a": ["", "ዛሬ የምትማረው ነገ ይጠቅምሃል", "ዛሬ የምትማረው ነገ ይጠቅምሃል"], "w": [["", "እርሻ ከባድ ነው", "እርሻ ከባድ ነው"], ["", "በቆሎ መዝራት አለብህ", "በቆሎ መዝራት አለብህ"]], "n": ["What you plant today you harvest tomorrow: learning now helps later.", "ዛሬ የዘራኸውን ነገ ታጭዳለህ፤ ዛሬ መማር ነገ ይጠቅማል።"]}]}]},CHT={"days": [["Mon", "ሰኞ"], ["Tue", "ማክሰኞ"], ["Wed", "ረቡዕ"], ["Thu", "ሐሙስ"], ["Fri", "ዓርብ"]], "qHot": ["Which day was the hottest?", "በጣም ሞቃቱ ቀን የትኛው ነበር?"], "qCold": ["Which day was the coldest?", "በጣም ቀዝቃዛው ቀን የትኛው ነበር?"], "qTemp": ["What was the temperature on {d}?", "{d} የሙቀት መጠኑ ስንት ነበር?"], "qDiff": ["How many degrees warmer was {a} than {b}?", "{a} ከ{b} በስንት ዲግሪ ይሞቃል?"]};
+/* Grades 4–6 helpers. TX = {key:[en, am]} from r8_data (family-checked lines). */
+const T=(k,o)=>{let s=(TX[k]||[k,k])[LANG==="am"?1:0];for(const x in o||{})s=s.split("{"+x+"}").join(o[x]);return s};
+const N=n=>Number(n).toLocaleString("en-US");
+/* three different answers including the right one, as strings */
+function three(ans,cands){const s=[String(ans)];for(const c of shuffle(cands.map(String))){if(s.length>=3)break;if(!s.includes(c)&&c!=="NaN"&&!c.startsWith("-"))s.push(c)}
+ let k=1;while(s.length<3){const c=String(+ans+k*(+ans>20?10:1));if(!s.includes(c))s.push(c);k++}return shuffle(s)}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const FR=(n,d)=>'<span class="fr"><b>'+n+'</b><i>'+d+'</i></span>';
+const frTxt=s=>{const [n,d]=String(s).split("/");return d?FR(n,d):esc(s)};
+function page46(titleEn,titleAm,grades,round){const lv=grades.map((g,i)=>[TX["l"+i][0],"Grade "+g]),lva=grades.map((g,i)=>[TX["l"+i][1],g.split("–").map(x=>x+"ኛ").join("–")+" ክፍል"]);
+ return{en:Object.assign({},COMMON_GAME_T.en,{pageTitle:titleEn+" · Gobez Kids",title:titleEn,howTo:TX.howTo[0],levels:lv,tutDone:TX.tutDone[0],roundDone:round||"Great work!"}),
+  am:Object.assign({},COMMON_GAME_T.am,{pageTitle:titleAm+" · ጎበዝ ልጆች",title:titleAm,howTo:TX.howTo[1],levels:lva,tutDone:TX.tutDone[1],roundDone:"ጎበዝ!"})}}
+const big=s=>'<div class="m46big">'+s+'</div>';
+
+const LVX={icons:(...ks)=>'<span style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+ks.map(k=>k==="27a1"||k==="1f504"?img(k,"md"):img(k,"md")).join("")+'</span>',wchart:()=>wchart([19,22,25,21,26],-1)};
+function wchart(t,hl){const W=360,H=200,top=30,step=5;let s='<svg class="svgvis" viewBox="0 0 360 240" aria-hidden="true">';
+ for(let v=0;v<=top;v+=step){const y=200-v/top*170;s+='<line x1="44" x2="350" y1="'+y+'" y2="'+y+'" stroke="#E3ECF2"/><text x="38" y="'+(y+5)+'" text-anchor="end" font-size="13" fill="#5B7083">'+v+'°</text>'}
+ t.forEach((v,i)=>{const x=56+i*60,h=v/top*170;s+='<rect x="'+x+'" y="'+(200-h)+'" width="38" height="'+h+'" rx="4" fill="'+(i===hl?"#E0533D":"#F5B700")+'"/><text x="'+(x+19)+'" y="'+(195-h)+'" text-anchor="middle" font-size="13" font-weight="800">'+v+'°</text><text x="'+(x+19)+'" y="222" text-anchor="middle" font-size="13" font-weight="700">'+esc(CHT.days[i][LANG==="am"?1:0])+'</text>'});
+ return s+'<line x1="44" x2="350" y1="200" y2="200" stroke="#1F3A4D" stroke-width="2"/></svg>'}
+const CT=(k,o)=>{let s=CHT[k][LANG==="am"?1:0];for(const x in o||{})s=s.split("{"+x+"}").join(o[x]);return s};
+function chartMake(){let t=[0,0,0,0,0].map(()=>rnd(14,29));while(new Set(t).size<5)t=t.map(()=>rnd(14,29));const k=rnd(0,3);
+ if(k<=1)return{lv:SCI.chartLv,t,k};if(k===2){const i=rnd(0,4);return{lv:SCI.chartLv,t,k,i,opts:three(t[i],[t[i]+1,t[i]-1,t[(i+1)%5]])}}
+ let [a,b]=shuffle([0,1,2,3,4]).slice(0,2);if(t[a]<t[b])[a,b]=[b,a];const r=t[a]-t[b];return{lv:SCI.chartLv,t,k,a,b,opts:three(r,[r+1,r-1,t[a]])}}
+function chartView(d){const v=wchart(d.t,-1),day=i=>CHT.days[i][LANG==="am"?1:0];
+ if(d.k<=1){const i=d.t.indexOf(d.k===0?Math.max(...d.t):Math.min(...d.t));return{q:CT(d.k===0?"qHot":"qCold"),type:"choice",ccls:"txt",vis:v,opts:[0,1,2,3,4].map(j=>({k:String(j),html:esc(day(j))})),ans:String(i),note:day(i)+": "+d.t[i]+"°"}}
+ if(d.k===2)return{q:CT("qTemp",{d:day(d.i)}),type:"choice",ccls:"num",vis:v,opts:d.opts.map(k=>({k,html:k+"°"})),ans:String(d.t[d.i]),note:""};
+ return{q:CT("qDiff",{a:day(d.a),b:day(d.b)}),type:"choice",ccls:"num",vis:v,opts:d.opts.map(k=>({k,html:k+"°"})),ans:String(d.t[d.a]-d.t[d.b]),note:d.t[d.a]+"° − "+d.t[d.b]+"° = "+(d.t[d.a]-d.t[d.b])+"°"}}
+const GAME={key:SCI.key,tut1:SCI.tut1,
+ make(lvl,tut){if(tut){const it=SCI.levels[0].items[0];const r=Array.isArray(it.a[0])?0:-1;return{lv:0,i:0,r,o:shuffle(["a"].concat(it.w.slice(0,2).map((_,j)=>"w"+j)))}}
+  if(SCI.levels[lvl].chart)return chartMake();return itemMake(lvl,SCI.levels[lvl].items)},
+ view(d){if(SCI.levels[d.lv].chart)return chartView(d);return itemView(SCI.levels[d.lv].items,d)}};
+SCI.chartLv=SCI.levels.findIndex(l=>l.chart);
+PAGE_T={en:Object.assign({},COMMON_GAME_T.en,{pageTitle:SCI.title[0]+" · Gobez Kids",title:SCI.title[0],howTo:SCI.howTo[0],levels:SCI.levels.map(l=>[l.name[0],"Grade"+(l.g.includes("–")?"s ":" ")+l.g]),tutDone:SCI.tutDone[0],roundDone:(SCI.roundDone||["Super scientist!"])[0]}),
+ am:Object.assign({},COMMON_GAME_T.am,{pageTitle:SCI.title[1]+" · ጎበዝ ልጆች",title:SCI.title[1],howTo:SCI.howTo[1],levels:SCI.levels.map(l=>[l.name[1],l.g.split("–").map(x=>x+"ኛ").join("–")+" ክፍል"]),tutDone:SCI.tutDone[1],roundDone:(SCI.roundDone||[0,"ጎበዝ ሳይንቲስቶች!"])[1]})};
+/* Release 5 question engine. A game defines GAME = {key, make(lvl,tut) -> data, view(data) -> R, tut1, levels...}
+   R = {q, vis (html), type: "choice" | "tap" | "order" | "multi", opts: [{k, html, label}], ans: key or [keys], note, ccls}
+   - choice: tap the right button; tap: tap the right [data-k] inside the picture;
+   - order: tap buttons in the right order, filling [data-slot] boxes in the picture; multi: tap every right button. */
+const img=(k,cls)=>'<span class="pi '+(cls||"")+'">'+(PICS[k]||"").replace("<svg ",'<svg aria-hidden="true" ')+'</span>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const L2=(en,am)=>LANG==="am"?am:en;
+/* question banks. W = {key:[en, am, picture?]}. A bank item: {q:[en,am], v: picture or html, a: right key, alt: [other right keys], from: [keys to pick wrong answers from], n:[en,am] note}
+   bankMake picks an item and 2 wrong answers; bankView draws it. True/false items: {s:[en,am], t:true|false, v, n} */
+function bankMake(lv,items,n){const i=rnd(0,items.length-1),it=items[i];const ds=shuffle(it.from.filter(k=>k!==it.a&&!(it.alt||[]).includes(k))).slice(0,(n||3)-1);return{lv,i,opts:shuffle([it.a].concat(ds))}}
+function optHtml(W,k){const w=W[k],L=LANG==="am"?1:0;return w[2]?img(w[2])+"<small>"+esc(w[L])+"</small>":esc(w[L])}
+function visHtml(v){return !v?"":v.charAt(0)==="<"?v:v.length<3?'<span style="font-size:4rem">'+v+'</span>':img(v,"big")}
+function bankView(items,W,d){const it=items[d.i],L=LANG==="am"?1:0;const pics=d.opts.some(k=>W[k][2]);
+ return{q:it.q[L],type:"choice",ccls:pics?"":"txt",vis:visHtml(it.v),opts:d.opts.map(k=>({k,html:optHtml(W,k),label:W[k][L]})),ans:it.a,alt:it.alt||[],note:it.n?it.n[L]:""}}
+function tfMake(lv,items){return{lv,i:rnd(0,items.length-1)}}
+function tfView(items,d,qEn,qAm){const it=items[d.i],L=LANG==="am"?1:0;
+ return{q:L2(qEn||"True or false?",qAm||"እውነት ነው ወይስ ሐሰት?"),type:"choice",ccls:"tf",vis:visHtml(it.v)+'<div class="tfs">'+esc(it.s[L])+'</div>',
+  opts:[{k:"t",html:'<b class="tfm">✓</b><small>'+L2("True","እውነት")+'</small>',label:L2("True","እውነት")},{k:"f",html:'<b class="tfm">✗</b><small>'+L2("False","ሐሰት")+'</small>',label:L2("False","ሐሰት")}],
+  ans:it.t?"t":"f",note:it.n?it.n[L]:""}}
+/* odd one out: 3 from one group, 1 from another. groups = {name:[keys]} */
+function oddMake(lv,groups){const gs=Object.keys(groups),g=pick(gs),o=pick(gs.filter(x=>x!==g));const odd=pick(groups[o]);return{lv,g,odd,opts:shuffle(shuffle(groups[g]).slice(0,3).concat([odd]))}}
+/* item lists: one level = a list of items, picked at random (x = how often).
+   choice: {q:[en,am], v:picture, a:option or [options] (one is picked), w:[wrong options] (2 are picked), n:[en,am] note, num:true for big numbers}
+   option = [picture or "", en, am].  yes/no: {yn:true|false, q, v, n}.  true/false sentence: {tf:true|false, s:[en,am], v}.  order: {set:[options], q, n} */
+function itemMake(lv,items){const bag=[];items.forEach((it,i)=>{for(let x=0;x<(it.x||1);x++)bag.push(i)});const i=pick(bag),it=items[i];
+ if(it.set)return{lv,i,o:shuffle(it.set.map((_,j)=>String(j)))};
+ if(it.yn!=null||it.tf!=null)return{lv,i};
+ const r=Array.isArray(it.a[0])?rnd(0,it.a.length-1):-1;const w=shuffle(it.w.map((_,j)=>j)).slice(0,it.wn||2);
+ return{lv,i,r,o:shuffle(["a"].concat(w.map(j=>"w"+j)))}}
+function optOf(o,big){const L=LANG==="am"?2:1;return o[0]?img(o[0])+"<small>"+esc(o[L])+"</small>":big?'<span class="bignum">'+esc(o[L])+'</span>':esc(o[L])}
+function itemView(items,d){const it=items[d.i],l=LANG==="am"?1:0,L=l+1,note=it.n?it.n[l]:"";
+ if(it.set){const n=it.set.length;return{q:it.q[l],type:"order",vis:(it.v?visHtml(it.v):"")+'<div class="steps" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">'+it.set.map((_,j)=>'<div><div class="slot" data-slot="'+j+'"></div><div class="n">'+(j+1)+'</div></div>').join("")+'</div>',
+  opts:d.o.map(k=>({k,html:optOf(it.set[+k]),label:it.set[+k][L]})),ans:it.set.map((_,j)=>String(j)),note}}
+ if(it.tf!=null)return tfView([{s:it.s,t:it.tf,v:it.v,n:it.n}],{i:0});
+ if(it.yn!=null){const Y=["","Yes","አዎ"],N=["","No","አይደለም"];return{q:it.q[l],type:"choice",ccls:"txt",vis:visHtml(it.v),opts:[{k:"y",html:esc(Y[L])},{k:"n",html:esc(N[L])}],ans:it.yn?"y":"n",note}}
+ const right=d.r>=0?it.a[d.r]:it.a,opt=k=>k==="a"?right:it.w[+k.slice(1)];const pics=!!right[0];
+ return{q:it.q[l],type:"choice",ccls:it.num?"num":pics?"":"txt",vis:visHtml(it.v)+(it.lab?'<b style="flex-basis:100%;text-align:center;font-size:1.5rem">'+esc(it.lab[l])+'</b>':""),opts:d.o.map(k=>({k,html:optOf(opt(k),it.num),label:opt(k)[L]})),ans:"a",note}}
+let cur=null,lastSig="";
+const G=makeGame({key:GAME.key,nQ:GAME.nQ,renderQ,onLang:draw,tutStart:()=>{G.coach(()=>L2(GAME.tut1[0],GAME.tut1[1]));draw()}});
+/* no repeats: a round never shows the same question twice, and the last 40 questions of each level are kept on this device and avoided */
+let roundSeen=[];const seenKey=()=>"seen."+GAME.key+"."+G.lvl;
+const qSig=d=>JSON.stringify(d,(k,v)=>k==="opts"||k==="o"?undefined:v);
+/* the same question wording also shows at most once a round (true/false counts each sentence) */
+let roundText=[];const qText=d=>{try{const R=GAME.view(d),m=(R.vis||"").match(/class="tfs">([^<]*)/);return R.q+(m?m[1]:"")}catch(e){return""}};
+function renderQ(){G.say("");$("note").textContent="";if(G.qi===0){roundSeen=[];roundText=[]}const recent=G.tut?[]:LS.get(seenKey(),[]);let d,guard=0,sig,tx;
+ do{d=GAME.make(G.lvl,!!G.tut);sig=qSig(d);tx=qText(d);guard++}while(guard<80&&(sig===lastSig||roundSeen.includes(sig)||(guard<60&&roundText.includes(tx))||(guard<40&&recent.includes(sig))));
+ lastSig=sig;roundSeen.push(sig);roundText.push(tx);if(!G.tut)LS.set(seenKey(),recent.filter(x=>x!==sig).concat([sig]).slice(-40));
+ cur={d,got:[],done:false,no:[]};draw()}
+function view(){return GAME.view(cur.d)}
+function draw(){if(!cur)return;const R=view();$("q").textContent=R.q;const v=$("vis");v.innerHTML=R.vis||"";
+ if(R.type==="tap")v.querySelectorAll("[data-k]").forEach(e=>{e.setAttribute("role","button");e.setAttribute("tabindex","0");e.classList.add("tapk");
+  if(cur.done&&e.dataset.k===R.ans)e.classList.add("ok");if(cur.no.includes(e.dataset.k))e.classList.add("no");
+  const go=()=>answer(e.dataset.k,e);e.onclick=go;e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go()}}});
+ if(R.type==="order"){const sl=[...v.querySelectorAll("[data-slot]")];cur.got.forEach((k,i)=>{const o=R.opts.find(x=>x.k===k);if(sl[i]&&o){sl[i].innerHTML=o.html;sl[i].classList.add("f")}})}
+ const ch=$("choices");ch.innerHTML="";ch.className="choices "+(R.ccls||"");
+ (R.opts||[]).forEach(o=>{if(R.type==="tap")return;const b=document.createElement("button");b.type="button";b.className="choice opt";b.dataset.k=o.k;b.innerHTML=o.html;if(o.label)b.setAttribute("aria-label",o.label);
+  const used=(R.type==="order"||R.type==="multi")&&cur.got.includes(o.k);if(used)b.classList.add(R.type==="order"?"used":"ok");
+  if(cur.done&&R.type==="choice"&&o.k===R.ans)b.classList.add("ok");if(cur.no.includes(o.k))b.classList.add("no");
+  b.onclick=()=>answer(o.k,b);ch.appendChild(b)});
+ $("note").textContent=cur.done&&R.note?R.note:"";if(G.tut)tutGlow(R)}
+function want(R){if(R.type==="order")return R.ans[cur.got.length];if(R.type==="multi")return R.ans.find(k=>!cur.got.includes(k));return R.ans}
+function tutGlow(R){if(cur.done){coach.glow([]);return}const k=want(R);const el=R.type==="tap"?document.querySelector('#vis [data-k="'+k+'"]'):document.querySelector('#choices [data-k="'+k+'"]');coach.glow([el])}
+function answer(k,el){if(!cur||cur.done)return;const R=view();
+ if(G.tut&&k!==want(R))return;
+ const ok=R.type==="order"?k===R.ans[cur.got.length]:R.type==="multi"?R.ans.includes(k)&&!cur.got.includes(k):k===R.ans||(R.alt||[]).includes(k);
+ if(!ok){if(R.type==="multi"&&cur.got.includes(k))return;el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),450);if(R.type!=="order"&&!cur.no.includes(k))cur.no.push(k);
+  if(R.type!=="order")el.classList.add("no");if(GAME.onWrong)GAME.onWrong(cur.d,k);G.say(R.wrong||t("tryAgain"),"hmm");return}
+ if(R.type==="order"||R.type==="multi"){cur.got.push(k);G.say("");const need=R.type==="order"?R.ans.length:R.ans.length;if(cur.got.length<need){draw();return}}
+ cur.done=true;cur.no=[];draw();if(GAME.onRight)GAME.onRight(cur.d);G.right()}
+G.renderSetup();applyLang();G.show("setup");
+
+/* Lessons (ትምህርት): taught before a level is played. LES[level] = {goal, steps, ex, words, rem}; LUI = button words. */
+const LES=[{"goal": ["Read the whole text first, then look back to find each answer.", "መጀመሪያ ሙሉውን ጽሑፍ አንብቡ፤ ከዚያ እያንዳንዱን መልስ ለማግኘት ተመልሳችሁ እዩ።"], "steps": [["The title (ርዕስ) tells you what the text is about.", "ርዕሱ ጽሑፉ ስለ ምን እንደሆነ ይነግራችኋል።", ["icon", "1f4d7"]], ["Question words: ማን (who), ምን (what), የት (where), መቼ (when), ለምን (why), ስንት (how many).", "የጥያቄ ቃላት፦ ማን፣ ምን፣ የት፣ መቼ፣ ለምን፣ ስንት።", ["eq", "ማን · ምን · የት · መቼ · ለምን"]], ["Find the sentence that answers the question word.", "የጥያቄውን ቃል የሚመልሰውን ዓረፍተ ነገር ፈልጉ።", ["icon", "1f50d"]]], "ex": ["'አቤል በየቅዳሜው አጎቱን በሱቅ ይረዳል።' When does Abel help?", "'አቤል በየቅዳሜው አጎቱን በሱቅ ይረዳል።' አቤል መቼ ይረዳል?", ["eq", "አቤል በየቅዳሜው አጎቱን ይረዳል።"], [["The question word is መቼ (when).", "የጥያቄው ቃል 'መቼ' ነው።"], ["The time word is በየቅዳሜው.", "የጊዜው ቃል 'በየቅዳሜው' ነው።"]], "በየቅዳሜው (every Saturday)", "በየቅዳሜው"], "words": [["ርዕስ", "title"], ["ጽሑፍ", "text"], ["የጥያቄ ቃል", "question word"]], "rem": ["Read it all, then look back.", "ሁሉንም አንብቡ፤ ከዚያ ተመልሳችሁ እዩ።"]}, {"goal": ["Use clues to understand new words and to find the main idea.", "አዲስ ቃላትን ለመረዳትና ዋናውን ሐሳብ ለማግኘት ፍንጮችን ተጠቀሙ።"], "steps": [["A new word? Read the words around it.", "አዲስ ቃል አለ? በዙሪያው ያሉትን ቃላት አንብቡ።", ["icon", "1f50d"]], ["ምክንያቱም (because) and ስለዚህ (so) show reasons and results.", "ምክንያቱም እና ስለዚህ ምክንያትና ውጤትን ያሳያሉ።", ["eq", "ምክንያቱም → ምክንያት"]], ["The main idea (ዋና ሐሳብ) is what the whole text is mostly about.", "ዋናው ሐሳብ ሙሉው ጽሑፍ በአብዛኛው ስለ ምን እንደሆነ ነው።", ["icon", "1f4a1"]]], "ex": ["'ውሃው ስለደፈረሰ አልጠጣነውም።' Why didn't they drink it?", "'ውሃው ስለደፈረሰ አልጠጣነውም።' ለምን አልጠጡትም?", ["eq", "ውሃው ስለደፈረሰ አልጠጣነውም።"], [["ስለ… shows the reason.", "'ስለ…' ምክንያቱን ያሳያል።"]], "the water was muddy (ደፍርሶ ነበር)", "ውሃው ስለደፈረሰ"], "words": [["ፍንጭ", "clue"], ["ዋና ሐሳብ", "main idea"]], "rem": ["Clues around a word; the main idea is the big picture.", "በቃሉ ዙሪያ ፍንጭ አለ፤ ዋናው ሐሳብ ትልቁ ሥዕል ነው።"]}, {"goal": ["Know the kind of text: facts, stories or letters.", "የጽሑፉን ዓይነት እወቁ፦ እውነታ፣ ታሪክ ወይም ደብዳቤ።"], "steps": [["Fact texts give true information: places, numbers, names.", "የእውነታ ጽሑፎች እውነተኛ መረጃ ይሰጣሉ፦ ቦታዎች፣ ቁጥሮች፣ ስሞች።", ["icon", "1f5fa"]], ["A letter starts 'ውድ …' and ends with the writer's name.", "ደብዳቤ በ'ውድ …' ይጀምራል፤ በጸሐፊው ስም ያልቃል።", ["icon", "2709"]], ["Some sentences have a deeper meaning: ask what they teach.", "አንዳንድ ዓረፍተ ነገሮች ጥልቅ ትርጉም አላቸው፦ ምን እንደሚያስተምሩ ጠይቁ።", ["icon", "1f4ad"]]], "ex": ["A letter ends 'ጓደኛሽ፣ ሜሮን'. Who wrote it?", "ደብዳቤው 'ጓደኛሽ፣ ሜሮን' ብሎ ያልቃል። ማን ጻፈው?", ["icon", "2709"], [["The name at the end belongs to the writer.", "መጨረሻ ላይ ያለው ስም የጸሐፊው ነው።"]], "ሜሮን", "ሜሮን"], "words": [["እውነታ", "fact"], ["ደብዳቤ", "letter"], ["ጸሐፊ", "writer"]], "rem": ["Ask: who, what, where, when, why, and what does it teach?", "ጠይቁ፦ ማን፣ ምን፣ የት፣ መቼ፣ ለምን፣ ምንስ ያስተምራል?"]}],LUI={"learn": ["📖 Learn first", "📖 መጀመሪያ ተማሩ"], "lesson": ["Lesson", "ትምህርት"], "goal": ["What you will learn", "የምትማሩት"], "step": ["Step", "ደረጃ"], "example": ["Worked example", "የተሠራ ምሳሌ"], "showStep": ["Show the next step", "ቀጣዩን ደረጃ አሳይ"], "answer": ["Answer", "መልስ"], "words": ["Key words", "ቁልፍ ቃላት"], "check": ["Check yourself", "ራሳችሁን ፈትሹ"], "checkNote": ["No score — just practice.", "ነጥብ የለም፤ ልምምድ ብቻ ነው።"], "lookBack": ["Not yet. Look back at the lesson, then try again.", "ገና ነው። ትምህርቱን መለስ ብላችሁ ተመልከቱ፤ ከዚያ እንደገና ሞክሩ።"], "right": ["Right!", "ትክክል!"], "remember": ["Remember", "አስታውሱ"], "play": ["▶ Now practise in the game", "▶ አሁን በጨዋታው ተለማመዱ"], "skip": ["I know this — let me play", "ይህን አውቀዋለሁ፤ ልጫወት"], "back": ["Back", "ተመለስ"], "next": ["Next", "ቀጣይ"], "done": ["✓ Lesson done", "✓ ትምህርቱ ተጠናቋል"], "print": ["🖨 Print handout", "🖨 መማሪያውን አትም"], "practice": ["Practice", "ልምምድ"], "key": ["Answer key (for parents and teachers)", "የመልስ ቁልፍ (ለወላጆችና ለመምህራን)"], "name": ["Name", "ስም"], "date": ["Date", "ቀን"], "lessons": ["Lessons", "ትምህርቶች"], "open": ["Open lesson", "ትምህርቱን ክፈቱ"], "circle": ["Circle the right answer.", "ትክክለኛውን መልስ አክብቡ።"]};
+const lu=k=>(LUI[k]||[k,k])[LANG==="am"?1:0],tw=x=>x?x[LANG==="am"?1:0]:"";
+(function(){const st=document.createElement("style");st.textContent=`
+#v-lesson .lhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}#v-lesson .lhead h2{margin:0;flex:1;font-size:1.25rem}
+#v-lesson .ldots{display:flex;gap:6px;justify-content:center;margin:6px 0 12px}#v-lesson .ldots i{width:12px;height:12px;border-radius:50%;background:var(--line)}#v-lesson .ldots i.on{background:var(--leaf2)}
+#v-lesson .lcard{background:var(--surface);border:3px solid var(--line);border-radius:var(--r);padding:18px;min-height:280px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+#v-lesson .lkick{font-weight:800;color:var(--sky3);text-transform:uppercase;letter-spacing:.04em;font-size:.85rem}
+#v-lesson .ltext{font-size:1.3rem;font-weight:700;line-height:1.5;max-width:620px}
+#v-lesson .lvis{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;width:100%}
+#v-lesson .lex{display:grid;gap:8px;width:100%;max-width:560px;text-align:left}
+#v-lesson .lex div{background:#F4FBFF;border-left:6px solid var(--sky2);border-radius:10px;padding:8px 12px;font-weight:700;font-size:1.15rem;animation:lin .35s ease}
+#v-lesson .lex .ans{background:#E4F6E6;border-color:var(--leaf2);font-size:1.3rem}
+@keyframes lin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#v-lesson table.lw{border-collapse:collapse;font-size:1.2rem}#v-lesson table.lw td{border:2px solid var(--line);padding:6px 14px}#v-lesson table.lw td:first-child{font-weight:800}
+#v-lesson .rem{background:#FFF8DD;border:3px solid #F5B700;border-radius:18px;padding:14px 18px;font-size:1.35rem;font-weight:800;max-width:600px}
+#v-lesson .chk{width:100%;border-top:2px dashed var(--line);padding-top:10px}#v-lesson .chk .choices{justify-content:center}
+#v-lesson .lnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.learnb.done:after{content:" ✓";color:var(--leaf2)}
+.lesson-print{display:none}
+@media print{body.lprint{background:#fff!important}body.lprint main.wrap,body.lprint .tibeb,body.lprint #party,body.lprint .coach{display:none!important}body.lprint .lesson-print{display:block}
+ .lesson-print{font-size:12pt}.lesson-print h1{font-size:18pt;margin:0 0 4pt}.lesson-print h2{font-size:14pt;margin:12pt 0 4pt;border-bottom:2px solid #F5B700}
+ .lesson-print .pb{page-break-before:always;break-before:page}.lesson-print .lp-step{display:flex;gap:10pt;align-items:center;margin:6pt 0;page-break-inside:avoid}
+ .lesson-print .lp-step .v{flex:0 0 45%}.lesson-print .lp-step .v svg,.lesson-print .lp-q svg{max-width:100%;height:auto;max-height:55mm}
+ .lesson-print .am{font-weight:700}.lesson-print .en{color:#555;font-size:10pt}
+ .lesson-print .lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6pt}.lesson-print .lp-q{page-break-inside:avoid;break-inside:avoid;border:1px solid #ccc;border-radius:8pt;padding:6pt}.lesson-print .lp-q svg{max-height:38mm!important;width:auto!important;max-width:100%}.lesson-print .lp-q .pi{width:40px;height:40px}
+ .lesson-print .lp-opts{display:flex;gap:18pt;flex-wrap:wrap;margin-top:4pt;font-size:13pt}.lesson-print .lp-opts span{display:inline-flex;gap:4pt;align-items:center}
+ .lesson-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;document.head.appendChild(st)})();
+/* drawings used by lessons; each game page supplies the ones it needs (injera, angleSvg, grid…) */
+const LV={eq:s=>'<div class="m46big" style="font-size:clamp(1.5rem,6vw,2.2rem)">'+String(s).replace(/(\d+)\/(\d+)/g,(m,a,b)=>FR(a,b))+'</div>',
+ icon:k=>img(k,"big"),
+ pv:(n,p)=>{const s=String(n),len=s.length,P=[1,10,100,1000,10000,100000];return '<div class="pv">'+s.split("").map((c,i)=>'<span class="'+(i===p?"hl":"")+'">'+c+'<small>'+N(P[len-1-i])+'</small></span>').join("")+'</div>'},
+ round:(n,p)=>{const lo=Math.floor(n/p)*p,hi=lo+p,x=40+(n-lo)/p*320;return '<svg class="svgvis" viewBox="0 0 400 90"><line x1="40" x2="360" y1="50" y2="50" stroke="#1F3A4D" stroke-width="4"/><line x1="40" x2="40" y1="38" y2="62" stroke="#1F3A4D" stroke-width="4"/><line x1="360" x2="360" y1="38" y2="62" stroke="#1F3A4D" stroke-width="4"/><line x1="200" x2="200" y1="42" y2="58" stroke="#9DB3C4" stroke-width="3"/><text x="40" y="84" text-anchor="middle" font-size="16" font-weight="700">'+N(lo)+'</text><text x="360" y="84" text-anchor="middle" font-size="16" font-weight="700">'+N(hi)+'</text><circle cx="'+x+'" cy="50" r="9" fill="#E0533D"/><text x="'+x+'" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#E0533D">'+N(n)+'</text></svg>'},
+ col:(a,b,op)=>'<div class="colsum">'+N(a)+'<br>'+op+' '+N(b)+'<div class="ln"></div><span class="qm">?</span></div>',
+ inj:(n,d)=>typeof injera==="function"?injera(n,d):"",inj2:(a,b,c,d)=>typeof injera==="function"?'<div class="two">'+injera(a,b)+injera(c,d)+'</div>':"",
+ grid100:n=>{let s='<svg class="svgvis" viewBox="0 0 220 220" style="max-width:220px">';for(let i=0;i<100;i++)s+='<rect x="'+(10+(i%10)*20)+'" y="'+(10+Math.floor(i/10)*20)+'" width="20" height="20" fill="'+(i<n?"#2D8FC4":"#fff")+'" stroke="#9DB3C4"/>';return s+'</svg>'},
+ ang:d=>typeof angleSvg==="function"?angleSvg(d,true):"",prot:d=>typeof protractor==="function"?protractor(d):"",
+ tri:k=>typeof triSvg==="function"?triSvg(k==="equi"?[[160,25],[60,198],[260,198]]:k==="isos"?[[160,25],[90,198],[230,198]]:[[110,30],[40,198],[280,198]],k==="equi"?["6 cm","6 cm","6 cm"]:k==="isos"?["5 cm","8 cm","5 cm"]:["4 cm","7 cm","6 cm"]):"",
+ triang:(a,b)=>typeof triSvg==="function"?triSvg([[150,30],[40,198],[280,198]],null,[(180-a-b)+"°",a+"°",b+"°"].map((x,i)=>i===0?"?":x)):"",
+ quad:k=>typeof QUAD!=="undefined"?'<svg class="svgvis" viewBox="0 0 320 220" style="max-width:300px"><path d="'+QUAD[k]+'" fill="#DCEFFB" stroke="#1F3A4D" stroke-width="4" stroke-linejoin="round"/></svg>':"",
+ solid:k=>typeof SOLID!=="undefined"?'<svg class="svgvis" viewBox="0 0 320 210" style="max-width:280px">'+SOLID[k][1]+'</svg>':"",
+ grid:(w,h,f)=>typeof grid==="function"?grid(w,h,!!f):"",box:(l,w,h)=>typeof box==="function"?box(l,w,h):"",
+ clock:t=>'<span class="clk">'+t+'</span>',tally:n=>typeof tally==="function"?tally(n):"",
+ bars:()=>typeof bars==="function"&&typeof ANIM!=="undefined"?bars(ANIM.slice(0,4),[7,3,5,2],1):"",
+ scale:(l,r)=>typeof scale==="function"?scale(l,r,0):"",
+ array:(r,c)=>{let s='<svg class="svgvis" viewBox="0 0 '+(c*30+20)+' '+(r*30+20)+'" style="max-width:'+Math.min(360,c*30+20)+'px">';for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+='<circle cx="'+(25+j*30)+'" cy="'+(25+i*30)+'" r="11" fill="#F5B700"/>';return s+'</svg>'}};
+function lvis(v){if(!v)return"";const f=LV[v[0]]||(typeof LVX!=="undefined"&&LVX[v[0]]);try{return f?f(...v.slice(1)):""}catch(e){return""}}
+const lesDone=l=>LS.get("les."+GAME.key+"."+l,false);
+let LS_={l:0,p:0,fromStart:false,exN:0,chk:null};
+function lesPages(l){const x=LES[l];const P=[{k:"goal"}];x.steps.forEach((s,i)=>P.push({k:"step",i}));P.push({k:"ex"});if(x.words&&x.words.length)P.push({k:"words"});P.push({k:"check"});P.push({k:"rem"});return P}
+function ensureLessonView(){if($("v-lesson"))return;const s=document.createElement("section");s.id="v-lesson";s.hidden=true;
+ s.innerHTML='<div class="lhead"><span style="font-size:1.8rem">📖</span><h2 id="lTitle"></h2></div><div class="ldots" id="lDots"></div><div class="lcard" id="lCard"></div><div class="lnav"><button class="btn ghost" type="button" id="lBack"></button><button class="btn ghost sm" type="button" id="lSkip"></button><button class="btn go" type="button" id="lNext"></button></div>';
+ $("v-play").after(s);const pr=document.createElement("div");pr.className="lesson-print";pr.id="lPrint";document.body.appendChild(pr);
+ $("lBack").onclick=()=>{if(LS_.p>0){LS_.p--;LS_.exN=0;drawLesson()}else closeLesson()};$("lNext").onclick=()=>{const P=lesPages(LS_.l);if(LS_.p<P.length-1){LS_.p++;LS_.exN=0;LS_.chk=null;drawLesson()}else finishLesson()};
+ $("lSkip").onclick=()=>{LS.set("les."+GAME.key+"."+LS_.l,"skip");G.lvl=LS_.l;closeLesson(true)}}
+function openLesson(l,fromStart){ensureLessonView();LS_={l,p:0,fromStart:!!fromStart,exN:0,chk:null};$("v-setup").hidden=true;$("v-play").hidden=true;$("v-lesson").hidden=false;drawLesson();window.scrollTo(0,0);track("lesson-open",{game:GAME.key,level:l+1})}
+function closeLesson(play){$("v-lesson").hidden=true;if(play)startOrig();else{G.show("setup");addLearn()}}
+function finishLesson(){LS.set("les."+GAME.key+"."+LS_.l,true);track("lesson-done",{game:GAME.key,level:LS_.l+1});G.lvl=LS_.l;$("v-lesson").hidden=true;startOrig()}
+function drawLesson(){const x=LES[LS_.l],P=lesPages(LS_.l),pg=P[LS_.p],lvName=t("levels")[LS_.l]?t("levels")[LS_.l][0]:"";
+ $("lTitle").textContent=lu("lesson")+" · "+lvName;$("lDots").innerHTML=P.map((_,i)=>'<i class="'+(i<=LS_.p?"on":"")+'"></i>').join("");
+ const c=$("lCard");let h="";
+ if(pg.k==="goal")h='<div class="lkick">'+esc(lu("goal"))+'</div><div class="ltext">'+esc(tw(x.goal))+'</div><div class="lvis">'+lvis(x.steps[0][2])+'</div>';
+ if(pg.k==="step"){const s=x.steps[pg.i];h='<div class="lkick">'+esc(lu("step"))+' '+(pg.i+1)+'</div><div class="ltext">'+esc(tw(s))+'</div><div class="lvis">'+lvis(s[2])+'</div>'}
+ if(pg.k==="ex"){const e=x.ex,steps=e[3],n=LS_.exN;h='<div class="lkick">'+esc(lu("example"))+'</div><div class="ltext">'+esc(LANG==="am"?e[1]:e[0])+'</div><div class="lvis">'+lvis(e[2])+'</div><div class="lex">'+
+   steps.slice(0,n).map((s,i)=>'<div>'+(i+1)+'. '+esc(tw(s))+'</div>').join("")+(n>=steps.length?'<div class="ans">'+esc(lu("answer"))+': '+esc(LANG==="am"?e[5]:e[4])+'</div>':'')+'</div>'+
+   (n<steps.length?'<button class="btn sun" type="button" id="exMore">'+esc(lu("showStep"))+'</button>':'')}
+ if(pg.k==="words")h='<div class="lkick">'+esc(lu("words"))+'</div><table class="lw">'+x.words.map(w=>'<tr><td>'+esc(w[0])+'</td><td>'+esc(w[1])+'</td></tr>').join("")+'</table>';
+ if(pg.k==="check"){if(!LS_.chk)LS_.chk=[0,1].map(()=>checkQ(LS_.l));h='<div class="lkick">'+esc(lu("check"))+'</div><div class="muted">'+esc(lu("checkNote"))+'</div>'+LS_.chk.map((q,i)=>chkHtml(q,i)).join("")}
+ if(pg.k==="rem")h='<div class="lkick">'+esc(lu("remember"))+'</div><div class="rem">'+esc(tw(x.rem))+'</div><button class="btn ghost" type="button" id="lPrintB">'+esc(lu("print"))+'</button>';
+ c.innerHTML=h;
+ const more=$("exMore");if(more)more.onclick=()=>{LS_.exN++;drawLesson()};const pb=$("lPrintB");if(pb)pb.onclick=()=>printLesson(LS_.l);
+ c.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.ck.split("|");const q=LS_.chk[+i];if(q.got)return;if(k===q.R.ans||(q.R.alt||[]).includes(k)){q.got=true;q.msg="right"}else{q.no=(q.no||[]).concat(k);q.msg="no"}drawLesson()});
+ c.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{LS_.p=1;drawLesson()});
+ $("lBack").textContent="← "+lu("back");
+ $("lNext").textContent=LS_.p<P.length-1?lu("next")+" →":lu("play");
+ $("lSkip").hidden=!(LS_.fromStart&&LS_.p===0);$("lSkip").textContent=lu("skip")}
+function checkQ(l){for(let i=0;i<20;i++){const d=GAME.make(l,false),R=GAME.view(d);if(R.type==="choice")return{d,R}}return{d:null,R:{q:"",opts:[],ans:""}}}
+function chkHtml(q,i){const R=q.R;return '<div class="chk"><div class="ltext" style="font-size:1.1rem">'+esc(R.q)+'</div><div class="vis" style="border:0;box-shadow:none;min-height:0">'+(R.vis||"")+'</div><div class="choices '+(R.ccls||"")+'">'+
+ R.opts.map(o=>'<button class="choice opt'+(q.got&&o.k===R.ans?" ok":"")+((q.no||[]).includes(o.k)?" no":"")+'" type="button" data-ck="'+i+'|'+esc(o.k)+'">'+o.html+'</button>').join("")+'</div>'+
+ (q.msg==="right"?'<div class="note">'+esc(lu("right"))+(R.note?" "+esc(R.note):"")+'</div>':q.msg==="no"?'<div class="note" style="color:#C0392B">'+esc(lu("lookBack"))+' <button class="btn ghost sm" type="button" data-goto="1">↩ '+esc(lu("step"))+' 1</button></div>':"")+'</div>'}
+/* printable handout: the lesson in both languages, 10 practice questions, then the answer key */
+function printLesson(l){const x=LES[l],lvn=PAGE_T.am.levels[l][0]+" · "+PAGE_T.en.levels[l][0],B=(p)=>'<div class="am">'+esc(p[1])+'</div><div class="en">'+esc(p[0])+'</div>';
+ const saveL=LANG;let h='<h1>📖 '+esc(PAGE_T.am.title)+' · '+esc(PAGE_T.en.title)+'</h1><div>'+esc(lvn)+'</div><div style="margin:6pt 0">'+esc(LUI.name[1])+' / '+esc(LUI.name[0])+': ____________________ &nbsp; '+esc(LUI.date[1])+' / '+esc(LUI.date[0])+': __________</div>';
+ h+='<h2>'+esc(LUI.goal[1])+' · '+esc(LUI.goal[0])+'</h2>'+B(x.goal);
+ x.steps.forEach((s,i)=>{h+='<div class="lp-step"><div style="flex:1"><b>'+(i+1)+'.</b> '+B(s)+'</div><div class="v">'+lvis(s[2])+'</div></div>'});
+ const e=x.ex;h+='<h2>'+esc(LUI.example[1])+' · '+esc(LUI.example[0])+'</h2><div class="lp-step"><div style="flex:1">'+B([e[0],e[1]])+e[3].map((s,i)=>'<div>'+(i+1)+'. '+esc(s[1])+' <span class="en">'+esc(s[0])+'</span></div>').join("")+'<div><b>'+esc(LUI.answer[1])+': '+esc(e[5])+'</b> <span class="en">'+esc(e[4])+'</span></div></div><div class="v">'+lvis(e[2])+'</div></div>';
+ if(x.words&&x.words.length)h+='<h2>'+esc(LUI.words[1])+' · '+esc(LUI.words[0])+'</h2>'+x.words.map(w=>'<span style="display:inline-block;margin:2pt 10pt 2pt 0"><b>'+esc(w[0])+'</b> — '+esc(w[1])+'</span>').join("");
+ h+='<h2>'+esc(LUI.remember[1])+' · '+esc(LUI.remember[0])+'</h2>'+B(x.rem);
+ const qs=[];for(let i=0;i<40&&qs.length<10;i++){const q=checkQ(l);if(q.d&&!qs.some(z=>JSON.stringify(z.d)===JSON.stringify(q.d)))qs.push(q)}
+ const L=["A","B","C","D"];h+='<div class="pb"></div><h2>'+esc(LUI.practice[1])+' · '+esc(LUI.practice[0])+'</h2><div class="en">'+esc(LUI.circle[1])+' '+esc(LUI.circle[0])+'</div>';
+ h+='<div class="lp-grid">';qs.forEach((q,i)=>{h+='<div class="lp-q"><b>'+(i+1)+'. '+esc(q.R.q)+'</b><div>'+(q.R.vis||"")+'</div><div class="lp-opts">'+q.R.opts.map((o,j)=>'<span>'+L[j]+') '+o.html+'</span>').join("")+'</div></div>'});h+='</div>';
+ h+='<div class="pb"></div><h2>'+esc(LUI.key[1])+' · '+esc(LUI.key[0])+'</h2>'+qs.map((q,i)=>{const j=q.R.opts.findIndex(o=>o.k===q.R.ans);return '<div>'+(i+1)+'. '+L[j]+') '+q.R.opts[j].html+(q.R.note?' <span class="en">— '+esc(q.R.note)+'</span>':'')+'</div>'}).join("");
+ $("lPrint").innerHTML=h;document.body.classList.add("lprint");track("lesson-print",{game:GAME.key,level:l+1});setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("lprint"),600)},80)}
+/* setup screen: a Learn first button; Start opens the lesson the first time */
+const startOrig=$("startBtn").onclick;
+function addLearn(){let b=$("learnBtn");if(!LES[G.lvl]){if(b)b.hidden=true;return}if(!b){b=document.createElement("button");b.type="button";b.id="learnBtn";b.className="btn sun learnb";$("startBtn").before(b);b.onclick=()=>openLesson(G.lvl,false)}
+ b.hidden=false;b.textContent=lu("learn");b.classList.toggle("done",lesDone(G.lvl)===true)}
+const _gshow=G.show;G.show=v=>{if($("v-lesson"))$("v-lesson").hidden=true;_gshow(v);if(v==="setup")addLearn()};
+$("startBtn").onclick=()=>{if(LES[G.lvl]&&!lesDone(G.lvl))openLesson(G.lvl,true);else startOrig()};
+$("levels").addEventListener("click",()=>setTimeout(addLearn,0));onLang.push(()=>{addLearn();if($("v-lesson")&&!$("v-lesson").hidden)drawLesson()});addLearn();
+(function(){const q=new URLSearchParams(location.search).get("learn");if(q!=null&&LES[+q]){G.lvl=+q;openLesson(+q,false)}})();
+
+
+</script>
+</body>
+</html>

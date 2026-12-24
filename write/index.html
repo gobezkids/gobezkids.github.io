@@ -89,6 +89,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:8px 0}
 .pen{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
 .pen[aria-pressed="true"]{box-shadow:0 0 0 4px #1F3A4D}
+.sheetwrap,.sheetwrap *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .sheetwrap{position:relative;max-width:760px;margin:0 auto;background:#fff;border:3px solid var(--line);border-radius:var(--r);overflow:hidden;touch-action:none}
 .sheetwrap svg{display:block;width:100%;height:auto}
 .sheetwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
@@ -258,8 +259,11 @@ function sizeCanvas(){const r=$("wrap").getBoundingClientRect(),d=window.deviceP
 function redraw(){const k=cv.width/W;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.setTransform(k,0,0,k,0,0);cx.lineCap="round";cx.lineJoin="round";
  strokes.forEach(s=>{cx.strokeStyle=s.c;cx.lineWidth=9;cx.beginPath();s.p.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(s.p.length===1)cx.lineTo(s.p[0][0]+.1,s.p[0][1]);cx.stroke()})}
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
-cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);drawing={c:pen,p:[pt(e)]};strokes.push(drawing);redraw();e.preventDefault()});
-cv.addEventListener("pointermove",e=>{if(!drawing)return;(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(ev=>drawing.p.push(pt(ev)));redraw()});
+{const w=document.getElementById("wrap"),stop=e=>e.preventDefault();
+ ["touchstart","touchmove","touchend"].forEach(n=>cv.addEventListener(n,stop,{passive:false}));
+ ["selectstart","contextmenu","dragstart","gesturestart"].forEach(n=>w.addEventListener(n,stop));}
+cv.addEventListener("pointerdown",e=>{try{const s=window.getSelection();if(s)s.removeAllRanges()}catch(_){}cv.setPointerCapture(e.pointerId);drawing={c:pen,p:[pt(e)]};strokes.push(drawing);redraw();e.preventDefault()});
+cv.addEventListener("pointermove",e=>{if(!drawing)return;e.preventDefault();(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(ev=>drawing.p.push(pt(ev)));redraw()});
 ["pointerup","pointercancel","pointerleave"].forEach(n=>cv.addEventListener(n,()=>{drawing=null}));
 window.addEventListener("resize",sizeCanvas);
 const PENS=["#E0533D","#2D6FB4","#2E8B3E","#9B59B6","#1F3A4D"];
