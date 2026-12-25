@@ -100,12 +100,74 @@ h1,h2,h3{margin:0;line-height:1.2}
 .ans button.no{opacity:.35}.ans button.ok{background:var(--leaf);border-color:var(--leaf2);color:#fff}
 </style>
 <script src="../analytics-config.js"></script><script src="../telemetry.js"></script>
+<style id="gkLook">
+@font-face{font-family:"FidelE";font-weight:400;font-display:swap;src:url(../fonts/fidel-400.woff2) format("woff2");unicode-range:U+1200-139F,U+2D80-2DDF,U+AB00-AB2F}
+@font-face{font-family:"FidelE";font-weight:700;font-display:swap;src:url(../fonts/fidel-700.woff2) format("woff2");unicode-range:U+1200-139F,U+2D80-2DDF,U+AB00-AB2F}
+.gkb .gkl,.gkh .gkl{white-space:nowrap}
+@media (max-width:480px){.gkh .gkl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.endnav .nx{flex-direction:column;align-items:flex-end;gap:0;text-align:right;max-width:100%}
+html[data-band="2"] .news{background:#3B6D11}html[data-band="3"] .news{background:#3C3489}html[data-band="4"] .news{background:#185FA5}
+.gknav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 6px;padding-top:14px;border-top:2px dashed var(--line)}
+@media print{.gknav,.gkb,.gkh,.endnav{display:none!important}}
+/* 4–6 · Explorer: calmer greens, smaller corners */
+html[data-band="2"]{--sky:#D7ECC6;--sky2:#8BC34A;--sky3:#2F7D32;--sun:#FFD95E;--sun2:#E0A800;--ink:#1E3320;--muted:#4E6450;--bg:#F1F8EC;--line:#D3E6C4;--r:16px}
+html[data-band="2"] body{font-size:18px}
+html[data-band="2"] .btn{border-radius:14px}html[data-band="2"] .seg button,html[data-band="2"] .levels button{border-radius:14px}
+html[data-band="2"] .choice{border-radius:16px}html[data-band="2"] .tibeb{height:12px;background-size:19px 12px}
+html[data-band="2"] .levels button[aria-pressed="true"],html[data-band="2"] .seg button[aria-pressed="true"]{border-color:#3B6D11;background:#EAF3DE}
+html[data-band="2"] .btn.go{background:#3B6D11}
+/* 7–8 · Junior: purple-indigo, cleaner cards, the device's own font for English */
+html[data-band="3"]{--sky:#DCD9F7;--sky2:#7F77DD;--sky3:#534AB7;--sun:#FAC775;--sun2:#D9A13B;--ink:#26215C;--muted:#57527E;--bg:#F3F2FE;--line:#DCD9F7;--r:12px}
+html[data-band="3"],html[data-band="4"]{--gkf:"FidelE",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"Fidel",sans-serif}
+html[data-band="3"] body,html[data-band="4"] body{font-family:var(--gkf)}
+html[data-band="3"] :is(.sent,.psg,.g7set,.latin,.choices.txt .choice.opt,.text p){font-family:var(--gkf)!important}
+html[data-band="4"] :is(.sent,.psg,.g7set,.latin,.choices.txt .choice.opt,.text p){font-family:var(--gkf)!important}
+html[data-band="3"] body{font-size:17.5px}
+html[data-band="3"] .btn{border-radius:10px;box-shadow:0 2px 0 rgba(38,33,92,.12)}
+html[data-band="3"] .seg button,html[data-band="3"] .levels button{border-radius:10px;border-width:2px}
+html[data-band="3"] .levels button[aria-pressed="true"],html[data-band="3"] .seg button[aria-pressed="true"]{border-color:#534AB7;background:#EEEDFE}
+html[data-band="3"] .btn.go{background:#534AB7}html[data-band="3"] .btn.sky{background:#534AB7}
+html[data-band="3"] .panel{border-width:1.5px;box-shadow:0 2px 0 rgba(38,33,92,.06)}
+html[data-band="3"] .choice:not(.ok){background:#EEEDFE;box-shadow:0 4px 0 #AFA9EC;color:#26215C}
+html[data-band="3"] .choice{border-radius:12px}
+html[data-band="3"] .tibeb{height:8px;background-size:12.5px 8px}
+html[data-band="3"] .confetti{display:none}html[data-band="3"] .party .star{width:64px;height:64px}
+html[data-band="3"] .party .bx{border-radius:16px;border-width:3px;border-color:#7F77DD}
+/* 9–12 · Study: quiet neutral page, one blue accent, denser text */
+html[data-band="4"]{--sky:#D1D1D1;--sky2:#85B7EB;--sky3:#185FA5;--sun:#FAC775;--sun2:#BA7517;--ink:#2C2C2C;--muted:#5E5E5E;--bg:#F7F7F5;--line:#DDDDD8;--r:8px}
+html[data-band="4"] body{font-size:17px}
+html[data-band="4"] .btn{border-radius:6px;min-height:48px;border-width:2px;box-shadow:none}html[data-band="4"] .btn.sm{min-height:42px}
+html[data-band="4"] .seg button,html[data-band="4"] .levels button{border-radius:6px;border-width:1.5px;box-shadow:none}html[data-band="4"] .seg button{min-height:48px}
+html[data-band="4"] .levels button{min-height:70px}
+html[data-band="4"] .levels button[aria-pressed="true"],html[data-band="4"] .seg button[aria-pressed="true"]{border-color:#185FA5;background:#E6F1FB}
+html[data-band="4"] .btn.go,html[data-band="4"] .btn.sky{background:#185FA5}
+html[data-band="4"] .panel,html[data-band="4"] .vis{border-width:1px;box-shadow:none}
+html[data-band="4"] .choice:not(.ok){background:#fff;box-shadow:0 2px 0 #C9C9C4;border:1.5px solid #C9C9C4;color:#2C2C2C}
+html[data-band="4"] .choice{border-radius:8px}
+html[data-band="4"] .prog i{width:20px;height:20px;border-width:2px}html[data-band="4"] .prog i.on{background:#185FA5;border-color:#185FA5}
+html[data-band="4"] .stars{background:#F4F4F1;border:1px solid #D1D1D1}
+html[data-band="4"] .tibeb{height:6px;background-size:9.4px 6px}
+html[data-band="4"] .confetti{display:none}html[data-band="4"] .party .star{width:44px;height:44px;animation:none}
+html[data-band="4"] .party .bx{border-radius:10px;border-width:2px;border-color:#D1D1D1}html[data-band="4"] .party .big{font-size:1.6rem;color:#2C2C2C}
+html[data-band="4"] .coach{border-width:2px;border-left-width:8px;border-radius:8px}
+/* backgrounds (parents can choose): drawn here, faint, behind the white cards */
+html[data-bg="pattern"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke-width='2'%3E%3Cpath d='M36 14l14 22-14 22-14-22z' stroke='%232E8B3E' stroke-opacity='.13'/%3E%3Cpath d='M36 26l6 10-6 10-6-10z' fill='%23F5B700' fill-opacity='.16'/%3E%3Cpath d='M0 0l8 12L0 24M72 0l-8 12 8 12M0 48l8 12-8 12M72 48l-8 12 8 12' stroke='%232D8FC4' stroke-opacity='.12'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-bg="space"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23534AB7' fill-opacity='.18'%3E%3Ccircle cx='20' cy='30' r='1.8'/%3E%3Ccircle cx='96' cy='14' r='1.2'/%3E%3Ccircle cx='180' cy='44' r='2'/%3E%3Ccircle cx='64' cy='120' r='1.4'/%3E%3Ccircle cx='140' cy='160' r='1.8'/%3E%3Ccircle cx='200' cy='196' r='1.2'/%3E%3Ccircle cx='30' cy='196' r='1.6'/%3E%3Cpath d='M118 86l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23534AB7' stroke-opacity='.14' stroke-width='2'%3E%3Ccircle cx='170' cy='112' r='13'/%3E%3Cellipse cx='170' cy='112' rx='24' ry='7' transform='rotate(-18 170 112)'/%3E%3Ccircle cx='44' cy='70' r='7'/%3E%3Cpath d='M78 178c6-14 18-22 30-24-2 12-10 24-24 30zM84 170l-8 2M92 182l-2 8'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-bg="stem"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg stroke='%23185FA5' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M0 .5h160M0 40.5h160M0 80.5h160M0 120.5h160M.5 0v160M40.5 0v160M80.5 0v160M120.5 0v160'/%3E%3C/g%3E%3Cg fill='none' stroke='%23185FA5' stroke-opacity='.16' stroke-width='1.6'%3E%3Cellipse cx='60' cy='60' rx='14' ry='5'/%3E%3Cellipse cx='60' cy='60' rx='14' ry='5' transform='rotate(60 60 60)'/%3E%3Cellipse cx='60' cy='60' rx='14' ry='5' transform='rotate(120 60 60)'/%3E%3Cpath d='M134 132l6-10 6 10zM14 144h12M20 138v12M108 22l6 6m0-6l-6 6'/%3E%3C/g%3E%3Ctext x='126' y='76' font-family='serif' font-size='16' fill='%23185FA5' fill-opacity='.18'%3E%CF%80%3C/text%3E%3Ctext x='16' y='110' font-family='serif' font-size='15' fill='%23185FA5' fill-opacity='.18'%3E%E2%88%9Ax%3C/text%3E%3C/svg%3E")}
+html[data-bg="pattern"] body,html[data-bg="space"] body,html[data-bg="stem"] body{background-attachment:fixed}
+</style><script>(function(){var P={"g": [2, 3], "up": "../index.html#s2"};
+function rd(k,d){try{var v=localStorage.getItem("gk."+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function band(g){return g<=3?1:g<=6?2:g<=8?3:4}
+window.GKP=P;window.gkLook=function(g){var o=rd("look",{})||{},d=document.documentElement;
+ if(g==null){var s=rd("grade",0);g=P.g&&P.g.length?(P.g.indexOf(s)>=0?s:P.g[0]):(typeof s==="number"&&s>0?s:1)}
+ var st=o.st&&o.st!=="auto"?+o.st:band(g);d.setAttribute("data-band",String(st));d.setAttribute("data-bg",o.bg||"solid");window.GK_BAND=st;return st};
+gkLook()})();</script>
 </head>
 <body>
 <div class="tibeb" aria-hidden="true"></div>
 <main class="wrap">
  <div class="top">
-  <a class="btn ghost sm" href="../index.html">← <span data-t="home"></span></a>
+  <button class="btn ghost sm gkb" type="button" data-gkback>← <span class="gkl" data-gk="back"></span></button><a class="btn ghost sm gkh" href="../index.html">🏠 <span class="gkl" data-t="home"></span></a>
   <h1 class="grow" style="font-size:clamp(1.15rem,4.6vw,1.5rem);flex:1 1 120px" data-t="title"></h1>
   <span class="stars" id="starCount" aria-live="polite"></span>
   <button class="btn ghost sm langb" type="button" data-lang data-t="lang"></button>
@@ -265,5 +327,19 @@ function give(i){if(cur.done||!cur.left||cur.wait)return;if(G.tut&&cur.on[i]!==M
 G.renderSetup();applyLang();G.show("setup");
 
 </script>
+<script>(function(){var P=window.GKP||{};
+var T={en:{back:"Back",top:"Top",done:"✓ Round complete"},am:{back:"ተመለሱ",top:"ወደ ላይ",done:"✓ ዙሩ ተጠናቋል"}};
+function lg(){return (document.documentElement.lang||"en").indexOf("am")===0?"am":"en"}
+function tr(){var L=T[lg()];document.querySelectorAll("[data-gk]").forEach(function(e){e.textContent=L[e.getAttribute("data-gk")]})}
+function vis(id){var e=document.getElementById(id);return e&&!e.hidden}
+window.gkBack=function(){try{
+ if(typeof window.gkBackHook==="function"&&window.gkBackHook())return;
+ if(vis("v-lesson")&&typeof closeLesson==="function"){closeLesson(false);return}
+ if(vis("v-play")&&document.getElementById("v-setup")){var b=document.getElementById("backBtn");if(b){b.click();return}}
+}catch(e){}location.href=P.up||"../index.html"};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-gkback]");if(b){e.preventDefault();window.gkBack()}
+ var u=e.target.closest("[data-gktop]");if(u){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
+if(typeof window.party==="function"){var _p=window.party;window.party=function(a,b,c){if(window.GK_BAND>=4)a=T[lg()].done;return _p.call(this,a,b,c)}}
+new MutationObserver(tr).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});tr()})();</script>
 </body>
 </html>
