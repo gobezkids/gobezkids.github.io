@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html data-pg="privacy" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy · Gobez Kids</title><meta name="theme-color" content="#6EC6F0"><link rel="icon" href="/icon-192.png"><style>@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(fonts/andika-400.woff2) format("woff2")}
 @font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url(fonts/andika-700.woff2) format("woff2")}
 @font-face{font-family:"Fidel";font-weight:400;font-display:swap;src:url(fonts/fidel-400.woff2) format("woff2")}
@@ -134,6 +134,37 @@ window.GKP=P;window.gkLook=function(g){var o=rd("look",{})||{},d=document.docume
  if(g==null){var s=rd("grade",0);g=P.g&&P.g.length?(P.g.indexOf(s)>=0?s:P.g[0]):(typeof s==="number"&&s>0?s:1)}
  var st=o.st&&o.st!=="auto"?+o.st:band(g);d.setAttribute("data-band",String(st));d.setAttribute("data-bg",o.bg||"solid");window.GK_BAND=st;return st};
 gkLook()})();</script>
+<link rel="canonical" href="https://www.gobezkids.com/privacy.html"><link rel="stylesheet" id="gkFx" href="fx.css"><script>(function(){var d=document.documentElement,W="https://www.gobezkids.com";
+function rd(k,v){try{var x=localStorage.getItem("gk."+k);return x==null?v:JSON.parse(x)}catch(e){return v}}
+/* Only plain progress values travel: numbers, true/false and short simple words. No typed text, nothing that could become page code. */
+function safe(v,n){if(n>4)return false;if(v===null||typeof v==="boolean")return true;if(typeof v==="number")return isFinite(v);
+ if(typeof v==="string")return /^[A-Za-z0-9 _.\-]{0,60}$/.test(v);
+ if(Array.isArray(v)){if(v.length>200)return false;for(var i=0;i<v.length;i++)if(!safe(v[i],n+1))return false;return true}
+ if(typeof v==="object"){var c=0;for(var k in v){if(++c>300||!/^[A-Za-z0-9_.\-]{1,60}$/.test(k)||!safe(v[k],n+1))return false}return true}return false}
+var okKey=function(k){return /^gk\.[A-Za-z0-9_.\-]{1,60}$/.test(k)||k==="games.countingOff"};
+try{
+ /* 1 · the old address: take the child's stars along to www.gobezkids.com (online only; offline the old app keeps working) */
+ if(location.hostname==="gobezkids.github.io"&&navigator.onLine!==false){var o={},n=0;
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!okKey(k))continue;try{var v=JSON.parse(localStorage.getItem(k));if(safe(v,0)&&n<1500){o[k]=v;n++}}catch(e){}}
+  o["#"]=location.hash.slice(0,80);var s=encodeURIComponent(JSON.stringify(o));if(s.length>60000)s=encodeURIComponent(JSON.stringify({"#":o["#"]}));
+  location.replace(W+location.pathname+location.search+"#gkmove="+s);return}
+ /* 2 · the new address: save what came with the link, keep anything already here, then tidy the address bar */
+ if(location.hash.indexOf("#gkmove=")===0){var m=JSON.parse(decodeURIComponent(location.hash.slice(8))),h="";
+  if(m&&typeof m==="object"&&!Array.isArray(m)){for(var k2 in m){if(k2==="#"){if(typeof m[k2]==="string"&&/^#[A-Za-z0-9_.=&\-]{0,79}$/.test(m[k2]))h=m[k2];continue}
+    if(okKey(k2)&&safe(m[k2],0)&&localStorage.getItem(k2)==null)localStorage.setItem(k2,JSON.stringify(m[k2]))}
+   localStorage.setItem("gk.moved",JSON.stringify(1))}
+  history.replaceState(null,"",location.pathname+location.search+h)}
+}catch(e){try{if(location.hash.indexOf("#gkmove=")===0)history.replaceState(null,"",location.pathname+location.search)}catch(e2){}}
+/* the Look panel is retired (gk-v61): clear any old saved choice so no phone is stuck on a style it can no longer change */
+try{if(localStorage.getItem("gk.look")!=null){localStorage.removeItem("gk.look");if(window.gkLook)gkLook()}}catch(e){}
+/* 3 · which look: Classic (parents' choice), or the light/dark switch (the child's choice, else the phone's setting). Kept on this device only. */
+window.gkFx=function(){var o=rd("look",{})||{},t=null;if(o.fx!=="classic"){t=rd("theme",null);if(t!=="day"&&t!=="night")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}
+ if(t)d.setAttribute("data-fx",t);else d.removeAttribute("data-fx");
+ var mt=document.querySelector('meta[name="theme-color"]');if(!mt){mt=document.createElement("meta");mt.name="theme-color";document.head.appendChild(mt)}
+ mt.content=t==="night"?"#0C1130":t==="day"?"#EEF1FF":"#6EC6F0";return t};
+gkFx();var g=window.gkLook;if(g&&!g.fx){window.gkLook=function(x){var r=g(x);gkFx();return r};window.gkLook.fx=1}
+})();
+</script>
 </head><body>
 <div class="tibeb" aria-hidden="true"></div><main class="wrap doc"><div class="top"><button class="btn ghost sm gkb" type="button" data-gkback>← <span class="gkl" data-gk="back"></span></button><a class="btn ghost sm gkh" href="index.html">🏠 <span class="gkl" data-t="home"></span></a><span class="grow"></span><button class="btn ghost sm langb" type="button" data-lang data-t="lang"></button></div>
 <div class="panel stack"><h1 data-t="h"></h1><p data-t="p1"></p><p data-t="p2"></p><p data-t="p3"></p><p data-t="p4"></p><div><button class="btn sky" type="button" id="cnt"></button></div><p data-t="p5"></p><p><span data-t="p6"></span> <a href="mailto:support@gobezkids.com">support@gobezkids.com</a></p></div><nav class="gknav" aria-label="Page"><button class="btn ghost sm" type="button" data-gktop>↑ <span data-gk="top"></span></button><button class="btn ghost sm" type="button" data-gkback>← <span data-gk="back"></span></button><a class="btn ghost sm" href="index.html">🏠 <span data-t="home"></span></a></nav></main><div class="tibeb" aria-hidden="true"></div><script>/* Gobez Kids — shared helpers: language, storage, stars, celebration, practice coach, anonymous counting. */
@@ -216,7 +247,7 @@ function makeGame(o){/* o: {key, nQ, renderQ(), onLang()} */
  $("tutBtn").onclick=G.startTut;$("backBtn").onclick=()=>G.show("setup");
  onLang.push(()=>{G.renderSetup();if(!$("v-play").hidden&&o.onLang)o.onLang();if(G.tut&&coach.el){coach.el.querySelector("b").textContent=t("coachTitle");coach.el.querySelector(".skip").textContent=t("skip")}});
  return G}
-</script><script>PAGE_T={"en": {"pageTitle": "Privacy · Gobez Kids", "h": "Privacy, for parents and teachers", "p1": "Gobez Kids has no accounts, no sign-up, no ads, and no links that take children out of the games.", "p2": "Stars, the chosen level, the look and the language are saved only on this device. Clearing the browser data removes them.", "p3": "To learn which games are used, the site can count anonymous events, such as \"a game started\" or \"a board was finished\", with the level and the app language. It never sends names, answers, or anything typed, and it uses no cookies.", "p4": "You can turn this counting off for this device:", "on": "Counting is on — tap to turn off", "off": "Counting is off — tap to turn on", "p5": "The games work offline once opened, and can be added to the home screen.", "p6": "Questions or suggestions? Email us:"}, "am": {"pageTitle": "ግላዊነት · ጎበዝ ልጆች", "h": "ግላዊነት፣ ለወላጆችና ለመምህራን", "p1": "ጎበዝ ልጆች መለያ፣ ምዝገባ፣ ማስታወቂያ ወይም ልጆችን ከጨዋታው የሚያስወጣ አገናኝ የለውም።", "p2": "ኮከቦች፣ የተመረጠው ደረጃ፣ ገጽታና ቋንቋ የሚቀመጡት በዚህ መሣሪያ ላይ ብቻ ነው። የአሳሹን መረጃ ማጽዳት ያጠፋቸዋል።", "p3": "የትኞቹ ጨዋታዎች እንደሚጫወቱ ለማወቅ ድረ-ገጹ ማንነትን የማይገልጹ ቆጠራዎችን ሊያደርግ ይችላል፤ ለምሳሌ «ጨዋታ ተጀመረ» ወይም «ሰሌዳ ተጠናቀቀ» ከደረጃውና ከቋንቋው ጋር። ስም፣ መልስ ወይም የተጻፈ ነገር ፈጽሞ አይልክም፤ ኩኪም አይጠቀምም።", "p4": "ይህን ቆጠራ ለዚህ መሣሪያ ማጥፋት ይችላሉ፦", "on": "ቆጠራው በርቷል፤ ለማጥፋት ይንኩ", "off": "ቆጠራው ጠፍቷል፤ ለማብራት ይንኩ", "p5": "ጨዋታዎቹ አንዴ ከተከፈቱ ያለ ኢንተርኔት ይሠራሉ፤ በመነሻ ገጽም ላይ ማስቀመጥ ይቻላል።", "p6": "ጥያቄ ወይም ሀሳብ አላችሁ? በኢሜይል ይጻፉልን፦"}};const cb=$("cnt");function rc(){const off=window.gamesCounting&&window.gamesCounting.off();cb.textContent=t(off?"off":"on")}cb.onclick=()=>{if(window.gamesCounting){window.gamesCounting.setOff(!window.gamesCounting.off());rc()}};onLang.push(rc);applyLang()</script><script>(function(){var P=window.GKP||{};
+</script><script>PAGE_T={"en": {"pageTitle": "Privacy · Gobez Kids", "h": "Privacy, for parents and teachers", "p1": "Gobez Kids has no accounts, no sign-up, no ads, and no links that take children out of the games.", "p2": "Stars, the chosen level, the look and the language are saved only on this device. Clearing the browser data removes them. Drawings on the practice board are never saved or sent: they are gone when the page is left. Only the fact that the board was opened may be counted. When the old Gobez Kids address is opened, the stars move to www.gobezkids.com inside the link itself, never through a server.", "p3": "To learn which games are used, the site can count anonymous events, such as \"a game started\" or \"a board was finished\", with the level and the app language. It never sends names, answers, or anything typed, and it uses no cookies.", "p4": "You can turn this counting off for this device:", "on": "Counting is on — tap to turn off", "off": "Counting is off — tap to turn on", "p5": "The games work offline once opened, and can be added to the home screen.", "p6": "Questions or suggestions? Email us:"}, "am": {"pageTitle": "ግላዊነት · ጎበዝ ልጆች", "h": "ግላዊነት፣ ለወላጆችና ለመምህራን", "p1": "ጎበዝ ልጆች መለያ፣ ምዝገባ፣ ማስታወቂያ ወይም ልጆችን ከጨዋታው የሚያስወጣ አገናኝ የለውም።", "p2": "ኮከቦች፣ የተመረጠው ደረጃ፣ ገጽታና ቋንቋ የሚቀመጡት በዚህ መሣሪያ ላይ ብቻ ነው። የአሳሹን መረጃ ማጽዳት ያጠፋቸዋል። በመለማመጃ ሰሌዳው ላይ የሚሣሉ ነገሮች አይቀመጡም፣ አይላኩምም፤ ገጹን ስትለቁ ይጠፋሉ። ሊቆጠር የሚችለው ሰሌዳው መከፈቱ ብቻ ነው። የድሮው የጎበዝ ልጆች አድራሻ ሲከፈት ኮከቦቹ በሊንኩ ውስጥ ብቻ ወደ www.gobezkids.com ይሄዳሉ፤ በምንም ሰርቨር በኩል አያልፉም።", "p3": "የትኞቹ ጨዋታዎች እንደሚጫወቱ ለማወቅ ድረ-ገጹ ማንነትን የማይገልጹ ቆጠራዎችን ሊያደርግ ይችላል፤ ለምሳሌ «ጨዋታ ተጀመረ» ወይም «ሰሌዳ ተጠናቀቀ» ከደረጃውና ከቋንቋው ጋር። ስም፣ መልስ ወይም የተጻፈ ነገር ፈጽሞ አይልክም፤ ኩኪም አይጠቀምም።", "p4": "ይህን ቆጠራ ለዚህ መሣሪያ ማጥፋት ይችላሉ፦", "on": "ቆጠራው በርቷል፤ ለማጥፋት ይንኩ", "off": "ቆጠራው ጠፍቷል፤ ለማብራት ይንኩ", "p5": "ጨዋታዎቹ አንዴ ከተከፈቱ ያለ ኢንተርኔት ይሠራሉ፤ በመነሻ ገጽም ላይ ማስቀመጥ ይቻላል።", "p6": "ጥያቄ ወይም ሀሳብ አላችሁ? በኢሜይል ይጻፉልን፦"}};const cb=$("cnt");function rc(){const off=window.gamesCounting&&window.gamesCounting.off();cb.textContent=t(off?"off":"on")}cb.onclick=()=>{if(window.gamesCounting){window.gamesCounting.setOff(!window.gamesCounting.off());rc()}};onLang.push(rc);applyLang()</script><script>(function(){var P=window.GKP||{};
 var T={en:{back:"Back",top:"Top",done:"✓ Round complete"},am:{back:"ተመለሱ",top:"ወደ ላይ",done:"✓ ዙሩ ተጠናቋል"}};
 function lg(){return (document.documentElement.lang||"en").indexOf("am")===0?"am":"en"}
 function tr(){var L=T[lg()];document.querySelectorAll("[data-gk]").forEach(function(e){e.textContent=L[e.getAttribute("data-gk")]})}
@@ -230,4 +261,5 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-gkba
  var u=e.target.closest("[data-gktop]");if(u){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
 if(typeof window.party==="function"){var _p=window.party;window.party=function(a,b,c){if(window.GK_BAND>=4)a=T[lg()].done;return _p.call(this,a,b,c)}}
 new MutationObserver(tr).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});tr()})();</script>
+<script src="fx.js"></script>
 </body></html>

@@ -1,0 +1,583 @@
+<!doctype html>
+<html data-pg="g11c3" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gobez Kids</title>
+<meta name="theme-color" content="#6EC6F0">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gobez Kids">
+<style>@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(../fonts/andika-400.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url(../fonts/andika-700.woff2) format("woff2")}
+@font-face{font-family:"Fidel";font-weight:400;font-display:swap;src:url(../fonts/fidel-400.woff2) format("woff2")}
+@font-face{font-family:"Fidel";font-weight:700;font-display:swap;src:url(../fonts/fidel-700.woff2) format("woff2")}
+:root{--sky:#BFE6FA;--sky2:#6EC6F0;--sky3:#2D8FC4;--sun:#FFD54A;--sun2:#F5B700;--leaf:#5DBB63;--leaf2:#2E8B3E;--ink:#1F3A4D;--muted:#4F6577;
+ --bg:#EAF7FE;--surface:#FFFFFF;--line:#CFE6F3;--red:#E0533D;--r:24px;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika","Fidel",system-ui,sans-serif;font-size:19px;line-height:1.45;min-height:100vh;display:flex;flex-direction:column}
+:lang(am) body,body:lang(am){font-family:"Fidel","Andika",system-ui,sans-serif}
+.fidel{font-family:"Fidel",system-ui,sans-serif}.latin{font-family:"Andika",system-ui,sans-serif}
+button{font:inherit;color:inherit}
+a{color:var(--sky3)}
+[hidden]{display:none!important}
+/* the Ethiopian pattern border (ጥበብ) */
+.tibeb{height:18px;flex:none;background-color:var(--leaf2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='18'%3E%3Crect width='28' height='3' fill='%232D8FC4'/%3E%3Crect y='15' width='28' height='3' fill='%232D8FC4'/%3E%3Cpath d='M14 4.5l4.5 4.5-4.5 4.5-4.5-4.5z' fill='%23FFD54A'/%3E%3Cpath d='M0 4.5l4.5 4.5L0 13.5zM28 4.5l-4.5 4.5 4.5 4.5z' fill='%23FFD54A'/%3E%3Ccircle cx='14' cy='9' r='1.4' fill='%23E0533D'/%3E%3C/svg%3E");background-size:28px 18px}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));flex:1}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top .grow{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 22px;border-radius:999px;border:3px solid transparent;background:var(--surface);color:var(--ink);font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 rgba(31,58,77,.15);transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(31,58,77,.15)}
+.btn:focus-visible,.tile:focus-visible,.pick:focus-visible{outline:4px solid var(--sun2);outline-offset:3px}
+.btn.go{background:var(--leaf2);color:#fff}.btn.sun{background:var(--sun);color:var(--ink)}.btn.sky{background:var(--sky3);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line);box-shadow:none}.btn.sm{min-height:46px;padding:6px 16px;font-size:.95rem}
+.btn:disabled{opacity:.45;cursor:default}
+.langb{min-width:96px}
+.panel{background:var(--surface);border-radius:var(--r);padding:18px;box-shadow:0 4px 0 rgba(31,58,77,.08);border:2px solid var(--line)}
+.stack{display:flex;flex-direction:column;gap:12px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1,h2,h3{margin:0;line-height:1.2}
+.muted{color:var(--muted)}.small{font-size:.9rem}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg button{min-height:56px;padding:8px 18px;border-radius:18px;border:3px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--leaf2);background:#E4F6E6}
+.stars{display:inline-flex;align-items:center;gap:4px;font-weight:700;background:#FFF6D6;border-radius:999px;padding:4px 12px;border:2px solid var(--sun)}
+.pic{display:block;width:100%;height:100%}
+.voice{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);background:var(--surface);border:2px dashed var(--sky2);border-radius:999px;padding:6px 14px}
+/* coach (practice round) */
+.coach{position:sticky;bottom:8px;z-index:45;margin-top:14px;background:var(--surface);border:3px solid var(--sun2);border-left-width:12px;border-radius:var(--r);padding:12px 16px;box-shadow:0 8px 22px rgba(31,58,77,.22);display:flex;flex-direction:column;gap:8px}
+.coach .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.coach p{margin:0;font-size:1.15rem}
+.glow{outline:5px solid var(--sun2)!important;outline-offset:4px;animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{from{outline-color:var(--sun2)}to{outline-color:rgba(245,183,0,.2)}}
+/* celebration */
+.party{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(31,58,77,.45)}
+.party .bx{background:var(--surface);border-radius:28px;padding:24px;max-width:440px;width:100%;text-align:center;border:4px solid var(--sun);display:flex;flex-direction:column;gap:14px;align-items:center}
+.party .big{font-size:2.6rem;font-weight:700;color:var(--leaf2)}
+.rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;border-top:2px dashed var(--line);padding-top:12px;width:100%}
+.rate button{width:64px;height:56px;border-radius:18px;border:3px solid var(--line);background:#fff;font-size:1.8rem;cursor:pointer}
+.rate button:active{transform:scale(.95)}
+.party .star{width:96px;height:96px;animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.2) rotate(-30deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:4px;z-index:49;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.msg{min-height:1.6em;font-weight:700;font-size:1.15rem;text-align:center}
+.msg.yay{color:var(--leaf2)}
+.nextwrap{display:flex;justify-content:center;margin:8px 0}.nextbtn{min-width:200px;font-size:1.25rem;min-height:62px}.msg.hmm{color:var(--sky3)}
+.foot{font-size:.9rem;color:var(--muted);text-align:center;padding:6px 16px 14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* shared game pieces: level list, progress dots, answer buttons */
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.levels button{min-height:84px;border-radius:20px;border:3px solid var(--line);background:var(--surface);text-align:left;padding:12px 16px;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:0 3px 0 rgba(31,58,77,.1)}
+.levels button b{font-size:1.15rem}.levels button span{color:var(--muted);font-size:.9rem}
+.levels button[aria-pressed="true"]{border-color:var(--leaf2);background:#E4F6E6}
+.prog{display:flex;gap:8px;justify-content:center;margin:4px 0 10px}
+.prog i{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--line);display:block}.prog i.on{background:var(--sun);border-color:var(--sun2)}
+.q{font-size:1.3rem;font-weight:700;text-align:center;min-height:1.6em;margin:2px 0 10px}
+.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.choice{min-width:84px;min-height:84px;padding:6px 14px;border-radius:22px;border:0;background:var(--sun);font-size:2.2rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 var(--sun2);color:var(--ink)}
+.choice:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sun2)}
+.choice.used{visibility:hidden}.choice.no{opacity:.4}.choice.ok{background:var(--leaf);box-shadow:0 5px 0 var(--leaf2);color:#fff}
+@media (max-width:420px){.choice{min-width:70px;min-height:70px;font-size:1.9rem}}
+
+.vis{max-width:640px;margin:0 auto;background:var(--surface);border-radius:var(--r);border:3px solid var(--line);padding:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;box-shadow:0 4px 0 rgba(31,58,77,.08);min-height:120px}
+.pi{display:inline-block;width:56px;height:56px;vertical-align:middle}.pi svg{width:100%;height:100%;display:block}
+.pi.big{width:min(150px,38vw);height:min(150px,38vw)}.pi.md{width:84px;height:84px}.pi.sm{width:40px;height:40px}
+.choice.opt{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:1.35rem;line-height:1.15;padding:8px 14px;min-width:96px}
+.choice.opt .pi{width:58px;height:58px}.choice.opt small{font-size:.95rem;font-weight:700}
+.choices.txt .choice.opt{font-size:1.25rem;min-width:120px}
+.choices.num .choice.opt{font-size:2rem;min-width:84px}
+.tapk{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tapk.ok{outline:5px solid var(--leaf2);outline-offset:3px;border-radius:12px}
+.tapk.no{opacity:.45}
+.note{text-align:center;color:var(--leaf2);font-weight:700;min-height:1.3em;margin-top:6px}
+.slot{display:inline-grid;place-items:center;min-width:64px;min-height:64px;border:3px dashed var(--sky2);border-radius:16px;background:#F4FBFF;padding:4px 8px;font-weight:700}
+.slot.f{border-style:solid;border-color:var(--leaf2);background:#E4F6E6}
+.slot .pi{width:48px;height:48px}
+
+.tfs{flex-basis:100%;text-align:center;font-size:1.45rem;font-weight:800;line-height:1.35;padding:4px 8px}
+.choices.tf .choice.opt{min-width:130px}.tfm{font-size:2rem;line-height:1}
+.steps{display:grid;gap:8px;width:100%}
+.steps .slot{width:100%;min-height:92px;flex-direction:column;display:flex;align-items:center;justify-content:center;padding:4px 2px;font-size:.9rem}
+.steps .slot small{font-size:.8rem;line-height:1.1;text-align:center}
+.steps .n{font-weight:700;color:var(--muted);text-align:center}
+.bignum{font-size:2rem;font-weight:800}
+.choice.opt small{max-width:170px}
+.m46big{flex-basis:100%;text-align:center;font-size:clamp(2rem,9vw,3rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.m46big .hl{color:#E0533D;text-decoration:underline;text-decoration-thickness:4px}
+.m46big .box{display:inline-block;min-width:1.3em;border:3px dashed var(--sky2);border-radius:12px;color:var(--sky3);padding:0 .2em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em;font-weight:800}
+.fr b{padding:0 .15em .08em;border-bottom:3px solid currentColor}.fr i{font-style:normal;padding-top:.08em}
+.wp{flex-basis:100%;display:flex;gap:12px;align-items:center;text-align:left;font-size:1.25rem;font-weight:700;line-height:1.45}
+.wp .pi{width:64px;height:64px;flex:none}
+.colsum{display:inline-block;text-align:right;font-size:clamp(1.8rem,8vw,2.6rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}
+.colsum .ln{border-top:4px solid #1F3A4D;margin-top:4px}.colsum .qm{color:var(--sky3)}
+.choices.num .choice.opt .fr{font-size:1.6rem}
+.svgvis{width:min(420px,88vw);height:auto;display:block;margin:0 auto}
+
+.vis:empty{display:none}
+.sent{font:700 clamp(1.25rem,5vw,1.7rem)/1.5 "Andika","Fidel",system-ui,sans-serif;text-align:center;padding:4px 10px}
+.psg{text-align:left;font:1.08rem/1.65 "Andika","Fidel",system-ui,sans-serif;max-height:42vh;overflow:auto;padding:4px 12px;flex-basis:100%}.psg b{font-size:1.15rem}
+.choices.txt .choice.opt{font-size:1.1rem;max-width:280px}
+.choice.opt small{max-width:200px}
+.choices.txt .choice.opt{font-variant-numeric:tabular-nums}
+.studyb{display:flex;justify-content:center;margin-top:10px}
+</style>
+<script src="../analytics-config.js"></script><script src="../telemetry.js"></script>
+<style id="gkLook">
+@font-face{font-family:"FidelE";font-weight:400;font-display:swap;src:url(../fonts/fidel-400.woff2) format("woff2");unicode-range:U+1200-139F,U+2D80-2DDF,U+AB00-AB2F}
+@font-face{font-family:"FidelE";font-weight:700;font-display:swap;src:url(../fonts/fidel-700.woff2) format("woff2");unicode-range:U+1200-139F,U+2D80-2DDF,U+AB00-AB2F}
+.gkb .gkl,.gkh .gkl{white-space:nowrap}
+@media (max-width:480px){.gkh .gkl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.endnav .nx{flex-direction:column;align-items:flex-end;gap:0;text-align:right;max-width:100%}
+html[data-band="2"] .news{background:#3B6D11}html[data-band="3"] .news{background:#3C3489}html[data-band="4"] .news{background:#185FA5}
+.gknav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 6px;padding-top:14px;border-top:2px dashed var(--line)}
+@media print{.gknav,.gkb,.gkh,.endnav{display:none!important}}
+/* 4–6 · Explorer: calmer greens, smaller corners */
+html[data-band="2"]{--sky:#D7ECC6;--sky2:#8BC34A;--sky3:#2F7D32;--sun:#FFD95E;--sun2:#E0A800;--ink:#1E3320;--muted:#4E6450;--bg:#F1F8EC;--line:#D3E6C4;--r:16px}
+html[data-band="2"] body{font-size:18px}
+html[data-band="2"] .btn{border-radius:14px}html[data-band="2"] .seg button,html[data-band="2"] .levels button{border-radius:14px}
+html[data-band="2"] .choice{border-radius:16px}html[data-band="2"] .tibeb{height:12px;background-size:19px 12px}
+html[data-band="2"] .levels button[aria-pressed="true"],html[data-band="2"] .seg button[aria-pressed="true"]{border-color:#3B6D11;background:#EAF3DE}
+html[data-band="2"] .btn.go{background:#3B6D11}
+/* 7–8 · Junior: purple-indigo, cleaner cards, the device's own font for English */
+html[data-band="3"]{--sky:#DCD9F7;--sky2:#7F77DD;--sky3:#534AB7;--sun:#FAC775;--sun2:#D9A13B;--ink:#26215C;--muted:#57527E;--bg:#F3F2FE;--line:#DCD9F7;--r:12px}
+html[data-band="3"],html[data-band="4"]{--gkf:"FidelE",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"Fidel",sans-serif}
+html[data-band="3"] body,html[data-band="4"] body{font-family:var(--gkf)}
+html[data-band="3"] :is(.sent,.psg,.g7set,.latin,.choices.txt .choice.opt,.text p){font-family:var(--gkf)!important}
+html[data-band="4"] :is(.sent,.psg,.g7set,.latin,.choices.txt .choice.opt,.text p){font-family:var(--gkf)!important}
+html[data-band="3"] body{font-size:17.5px}
+html[data-band="3"] .btn{border-radius:10px;box-shadow:0 2px 0 rgba(38,33,92,.12)}
+html[data-band="3"] .seg button,html[data-band="3"] .levels button{border-radius:10px;border-width:2px}
+html[data-band="3"] .levels button[aria-pressed="true"],html[data-band="3"] .seg button[aria-pressed="true"]{border-color:#534AB7;background:#EEEDFE}
+html[data-band="3"] .btn.go{background:#534AB7}html[data-band="3"] .btn.sky{background:#534AB7}
+html[data-band="3"] .panel{border-width:1.5px;box-shadow:0 2px 0 rgba(38,33,92,.06)}
+html[data-band="3"] .choice:not(.ok){background:#EEEDFE;box-shadow:0 4px 0 #AFA9EC;color:#26215C}
+html[data-band="3"] .choice{border-radius:12px}
+html[data-band="3"] .tibeb{height:8px;background-size:12.5px 8px}
+html[data-band="3"] .confetti{display:none}html[data-band="3"] .party .star{width:64px;height:64px}
+html[data-band="3"] .party .bx{border-radius:16px;border-width:3px;border-color:#7F77DD}
+/* 9–12 · Study: quiet neutral page, one blue accent, denser text */
+html[data-band="4"]{--sky:#D1D1D1;--sky2:#85B7EB;--sky3:#185FA5;--sun:#FAC775;--sun2:#BA7517;--ink:#2C2C2C;--muted:#5E5E5E;--bg:#F7F7F5;--line:#DDDDD8;--r:8px}
+html[data-band="4"] body{font-size:17px}
+html[data-band="4"] .btn{border-radius:6px;min-height:48px;border-width:2px;box-shadow:none}html[data-band="4"] .btn.sm{min-height:42px}
+html[data-band="4"] .seg button,html[data-band="4"] .levels button{border-radius:6px;border-width:1.5px;box-shadow:none}html[data-band="4"] .seg button{min-height:48px}
+html[data-band="4"] .levels button{min-height:70px}
+html[data-band="4"] .levels button[aria-pressed="true"],html[data-band="4"] .seg button[aria-pressed="true"]{border-color:#185FA5;background:#E6F1FB}
+html[data-band="4"] .btn.go,html[data-band="4"] .btn.sky{background:#185FA5}
+html[data-band="4"] .panel,html[data-band="4"] .vis{border-width:1px;box-shadow:none}
+html[data-band="4"] .choice:not(.ok){background:#fff;box-shadow:0 2px 0 #C9C9C4;border:1.5px solid #C9C9C4;color:#2C2C2C}
+html[data-band="4"] .choice{border-radius:8px}
+html[data-band="4"] .prog i{width:20px;height:20px;border-width:2px}html[data-band="4"] .prog i.on{background:#185FA5;border-color:#185FA5}
+html[data-band="4"] .stars{background:#F4F4F1;border:1px solid #D1D1D1}
+html[data-band="4"] .tibeb{height:6px;background-size:9.4px 6px}
+html[data-band="4"] .confetti{display:none}html[data-band="4"] .party .star{width:44px;height:44px;animation:none}
+html[data-band="4"] .party .bx{border-radius:10px;border-width:2px;border-color:#D1D1D1}html[data-band="4"] .party .big{font-size:1.6rem;color:#2C2C2C}
+html[data-band="4"] .coach{border-width:2px;border-left-width:8px;border-radius:8px}
+/* backgrounds (parents can choose): drawn here, faint, behind the white cards */
+html[data-bg="pattern"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke-width='2'%3E%3Cpath d='M36 14l14 22-14 22-14-22z' stroke='%232E8B3E' stroke-opacity='.13'/%3E%3Cpath d='M36 26l6 10-6 10-6-10z' fill='%23F5B700' fill-opacity='.16'/%3E%3Cpath d='M0 0l8 12L0 24M72 0l-8 12 8 12M0 48l8 12-8 12M72 48l-8 12 8 12' stroke='%232D8FC4' stroke-opacity='.12'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-bg="space"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23534AB7' fill-opacity='.18'%3E%3Ccircle cx='20' cy='30' r='1.8'/%3E%3Ccircle cx='96' cy='14' r='1.2'/%3E%3Ccircle cx='180' cy='44' r='2'/%3E%3Ccircle cx='64' cy='120' r='1.4'/%3E%3Ccircle cx='140' cy='160' r='1.8'/%3E%3Ccircle cx='200' cy='196' r='1.2'/%3E%3Ccircle cx='30' cy='196' r='1.6'/%3E%3Cpath d='M118 86l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23534AB7' stroke-opacity='.14' stroke-width='2'%3E%3Ccircle cx='170' cy='112' r='13'/%3E%3Cellipse cx='170' cy='112' rx='24' ry='7' transform='rotate(-18 170 112)'/%3E%3Ccircle cx='44' cy='70' r='7'/%3E%3Cpath d='M78 178c6-14 18-22 30-24-2 12-10 24-24 30zM84 170l-8 2M92 182l-2 8'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-bg="stem"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg stroke='%23185FA5' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M0 .5h160M0 40.5h160M0 80.5h160M0 120.5h160M.5 0v160M40.5 0v160M80.5 0v160M120.5 0v160'/%3E%3C/g%3E%3Cg fill='none' stroke='%23185FA5' stroke-opacity='.16' stroke-width='1.6'%3E%3Cellipse cx='60' cy='60' rx='14' ry='5'/%3E%3Cellipse cx='60' cy='60' rx='14' ry='5' transform='rotate(60 60 60)'/%3E%3Cellipse cx='60' cy='60' rx='14' ry='5' transform='rotate(120 60 60)'/%3E%3Cpath d='M134 132l6-10 6 10zM14 144h12M20 138v12M108 22l6 6m0-6l-6 6'/%3E%3C/g%3E%3Ctext x='126' y='76' font-family='serif' font-size='16' fill='%23185FA5' fill-opacity='.18'%3E%CF%80%3C/text%3E%3Ctext x='16' y='110' font-family='serif' font-size='15' fill='%23185FA5' fill-opacity='.18'%3E%E2%88%9Ax%3C/text%3E%3C/svg%3E")}
+html[data-bg="pattern"] body,html[data-bg="space"] body,html[data-bg="stem"] body{background-attachment:fixed}
+</style><script>(function(){var P={"g": [11], "up": "../index.html#s8"};
+function rd(k,d){try{var v=localStorage.getItem("gk."+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function band(g){return g<=3?1:g<=6?2:g<=8?3:4}
+window.GKP=P;window.gkLook=function(g){var o=rd("look",{})||{},d=document.documentElement;
+ if(g==null){var s=rd("grade",0);g=P.g&&P.g.length?(P.g.indexOf(s)>=0?s:P.g[0]):(typeof s==="number"&&s>0?s:1)}
+ var st=o.st&&o.st!=="auto"?+o.st:band(g);d.setAttribute("data-band",String(st));d.setAttribute("data-bg",o.bg||"solid");window.GK_BAND=st;return st};
+gkLook()})();</script>
+<link rel="canonical" href="https://www.gobezkids.com/g11c3/"><link rel="stylesheet" id="gkFx" href="../fx.css"><script>(function(){var d=document.documentElement,W="https://www.gobezkids.com";
+function rd(k,v){try{var x=localStorage.getItem("gk."+k);return x==null?v:JSON.parse(x)}catch(e){return v}}
+/* Only plain progress values travel: numbers, true/false and short simple words. No typed text, nothing that could become page code. */
+function safe(v,n){if(n>4)return false;if(v===null||typeof v==="boolean")return true;if(typeof v==="number")return isFinite(v);
+ if(typeof v==="string")return /^[A-Za-z0-9 _.\-]{0,60}$/.test(v);
+ if(Array.isArray(v)){if(v.length>200)return false;for(var i=0;i<v.length;i++)if(!safe(v[i],n+1))return false;return true}
+ if(typeof v==="object"){var c=0;for(var k in v){if(++c>300||!/^[A-Za-z0-9_.\-]{1,60}$/.test(k)||!safe(v[k],n+1))return false}return true}return false}
+var okKey=function(k){return /^gk\.[A-Za-z0-9_.\-]{1,60}$/.test(k)||k==="games.countingOff"};
+try{
+ /* 1 · the old address: take the child's stars along to www.gobezkids.com (online only; offline the old app keeps working) */
+ if(location.hostname==="gobezkids.github.io"&&navigator.onLine!==false){var o={},n=0;
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!okKey(k))continue;try{var v=JSON.parse(localStorage.getItem(k));if(safe(v,0)&&n<1500){o[k]=v;n++}}catch(e){}}
+  o["#"]=location.hash.slice(0,80);var s=encodeURIComponent(JSON.stringify(o));if(s.length>60000)s=encodeURIComponent(JSON.stringify({"#":o["#"]}));
+  location.replace(W+location.pathname+location.search+"#gkmove="+s);return}
+ /* 2 · the new address: save what came with the link, keep anything already here, then tidy the address bar */
+ if(location.hash.indexOf("#gkmove=")===0){var m=JSON.parse(decodeURIComponent(location.hash.slice(8))),h="";
+  if(m&&typeof m==="object"&&!Array.isArray(m)){for(var k2 in m){if(k2==="#"){if(typeof m[k2]==="string"&&/^#[A-Za-z0-9_.=&\-]{0,79}$/.test(m[k2]))h=m[k2];continue}
+    if(okKey(k2)&&safe(m[k2],0)&&localStorage.getItem(k2)==null)localStorage.setItem(k2,JSON.stringify(m[k2]))}
+   localStorage.setItem("gk.moved",JSON.stringify(1))}
+  history.replaceState(null,"",location.pathname+location.search+h)}
+}catch(e){try{if(location.hash.indexOf("#gkmove=")===0)history.replaceState(null,"",location.pathname+location.search)}catch(e2){}}
+/* the Look panel is retired (gk-v61): clear any old saved choice so no phone is stuck on a style it can no longer change */
+try{if(localStorage.getItem("gk.look")!=null){localStorage.removeItem("gk.look");if(window.gkLook)gkLook()}}catch(e){}
+/* 3 · which look: Classic (parents' choice), or the light/dark switch (the child's choice, else the phone's setting). Kept on this device only. */
+window.gkFx=function(){var o=rd("look",{})||{},t=null;if(o.fx!=="classic"){t=rd("theme",null);if(t!=="day"&&t!=="night")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}
+ if(t)d.setAttribute("data-fx",t);else d.removeAttribute("data-fx");
+ var mt=document.querySelector('meta[name="theme-color"]');if(!mt){mt=document.createElement("meta");mt.name="theme-color";document.head.appendChild(mt)}
+ mt.content=t==="night"?"#0C1130":t==="day"?"#EEF1FF":"#6EC6F0";return t};
+gkFx();var g=window.gkLook;if(g&&!g.fx){window.gkLook=function(x){var r=g(x);gkFx();return r};window.gkLook.fx=1}
+})();
+</script>
+</head>
+<body>
+<div class="tibeb" aria-hidden="true"></div>
+<main class="wrap">
+ <div class="top">
+  <button class="btn ghost sm gkb" type="button" data-gkback>← <span class="gkl" data-gk="back"></span></button><a class="btn ghost sm gkh" href="../index.html">🏠 <span class="gkl" data-t="home"></span></a>
+  <h1 class="grow" style="font-size:clamp(1.15rem,4.6vw,1.5rem);flex:1 1 120px" data-t="title"></h1>
+  <span class="stars" id="starCount" aria-live="polite"></span>
+  <button class="btn ghost sm langb" type="button" data-lang data-t="lang"></button>
+ </div>
+ <section id="v-setup" class="panel stack">
+  <h2 data-t="chooseLvl"></h2>
+  <div class="levels" id="levels"></div>
+  <div class="row"><button class="btn go" type="button" id="startBtn" data-t="start"></button><button class="btn ghost" type="button" id="tutBtn" data-t="practice"></button></div>
+  <p class="muted small" data-t="howTo"></p>
+  <span class="voice">🔈 <span data-t="voice"></span></span>
+ </section>
+ <section id="v-play" hidden>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <div class="q" id="q" aria-live="polite"></div>
+
+  <div class="vis" id="vis"></div>
+  <div class="choices" id="choices"></div>
+  <div class="note" id="note"></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><span id="extraBtns" class="row"></span><button class="btn ghost sm" type="button" id="backBtn" data-t="newLvl"></button></div>
+ </section>
+</main>
+<div class="tibeb" aria-hidden="true"></div>
+<script>/* Gobez Kids — shared helpers: language, storage, stars, celebration, practice coach, anonymous counting. */
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem("gk."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("gk."+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const COMMON_T={
+ en:{lang:"አማርኛ",home:"Home",playAgain:"Play again",next:"Next",skip:"Skip practice",practice:"Practice round",gotIt:"Let's play!",
+  voice:"Voices coming soon",rateQ:"Did you like this game?",rateThanks:"Thank you!",starEarned:"You earned a star!",yay:["Great job!","Well done!","You did it!","Super!","Gobez!"],tryAgain:"Try again — you can do it!",
+  coachTitle:"Practice round",soon:"Coming soon",grade:"Grade",nextQ:"Next →"},
+ am:{lang:"English",home:"መነሻ",playAgain:"እንደገና ተጫወቱ",next:"ቀጥል",skip:"ልምምዱን ዝለሉ",practice:"የልምምድ ዙር",gotIt:"እንጫወት!",
+  voice:"ድምፅ በቅርቡ",rateQ:"ጨዋታውን ወደዳችሁት?",rateThanks:"እናመሰግናለን!",starEarned:"ኮከብ አገኛችሁ!",yay:["ጎበዝ!","በጣም ጥሩ!","አደረጋችሁት!","ጎበዝ ልጆች!","ዋው!"],tryAgain:"እንደገና ሞክሩ፤ ትችላላችሁ!",
+  coachTitle:"የልምምድ ዙር",soon:"በቅርቡ",grade:"ክፍል",nextQ:"ቀጣይ →"}};
+let LANG=LS.get("lang",null)||((navigator.language||"").toLowerCase().indexOf("am")===0?"am":"en");
+let PAGE_T={en:{},am:{}};
+const t=k=>{const d=PAGE_T[LANG][k]!==undefined?PAGE_T[LANG][k]:COMMON_T[LANG][k];return d===undefined?k:d};
+const yay=()=>{const a=t("yay");return a[Math.floor(Math.random()*a.length)]};
+const onLang=[];
+function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});
+ document.querySelectorAll("[data-tt]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.tt)));if(PAGE_T[LANG].pageTitle)document.title=PAGE_T[LANG].pageTitle;onLang.forEach(f=>f())}
+function setLang(l){LANG=l;LS.set("lang",l);applyLang()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b)setLang(LANG==="am"?"en":"am")});
+/* stars: one per finished board or round, kept per game and level */
+const stars={get(g,l){const s=LS.get("stars",{});return l==null?Object.keys(s).filter(k=>k.split(".")[0]===g).reduce((a,k)=>a+s[k],0):(s[g+"."+l]||0)},
+ add(g,l){const s=LS.get("stars",{});s[g+"."+l]=(s[g+"."+l]||0)+1;LS.set("stars",s)},
+ total(){const s=LS.get("stars",{});return Object.values(s).reduce((a,b)=>a+b,0)}};
+const STAR_SVG='<svg viewBox="0 0 36 36" class="star" aria-hidden="true"><path fill="#FFAC33" d="M27.287 34.627c-.404 0-.806-.124-1.152-.371L18 28.422l-8.135 5.834a1.97 1.97 0 0 1-2.312-.008 1.971 1.971 0 0 1-.721-2.194l3.034-9.792-8.062-5.681a1.98 1.98 0 0 1-.708-2.203 1.978 1.978 0 0 1 1.866-1.363L12.947 13l3.179-9.549a1.976 1.976 0 0 1 3.749 0L23 13l10.036.015a1.975 1.975 0 0 1 1.159 3.566l-8.062 5.681 3.034 9.792a1.97 1.97 0 0 1-.72 2.194 1.957 1.957 0 0 1-1.16.379z"/></svg>';
+/* celebration with a star */
+function party(title,sub,buttons){const old=$("party");if(old)old.remove();const p=document.createElement("div");p.className="party";p.id="party";p.setAttribute("role","dialog");p.setAttribute("aria-modal","true");
+ p.innerHTML='<div class="bx">'+STAR_SVG+'<div class="big"></div><div class="muted sub"></div><div class="row" style="justify-content:center"></div></div>';
+ p.querySelector(".big").textContent=title;p.querySelector(".sub").textContent=sub||"";const row=p.querySelector(".row");
+ buttons.forEach(([label,cls,fn])=>{const b=document.createElement("button");b.type="button";b.className="btn "+cls;b.textContent=label;b.onclick=()=>{p.remove();fn()};row.appendChild(b)});
+ rateRow(p.querySelector(".bx"));document.body.appendChild(p);row.firstChild&&row.firstChild.focus();confetti()}
+/* 👍 / 👎 after a finished round, at most once per game per day; sent only as an anonymous count */
+function rateRow(box){const parts=location.pathname.split("/").filter(Boolean);if(parts.length&&/\.html$/.test(parts[parts.length-1]))parts.pop();const game=parts.pop()||"home";
+ const key="rated."+game+"."+new Date().toISOString().slice(0,10);if(LS.get(key,false))return;
+ const r=document.createElement("div");r.className="rate";r.innerHTML='<span></span><button type="button" data-v="like" aria-label="Like">👍</button><button type="button" data-v="dislike" aria-label="Dislike">👎</button>';
+ r.firstChild.textContent=t("rateQ");r.querySelectorAll("button").forEach(b=>b.onclick=()=>{LS.set(key,true);track("rating",{game,value:b.dataset.v});r.innerHTML="";const s=document.createElement("b");s.textContent=t("rateThanks");r.appendChild(s)});box.appendChild(r)}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const cols=["#FFD54A","#5DBB63","#6EC6F0","#E0533D","#F5B700"];
+ for(let i=0;i<40;i++){const c=document.createElement("div");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%cols.length];c.style.animationDuration=(1.6+Math.random()*1.6)+"s";c.style.animationDelay=(Math.random()*.4)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
+/* the practice-round coach: a box with text, optional buttons, and a glow on the thing to tap */
+const coach={el:null,
+ show(text,opts={}){let c=this.el;if(!c){c=document.createElement("div");c.className="coach";c.id="coach";c.innerHTML='<div class="ch"><b></b><button type="button" class="btn ghost sm skip"></button></div><p aria-live="polite"></p><div class="row btns"></div>';
+   (opts.parent||document.querySelector(".wrap")).appendChild(c);this.el=c}
+  c.querySelector("b").textContent=t("coachTitle");const sk=c.querySelector(".skip");sk.textContent=t("skip");sk.hidden=!opts.onSkip;sk.onclick=()=>opts.onSkip&&opts.onSkip();
+  c.querySelector("p").textContent=text;const row=c.querySelector(".btns");row.innerHTML="";
+  (opts.buttons||[]).forEach(([label,cls,fn])=>{const b=document.createElement("button");b.type="button";b.className="btn "+cls;b.textContent=label;b.onclick=fn;row.appendChild(b)});row.hidden=!(opts.buttons||[]).length},
+ glow(els){document.querySelectorAll(".glow").forEach(e=>e.classList.remove("glow"));(els||[]).forEach(e=>e&&e.classList.add("glow"));
+  const f=(els||[]).find(Boolean);if(f&&this.el){requestAnimationFrame(()=>{const r=f.getBoundingClientRect(),c=this.el.getBoundingClientRect();if(r.bottom>c.top-8||r.top<0)window.scrollBy({top:r.bottom-(c.top-24),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}},
+ hide(){this.glow([]);if(this.el){this.el.remove();this.el=null}}};
+/* the Next button: after a right answer the screen waits until the child is ready */
+function showNext(cb){let w=$("nextWrap");if(!w){w=document.createElement("div");w.id="nextWrap";w.className="nextwrap";const m=$("msg");m.parentNode.insertBefore(w,m.nextSibling)}
+ w.innerHTML="";const b=document.createElement("button");b.type="button";b.className="btn go nextbtn";b.id="nextBtn";b.textContent=t("nextQ");b.onclick=()=>{w.innerHTML="";cb()};w.appendChild(b);
+ requestAnimationFrame(()=>{const r=b.getBoundingClientRect();if(r.bottom>innerHeight-8)b.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}
+function clearNext(){const w=$("nextWrap");if(w)w.innerHTML=""}
+onLang.push(()=>{const b=$("nextBtn");if(b)b.textContent=t("nextQ")});
+/* anonymous counting (only if the site has an analytics ID; never names or anything typed) */
+const track=(name,data)=>{try{if(window.gamesTrack)window.gamesTrack(name,Object.assign({lang:LANG},data||{}))}catch(e){}};
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{})}
+
+/* Shared round flow for the level-based games: level list, 5 questions per round, star, practice round. */
+function makeGame(o){/* o: {key, nQ, renderQ(), onLang()} */
+ const G={lvl:LS.get(o.key+".lvl",0),qi:0,tut:null,timers:[]};
+ G.later=(ms,f)=>G.timers.push(setTimeout(f,ms));
+ G.say=(s,cls)=>{const m=$("msg");m.textContent=s||"";m.className="msg "+(cls||"")};
+ G.prog=()=>{const p=$("prog");p.innerHTML="";for(let i=0;i<(o.nQ||5);i++){const e=document.createElement("i");if(i<G.qi)e.className="on";p.appendChild(e)}p.hidden=!!G.tut};
+ G.renderSetup=()=>{$("starCount").innerHTML="⭐ "+stars.get(o.key);const box=$("levels");box.innerHTML="";const L=t("levels");if(G.lvl>=L.length)G.lvl=0;
+  L.forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(i===G.lvl));b.innerHTML="<b></b><span></span>";
+   b.firstChild.textContent=(i+1)+". "+l[0]+(stars.get(o.key,i)?"  ⭐"+stars.get(o.key,i):"");b.lastChild.textContent=l[1];b.onclick=()=>{G.lvl=i;LS.set(o.key+".lvl",i);G.renderSetup()};box.appendChild(b)})};
+ G.show=v=>{clearNext();G.timers.forEach(clearTimeout);G.timers=[];$("v-setup").hidden=v!=="setup";$("v-play").hidden=v!=="play";if(v==="setup"){coach.hide();G.tut=null;G.renderSetup()}window.scrollTo(0,0)};
+ G.right=()=>{G.say(yay(),"yay");if(G.tut){coach.glow([]);coach.show(t("tutDone"),{buttons:[[t("gotIt"),"go",()=>G.tut.end("done")]]});return}
+  G.qi++;G.prog();showNext(()=>{if(G.qi>=(o.nQ||5))G.finish();else o.renderQ()})};
+ G.finish=()=>{stars.add(o.key,G.lvl);$("starCount").innerHTML="⭐ "+stars.get(o.key);track("board-done",{game:o.key,level:G.lvl+1});
+  party(t("roundDone"),t("starEarned"),[[t("playAgain"),"go",G.start],[t("newLvl"),"ghost",()=>G.show("setup")]])};
+ G.start=()=>{coach.hide();G.tut=null;G.qi=0;G.show("play");G.prog();o.renderQ();track("game-start",{game:o.key,level:G.lvl+1})};
+ G.startTut=()=>{G.qi=0;G.show("play");G.tut={stage:0,end:how=>{LS.set(o.key+"Tut",true);track("practice-end",{game:o.key,how});G.start()}};G.prog();track("practice-start",{game:o.key});o.renderQ();o.tutStart&&o.tutStart()};
+ G.coach=(k,glow)=>{coach.show(typeof k==="function"?k():t(k),{onSkip:()=>G.tut&&G.tut.end("skip")});coach.glow(glow||[])};
+ $("startBtn").onclick=()=>{if(!LS.get(o.key+"Tut",false))G.startTut();else G.start()};
+ $("tutBtn").onclick=G.startTut;$("backBtn").onclick=()=>G.show("setup");
+ onLang.push(()=>{G.renderSetup();if(!$("v-play").hidden&&o.onLang)o.onLang();if(G.tut&&coach.el){coach.el.querySelector("b").textContent=t("coachTitle");coach.el.querySelector(".skip").textContent=t("skip")}});
+ return G}
+</script>
+<script>
+const CFG={},PICS={"27a1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#3B88C3\" d=\"M36 32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v28z\"/><path fill=\"#FFF\" d=\"M7 14h9V7l13 11-13 11v-7H7z\"/></svg>", "1f504": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#3B88C3\" d=\"M36 32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v28z\"/><path fill=\"#FFF\" d=\"m22.242 22.242 2.829 2.829c-3.905 3.905-10.237 3.904-14.143-.001a9.968 9.968 0 0 1-2.854-8.225l-4.037.367c-.215 3.84 1.128 7.752 4.062 10.687 5.467 5.467 14.333 5.468 19.799 0l2.828 2.828.849-9.334-9.333.849zM27.899 8.1C22.431 2.633 13.568 2.633 8.1 8.1L5.272 5.272l-.849 9.334 9.334-.849-2.829-2.829c3.906-3.905 10.236-3.905 14.142 0a9.975 9.975 0 0 1 2.856 8.226l4.036-.366c.216-3.841-1.128-7.753-4.063-10.688z\"/></svg>", "1f48e": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#BDDDF4\" d=\"M13 3H7l-7 9h10z\"/><path fill=\"#5DADEC\" d=\"m36 12-7-9h-6l3 9z\"/><path fill=\"#4289C1\" d=\"M26 12h10L18 33z\"/><path fill=\"#8CCAF7\" d=\"M10 12H0l18 21zm3-9-3 9h16l-3-9z\"/><path fill=\"#5DADEC\" d=\"m18 33-8-21h16z\"/></svg>", "1f3d4": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#292F33\" d=\"M19.083 35.5 12.25 12.292s-1.42.761-2.604 1.637c-.313.231-1.977 2.79-2.312 3.04-1.762 1.315-3.552 2.841-3.792 3.167C3.083 20.76 0 36 0 36l19.083-.5z\"/><path fill=\"#4B545D\" d=\"m32 35-5.5-19.75L18 4.542l-5.373 4.193-.971 1.172C11.25 10.688 10 15.25 10 15.25L8.75 20 3.252 30.054.917 34.791 32 35z\"/><path fill=\"#FFF\" d=\"M3.252 30.054s7.873-10.783 7.894-11.388C11.167 18.062 10 15.25 10 15.25L8.75 20 3.252 30.054z\"/><path fill=\"#292F33\" d=\"M12 34h2l2-15.75 1.234-1.797 3.578-5.234.094-1.469-3.287 4.454L15 17.752l-2.388 7.362L12 27l-1.791 3.134L8 34zm12.059-17.616-1.965 5.897L21 26l2.792 7.625 3.552-.062S23 26.625 23 26c0-.12.625-2.687.625-2.687l1.094-4.531L25 17.25l-.941-.866z\"/><path fill=\"#F1F1F1\" d=\"m24.059 16.384-1.778-.665-1.531.875-1.328-1.063-2.188.922 3.578-5.234zm2.871 7.379-1.711-1.388-1.594.938 1.094-4.532 1.437 2.282z\"/><path fill=\"#FFF\" d=\"M22.094 22.281 21 26l-.25-2.417zM12 27l-1.791 3.134.353-2.431s.682-.578.938-.911c.255-.333 1.112-1.678 1.112-1.678L12 27zm3.208-11 2.411-1.796L15 17.752z\"/><path fill=\"#292F33\" d=\"M36 36s-.384-3.845-.854-7.083c-.369-2.543-2.757-6.303-4.099-7.115l-1.234-3.536-2.023-5.102-2.258-2.289-1.844-1.626-.505-.621L18 4.542l2.289 5.007.524 1.67 3.246 5.165.66 2.397 1.438 2.281.774 2.701L28 27.5 26 34l10 2z\"/><path fill=\"#5C903F\" d=\"M33.708 32.438c-1.345 0-4.958.562-5.458.562-2 0-4.25-1.75-5.25-1.75S19.406 33 17.406 33c-1.688 0-2.406-.812-4.719-.812-.748 0-4.096.871-4.812.781C6.052 32.741 5.115 32 4.656 32 2 32 0 36 0 36h36s-.875-3.562-2.292-3.562z\"/><path fill=\"#F1F1F1\" d=\"m12.627 8.735 2.123-.485.656 1.844 2.125-.875 2.758.33L18 2.25z\"/><path fill=\"#A8B6C0\" d=\"m23.183 8.628-1.443-.243-1.451 1.164L18 2.25zM27.953 13l1.859 5.266-1.729-2.828-1.614-1.625-.938-2.938zm7.193 15.917S35 25.032 33.875 23.75 31 21.771 31 21.771l1.438 3.271 1.458 1.417 1.25 2.458z\"/></svg>", "1f388": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#FCAB40\" d=\"M27.999 36a1 1 0 0 1-.969-.758c-.036-.136-.926-3.436-4.273-4.272C18.054 29.794 18 23.277 18 23a1 1 0 0 1 .998-.999c.554.034 1 .445 1.002.997 0 .053.054 5.234 3.242 6.032 4.53 1.132 5.682 5.54 5.727 5.728a.998.998 0 0 1-.97 1.242z\"/><path fill=\"#BB1A34\" d=\"M18 25c-1.1 0-1.598-.805-1.105-1.789l1.211-2.422c.492-.984 1.297-.984 1.789 0l1.211 2.422C21.598 24.195 21.1 25 20 25h-2z\"/><path fill=\"#BB1A34\" d=\"M28 9c0 6-7 12-9 12s-9-6-9-12c0-5.799 4.582-9 9-9s9 3.201 9 9z\"/><path fill=\"#FCAB40\" d=\"M20 22h-2a1 1 0 1 1 0-2h2a1 1 0 1 1 0 2z\"/></svg>", "1f372": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#292F33\" d=\"M13.037 34.816C.794 33.013 1 20.719 1 17h34c0 1.914.087 15.77-13.125 17.918-2.042.332-6.458.249-8.838-.102z\"/><path fill=\"#66757F\" d=\"M33.388 13.247c2.467-5.574-8.331-5.254-11.035-4.382A37.649 37.649 0 0 0 18 8.611c-9.389 0-17 3.228-17 8.444 0 1.009.291 1.979.818 2.891-4.327 5.712 4.246 6.786 9.184 5.71 2.136.537 4.5.844 6.998.844 9.389 0 17-4.229 17-9.444 0-1.43-.589-2.704-1.612-3.809z\"/><ellipse cx=\"18\" cy=\"18\" fill=\"#FFCC4D\" rx=\"15\" ry=\"7\"/><path fill=\"#77B255\" d=\"M4 16c-.542-2.169 2-6 7-5 1-1 2.838-2 6-2 2 0 5.612 1.775 4 5-1 2-5 5-10 3-1 1-6 3-7-1z\"/><path fill=\"#5C913B\" d=\"M12 17c-.249.036-.471.073-.678.111C16.17 18.857 20.022 15.956 21 14c1.078-2.156-.181-3.66-1.731-4.423.394 1.822-1.128 6.546-7.269 7.423z\"/><path fill=\"#D99E82\" d=\"M5 16c.525-1.313 5-3 10 3 1 1 4.586 1.586 6 3 1 1 0 2-4 2S3 21 5 16z\"/><path fill=\"#B27962\" d=\"M6.041 20.018C8.589 22.561 14.231 24 17 24c4 0 5-1 4-2-.326-.326-.77-.607-1.268-.86-3.204 1.733-11.68-.144-13.691-1.122z\"/><path fill=\"#FFE8B6\" d=\"M27 19.001c-.209 0-.423-.034-.633-.104l-3-1a2 2 0 0 1 1.265-3.795l3 1A2 2 0 0 1 27 19.001zM26 22h-2a1 1 0 1 1 0-2h2a1 1 0 1 1 0 2z\"/></svg>", "1f36f": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#F4900C\" d=\"M31 22c-3 11-5.019 14-13 14-8 0-10-3-13-14C2.965 14.54 7 8 18 8s15.034 6.54 13 14z\"/><path fill=\"#BE1931\" d=\"M29 11c2 4-3 8-11 8S5 15 7 11c1.482-2.964 4.373-6 11-6s9.519 3.036 11 6z\"/><ellipse cx=\"18\" cy=\"11\" fill=\"#FFAC33\" rx=\"12\" ry=\"6\"/><path fill=\"#FFE8B6\" d=\"M27 10c1 1 2 2 2 3s-1 3-2 2c0 0 2.948 1.154 2 4-1 3-4 2-4 0s-1.553-3.342-2-2c-1 3-3 3-4 2s-1-2-1-2-3 0-2-2 0-2 0-2 0-1 1-1 7-1 8-2 2 0 2 0z\"/><path fill=\"#662113\" d=\"M28 9.278C28 11.886 23.523 14 18 14S8 11.886 8 9.278C8 6.67 12.477 5 18 5s10 1.67 10 4.278z\"/><path fill=\"#F4900C\" d=\"M18 14c4.548 0 8.379-1.435 9.593-3.396A37.263 37.263 0 0 0 27 10s-2-2-3-1-6 1-7 1-2 1-2 1 1.587 2.011 1.397 2.934c.523.04 1.056.066 1.603.066z\"/><path fill=\"#FFCC4D\" d=\"M26 8.5c0 1.933-3.582 3.5-8 3.5s-8-1.567-8-3.5S13.582 3 18 3s8 3.567 8 5.5z\"/><ellipse cx=\"18\" cy=\"2.5\" fill=\"#F4900C\" rx=\"2\" ry=\"1.5\"/><path fill=\"#FFCC4D\" d=\"M5.685 24.41c.725 2.457 1.425 4.435 2.204 6.013C11 33 16 33 18 33s7 0 10.106-2.576c.78-1.576 1.483-3.556 2.208-6.014C27.609 25.973 23.112 27 18 27s-9.61-1.027-12.315-2.59z\"/></svg>"};
+const COMMON_GAME_T={en:{chooseLvl:"Choose a level",start:"Start",newLvl:"Change level"},am:{chooseLvl:"ደረጃ ምረጡ",start:"ጀምሩ",newLvl:"ደረጃ ቀይሩ"}};
+
+/* GAME key:"g11c3" */
+const SCI={"key": "g11c3", "title": ["Unit 3 · Physical states of matter", "ምዕራፍ 3 · የቁስ አካላዊ ሁኔታዎች"], "icon": "1f388", "grades": [11], "howTo": ["Use the kinetic theory and the gas laws (Boyle, Charles, Gay-Lussac, ideal gas, Dalton, Graham), and study liquids, solids and changes of state.", "የኪኔቲክ ንድፈ ሐሳብንና የጋዝ ሕጎችን (ቦይል፣ ቻርልስ፣ ጌይ-ሉሳክ፣ ጥሩ ጋዝ፣ ዳልተን፣ ግራሃም) ተጠቀሙ፤ ፈሳሾችን፣ ጠጣሮችንና የሁኔታ ለውጦችን አጥኑ።"], "tut1": ["Read the question, then tap the best answer.", "ጥያቄውን አንብቡ፤ ከዚያ ትክክለኛውን መልስ ንኩ።"], "tutDone": ["Good! Now let's start.", "ጎበዝ! አሁን እንጀምር።"], "roundDone": ["Great work, chemist!", "ጎበዝ ኬሚስቶች!"], "levels": [{"name": ["The gas laws", "የጋዝ ሕጎች"], "g": "11", "items": [{"q": ["Boyle's law: at constant temperature, for a fixed amount of gas…", "የቦይል ሕግ፦ በቋሚ የሙቀት መጠን ለቋሚ መጠን ጋዝ…"], "v": "", "a": ["", "P × V is constant", "P × V is constant"], "w": [["", "P ÷ V is constant", "P ÷ V is constant"], ["", "P + V is constant", "P + V is constant"], ["", "P rises when V rises", "P rises when V rises"]], "n": ["Squeeze a gas, its pressure rises.", "ጋዝን ጨምቁ፣ ግፊቱ ይጨምራል።"], "x": 2, "wn": 3}, {"q": ["A gas at 2 atm and 6 L is compressed to 3 L at the same temperature. New pressure?", "በ2 atm እና 6 L ያለ ጋዝ በተመሳሳይ የሙቀት መጠን ወደ 3 L ይጨመቃል። አዲሱ ግፊት?"], "v": "", "a": ["", "4 atm", "4 atm"], "w": [["", "1 atm", "1 atm"], ["", "6 atm", "6 atm"], ["", "12 atm", "12 atm"]], "n": ["2 × 6 = P × 3.", "2 × 6 = P × 3።"], "x": 2, "wn": 3}, {"q": ["Charles' law: at constant pressure, volume is proportional to…", "የቻርልስ ሕግ፦ በቋሚ ግፊት መጠነ ይዘት … ጋር ተመጣጣኝ ነው።"], "v": "", "a": ["", "absolute temperature (K)", "ፍጹም የሙቀት መጠን"], "w": [["", "1 ÷ temperature", "1 ÷ የሙቀት መጠን"], ["", "pressure", "ግፊት"], ["", "temperature in °C", "የሙቀት መጠን በ°C"]], "n": ["V/T is constant.", "V/T ቋሚ ነው።"], "x": 2, "wn": 3}, {"q": ["2 L of gas at 300 K is heated to 600 K at constant pressure. New volume?", "2 L ጋዝ በ300 K በቋሚ ግፊት ወደ 600 K ይሞቃል። አዲሱ መጠነ ይዘት?"], "v": "", "a": ["", "4 L", "4 L"], "w": [["", "1 L", "1 L"], ["", "2 L", "2 L"], ["", "600 L", "600 L"]], "n": ["T doubles → V doubles.", "T በእጥፍ → V በእጥፍ።"], "x": 2, "wn": 3}, {"q": ["A sealed gas at 1 atm and 300 K is heated to 450 K. New pressure (same volume)?", "በ1 atm እና 300 K የታሸገ ጋዝ ወደ 450 K ይሞቃል። አዲሱ ግፊት (ተመሳሳይ መጠነ ይዘት)?"], "v": "", "a": ["", "1.5 atm", "1.5 atm"], "w": [["", "0.67 atm", "0.67 atm"], ["", "450 atm", "450 atm"], ["", "2 atm", "2 atm"]], "n": ["P/T constant: 1 × 450 ÷ 300.", "P/T ቋሚ፦ 1 × 450 ÷ 300።"], "x": 1, "wn": 3}, {"q": ["In gas-law calculations, temperatures must be in…", "በጋዝ ሕግ ስሌቶች የሙቀት መጠኖች በ… መሆን አለባቸው።"], "v": "", "a": ["", "kelvin", "ኬልቪን"], "w": [["", "degrees Celsius", "ዲግሪ ሴልሺየስ"], ["", "degrees Fahrenheit", "ዲግሪ ፋራናይት"], ["", "any unit", "በማንኛውም አሃድ"]], "n": ["K = °C + 273.", "K = °C + 273።"], "x": 1, "wn": 3}, {"tf": true, "s": ["Gas particles are far apart and move randomly at high speed.", "የጋዝ ቅንጣቶች ርቀው ናቸው፤ በከፍተኛ ፍጥነት በዘፈቀደ ይንቀሳቀሳሉ።"], "v": "", "n": ["Kinetic molecular theory.", "የኪኔቲክ ሞለኪውላር ንድፈ ሐሳብ።"]}, {"tf": false, "s": ["Charles' law works with temperatures in °C.", "የቻርልስ ሕግ በ°C የሙቀት መጠኖች ይሠራል።"], "v": "", "n": ["Only in kelvin: 0 °C does not mean zero volume.", "በኬልቪን ብቻ፦ 0 °C ዜሮ መጠነ ይዘት ማለት አይደለም።"]}]}, {"name": ["Ideal gases and mixtures", "ጥሩ ጋዞችና ድብልቆች"], "g": "11", "items": [{"q": ["In PV = nRT, n is…", "በPV = nRT ውስጥ n…"], "v": "", "a": ["", "the number of moles", "የሞሎች ብዛት"], "w": [["", "the number of atoms in one molecule", "በአንድ ሞለኪውል ውስጥ ያሉ አቶሞች ብዛት"], ["", "a constant", "ቋሚ"], ["", "the volume", "መጠነ ይዘቱ"]], "n": ["R is the gas constant.", "R የጋዝ ቋሚ ነው።"], "x": 2, "wn": 3}, {"q": ["At STP (0 °C, 1 atm), 1 mol of an ideal gas occupies about…", "በSTP (0 °C፣ 1 atm) 1 ሞል ጥሩ ጋዝ ወደ … ይይዛል።"], "v": "", "a": ["", "22.4 L", "22.4 L"], "w": [["", "2.24 L", "2.24 L"], ["", "224 L", "224 L"], ["", "1 L", "1 L"]], "n": ["Molar volume at STP.", "በSTP የሞላር መጠነ ይዘት።"], "x": 2, "wn": 3}, {"q": ["Dalton's law: the total pressure of a gas mixture equals…", "የዳልተን ሕግ፦ የጋዝ ድብልቅ ጠቅላላ ግፊት … ጋር እኩል ነው።"], "v": "", "a": ["", "the sum of the partial pressures", "የከፊል ግፊቶቹ ድምር"], "w": [["", "the largest partial pressure", "ትልቁ ከፊል ግፊት"], ["", "the average pressure", "አማካይ ግፊት"], ["", "the pressure of oxygen only", "የኦክስጅን ግፊት ብቻ"]], "n": ["P = P₁ + P₂ + …", "P = P₁ + P₂ + …"], "x": 2, "wn": 3}, {"q": ["O₂ at 0.2 atm and N₂ at 0.8 atm are in one container. Total pressure?", "O₂ በ0.2 atm እና N₂ በ0.8 atm በአንድ መያዣ ውስጥ ናቸው። ጠቅላላ ግፊት?"], "v": "", "a": ["", "1.0 atm", "1.0 atm"], "w": [["", "0.6 atm", "0.6 atm"], ["", "0.16 atm", "0.16 atm"], ["", "0.5 atm", "0.5 atm"]], "n": ["0.2 + 0.8.", "0.2 + 0.8።"], "x": 2, "wn": 3}, {"q": ["Graham's law: lighter gases diffuse…", "የግራሃም ሕግ፦ ቀላል ጋዞች … ይሰራጫሉ።"], "v": "", "a": ["", "faster", "በፍጥነት"], "w": [["", "slower", "በዝግታ"], ["", "at the same rate", "በተመሳሳይ ፍጥነት"], ["", "not at all", "በፍጹም አይሰራጩም"]], "n": ["Rate ∝ 1/√M.", "ፍጥነት ∝ 1/√M።"], "x": 1, "wn": 3}, {"q": ["Which diffuses faster, H₂ (M = 2) or O₂ (M = 32)?", "የትኛው በፍጥነት ይሰራጫል፣ H₂ (M = 2) ወይስ O₂ (M = 32)?"], "v": "", "a": ["", "H₂", "H₂"], "w": [["", "O₂", "O₂"], ["", "they are equal", "they are equal"], ["", "neither diffuses", "neither diffuses"]], "n": ["√(32 ÷ 2) = 4 times faster.", "√(32 ÷ 2) = 4 እጥፍ ፈጣን።"], "x": 1, "wn": 3}, {"tf": true, "s": ["Real gases behave most like ideal gases at high temperature and low pressure.", "እውነተኛ ጋዞች በከፍተኛ የሙቀት መጠንና በዝቅተኛ ግፊት እንደ ጥሩ ጋዞች ይሆናሉ።"], "v": "", "n": ["Particles are far apart and fast.", "ቅንጣቶች ርቀው፣ ፈጣን ናቸው።"]}, {"tf": false, "s": ["Heavier gas particles always diffuse faster.", "ከባድ የጋዝ ቅንጣቶች ሁልጊዜ በፍጥነት ይሰራጫሉ።"], "v": "", "n": ["Lighter ones diffuse faster.", "ቀላሎቹ በፍጥነት ይሰራጫሉ።"]}]}, {"name": ["Liquids, solids and changes of state", "ፈሳሾች፣ ጠጣሮችና የሁኔታ ለውጦች"], "g": "11", "items": [{"q": ["A liquid boils when its vapour pressure equals…", "ፈሳሽ የሚፈላው የእንፋሎት ግፊቱ ከ… ጋር ሲእኩል ነው።"], "v": "", "a": ["", "the external (atmospheric) pressure", "ከውጭው (የከባቢ አየር) ግፊት"], "w": [["", "zero", "ከዜሮ"], ["", "its density", "ከጥግግቱ"], ["", "100 atm", "ከ100 atm"]], "n": ["Lower outside pressure → lower boiling point.", "ዝቅተኛ የውጭ ግፊት → ዝቅተኛ የመፍያ ነጥብ።"], "x": 2, "wn": 3}, {"q": ["Water boils below 100 °C in Addis Ababa because…", "በአዲስ አበባ ውሃ ከ100 °C በታች የሚፈላው…"], "v": "1f3d4", "a": ["", "air pressure is lower at high altitude", "በከፍታ ላይ የአየር ግፊት ዝቅተኛ ስለሆነ"], "w": [["", "the water is cleaner", "ውሃው ንጹሕ ስለሆነ"], ["", "the sun is closer", "ፀሐይ ቅርብ ስለሆነች"], ["", "stoves are hotter", "ምድጃዎች ይበልጥ ሞቃት ስለሆኑ"]], "n": ["About 2400 m: water boils near 92 °C.", "ወደ 2400 m፦ ውሃ በ92 °C አካባቢ ይፈላል።"], "x": 2, "wn": 3}, {"q": ["A liquid's resistance to flow is its…", "የፈሳሽ ፍሰትን የመቋቋም ባሕርይ…"], "v": "1f36f", "a": ["", "viscosity", "ቪስኮሲቲ (ዝልግልግነት)"], "w": [["", "surface tension", "የወለል ውጥረት"], ["", "vapour pressure", "የእንፋሎት ግፊት"], ["", "density", "ጥግግት"]], "n": ["Honey is more viscous than water.", "ማር ከውሃ የበለጠ ዝልግልግ ነው።"], "x": 2, "wn": 3}, {"q": ["A solid turning directly into a gas is…", "ጠጣር በቀጥታ ወደ ጋዝ መለወጥ…"], "v": "", "a": ["", "sublimation", "ሰብሊሜሽን"], "w": [["", "melting", "መቅለጥ"], ["", "condensation", "ኮንደንሴሽን"], ["", "freezing", "መቀዝቀዝ"]], "n": ["e.g. dry ice, iodine.", "ለምሳሌ ደረቅ በረዶ፣ አዮዲን።"], "x": 2, "wn": 3}, {"q": ["Diamond, a giant network of covalent bonds, is a…", "አልማዝ፣ ግዙፍ የኮቫለንት ትስስሮች መረብ፣ … ነው።"], "v": "1f48e", "a": ["", "covalent network solid", "የኮቫለንት መረብ ጠጣር"], "w": [["", "ionic solid", "አዮኒክ ጠጣር"], ["", "molecular solid", "ሞለኪውላር ጠጣር"], ["", "metallic solid", "የብረት ጠጣር"]], "n": ["Very hard, very high melting point.", "በጣም ጠንካራ፣ በጣም ከፍተኛ የመቅለጫ ነጥብ።"], "x": 1, "wn": 3}, {"q": ["Glass, whose particles have no regular pattern, is an… solid.", "ቅንጣቶቹ መደበኛ ንድፍ የሌላቸው መስታወት … ጠጣር ነው።"], "v": "", "a": ["", "amorphous", "አሞርፈስ"], "w": [["", "crystalline", "ክሪስታላዊ"], ["", "ionic", "አዮኒክ"], ["", "metallic", "የብረት"]], "n": ["It softens over a range of temperatures.", "በተለያዩ የሙቀት መጠኖች ውስጥ ይለሰልሳል።"], "x": 1, "wn": 3}, {"tf": true, "s": ["Evaporation causes cooling.", "ትነት ማቀዝቀዝን ያስከትላል።"], "v": "", "n": ["The fastest particles escape.", "ፈጣኖቹ ቅንጣቶች ያመልጣሉ።"]}, {"tf": false, "s": ["A liquid's vapour pressure decreases as temperature rises.", "የፈሳሽ የእንፋሎት ግፊት የሙቀት መጠን ሲጨምር ይቀንሳል።"], "v": "", "n": ["It increases.", "ይጨምራል።"]}]}, {"name": ["Unit check", "የምዕራፍ መፈተሻ"], "g": "11", "items": [{"q": ["Boyle's law: at constant temperature, for a fixed amount of gas…", "የቦይል ሕግ፦ በቋሚ የሙቀት መጠን ለቋሚ መጠን ጋዝ…"], "v": "", "a": ["", "P × V is constant", "P × V is constant"], "w": [["", "P ÷ V is constant", "P ÷ V is constant"], ["", "P + V is constant", "P + V is constant"], ["", "P rises when V rises", "P rises when V rises"]], "n": ["Squeeze a gas, its pressure rises.", "ጋዝን ጨምቁ፣ ግፊቱ ይጨምራል።"], "x": 1, "wn": 3}, {"q": ["A gas at 2 atm and 6 L is compressed to 3 L at the same temperature. New pressure?", "በ2 atm እና 6 L ያለ ጋዝ በተመሳሳይ የሙቀት መጠን ወደ 3 L ይጨመቃል። አዲሱ ግፊት?"], "v": "", "a": ["", "4 atm", "4 atm"], "w": [["", "1 atm", "1 atm"], ["", "6 atm", "6 atm"], ["", "12 atm", "12 atm"]], "n": ["2 × 6 = P × 3.", "2 × 6 = P × 3።"], "x": 1, "wn": 3}, {"q": ["Charles' law: at constant pressure, volume is proportional to…", "የቻርልስ ሕግ፦ በቋሚ ግፊት መጠነ ይዘት … ጋር ተመጣጣኝ ነው።"], "v": "", "a": ["", "absolute temperature (K)", "ፍጹም የሙቀት መጠን"], "w": [["", "1 ÷ temperature", "1 ÷ የሙቀት መጠን"], ["", "pressure", "ግፊት"], ["", "temperature in °C", "የሙቀት መጠን በ°C"]], "n": ["V/T is constant.", "V/T ቋሚ ነው።"], "x": 1, "wn": 3}, {"q": ["2 L of gas at 300 K is heated to 600 K at constant pressure. New volume?", "2 L ጋዝ በ300 K በቋሚ ግፊት ወደ 600 K ይሞቃል። አዲሱ መጠነ ይዘት?"], "v": "", "a": ["", "4 L", "4 L"], "w": [["", "1 L", "1 L"], ["", "2 L", "2 L"], ["", "600 L", "600 L"]], "n": ["T doubles → V doubles.", "T በእጥፍ → V በእጥፍ።"], "x": 1, "wn": 3}, {"q": ["A sealed gas at 1 atm and 300 K is heated to 450 K. New pressure (same volume)?", "በ1 atm እና 300 K የታሸገ ጋዝ ወደ 450 K ይሞቃል። አዲሱ ግፊት (ተመሳሳይ መጠነ ይዘት)?"], "v": "", "a": ["", "1.5 atm", "1.5 atm"], "w": [["", "0.67 atm", "0.67 atm"], ["", "450 atm", "450 atm"], ["", "2 atm", "2 atm"]], "n": ["P/T constant: 1 × 450 ÷ 300.", "P/T ቋሚ፦ 1 × 450 ÷ 300።"], "x": 1, "wn": 3}, {"q": ["In gas-law calculations, temperatures must be in…", "በጋዝ ሕግ ስሌቶች የሙቀት መጠኖች በ… መሆን አለባቸው።"], "v": "", "a": ["", "kelvin", "ኬልቪን"], "w": [["", "degrees Celsius", "ዲግሪ ሴልሺየስ"], ["", "degrees Fahrenheit", "ዲግሪ ፋራናይት"], ["", "any unit", "በማንኛውም አሃድ"]], "n": ["K = °C + 273.", "K = °C + 273።"], "x": 1, "wn": 3}, {"tf": true, "s": ["Gas particles are far apart and move randomly at high speed.", "የጋዝ ቅንጣቶች ርቀው ናቸው፤ በከፍተኛ ፍጥነት በዘፈቀደ ይንቀሳቀሳሉ።"], "v": "", "n": ["Kinetic molecular theory.", "የኪኔቲክ ሞለኪውላር ንድፈ ሐሳብ።"], "x": 1}, {"tf": false, "s": ["Charles' law works with temperatures in °C.", "የቻርልስ ሕግ በ°C የሙቀት መጠኖች ይሠራል።"], "v": "", "n": ["Only in kelvin: 0 °C does not mean zero volume.", "በኬልቪን ብቻ፦ 0 °C ዜሮ መጠነ ይዘት ማለት አይደለም።"], "x": 1}, {"q": ["In PV = nRT, n is…", "በPV = nRT ውስጥ n…"], "v": "", "a": ["", "the number of moles", "የሞሎች ብዛት"], "w": [["", "the number of atoms in one molecule", "በአንድ ሞለኪውል ውስጥ ያሉ አቶሞች ብዛት"], ["", "a constant", "ቋሚ"], ["", "the volume", "መጠነ ይዘቱ"]], "n": ["R is the gas constant.", "R የጋዝ ቋሚ ነው።"], "x": 1, "wn": 3}, {"q": ["At STP (0 °C, 1 atm), 1 mol of an ideal gas occupies about…", "በSTP (0 °C፣ 1 atm) 1 ሞል ጥሩ ጋዝ ወደ … ይይዛል።"], "v": "", "a": ["", "22.4 L", "22.4 L"], "w": [["", "2.24 L", "2.24 L"], ["", "224 L", "224 L"], ["", "1 L", "1 L"]], "n": ["Molar volume at STP.", "በSTP የሞላር መጠነ ይዘት።"], "x": 1, "wn": 3}, {"q": ["Dalton's law: the total pressure of a gas mixture equals…", "የዳልተን ሕግ፦ የጋዝ ድብልቅ ጠቅላላ ግፊት … ጋር እኩል ነው።"], "v": "", "a": ["", "the sum of the partial pressures", "የከፊል ግፊቶቹ ድምር"], "w": [["", "the largest partial pressure", "ትልቁ ከፊል ግፊት"], ["", "the average pressure", "አማካይ ግፊት"], ["", "the pressure of oxygen only", "የኦክስጅን ግፊት ብቻ"]], "n": ["P = P₁ + P₂ + …", "P = P₁ + P₂ + …"], "x": 1, "wn": 3}, {"q": ["O₂ at 0.2 atm and N₂ at 0.8 atm are in one container. Total pressure?", "O₂ በ0.2 atm እና N₂ በ0.8 atm በአንድ መያዣ ውስጥ ናቸው። ጠቅላላ ግፊት?"], "v": "", "a": ["", "1.0 atm", "1.0 atm"], "w": [["", "0.6 atm", "0.6 atm"], ["", "0.16 atm", "0.16 atm"], ["", "0.5 atm", "0.5 atm"]], "n": ["0.2 + 0.8.", "0.2 + 0.8።"], "x": 1, "wn": 3}, {"q": ["Graham's law: lighter gases diffuse…", "የግራሃም ሕግ፦ ቀላል ጋዞች … ይሰራጫሉ።"], "v": "", "a": ["", "faster", "በፍጥነት"], "w": [["", "slower", "በዝግታ"], ["", "at the same rate", "በተመሳሳይ ፍጥነት"], ["", "not at all", "በፍጹም አይሰራጩም"]], "n": ["Rate ∝ 1/√M.", "ፍጥነት ∝ 1/√M።"], "x": 1, "wn": 3}, {"q": ["Which diffuses faster, H₂ (M = 2) or O₂ (M = 32)?", "የትኛው በፍጥነት ይሰራጫል፣ H₂ (M = 2) ወይስ O₂ (M = 32)?"], "v": "", "a": ["", "H₂", "H₂"], "w": [["", "O₂", "O₂"], ["", "they are equal", "they are equal"], ["", "neither diffuses", "neither diffuses"]], "n": ["√(32 ÷ 2) = 4 times faster.", "√(32 ÷ 2) = 4 እጥፍ ፈጣን።"], "x": 1, "wn": 3}, {"tf": true, "s": ["Real gases behave most like ideal gases at high temperature and low pressure.", "እውነተኛ ጋዞች በከፍተኛ የሙቀት መጠንና በዝቅተኛ ግፊት እንደ ጥሩ ጋዞች ይሆናሉ።"], "v": "", "n": ["Particles are far apart and fast.", "ቅንጣቶች ርቀው፣ ፈጣን ናቸው።"], "x": 1}, {"tf": false, "s": ["Heavier gas particles always diffuse faster.", "ከባድ የጋዝ ቅንጣቶች ሁልጊዜ በፍጥነት ይሰራጫሉ።"], "v": "", "n": ["Lighter ones diffuse faster.", "ቀላሎቹ በፍጥነት ይሰራጫሉ።"], "x": 1}, {"q": ["A liquid boils when its vapour pressure equals…", "ፈሳሽ የሚፈላው የእንፋሎት ግፊቱ ከ… ጋር ሲእኩል ነው።"], "v": "", "a": ["", "the external (atmospheric) pressure", "ከውጭው (የከባቢ አየር) ግፊት"], "w": [["", "zero", "ከዜሮ"], ["", "its density", "ከጥግግቱ"], ["", "100 atm", "ከ100 atm"]], "n": ["Lower outside pressure → lower boiling point.", "ዝቅተኛ የውጭ ግፊት → ዝቅተኛ የመፍያ ነጥብ።"], "x": 1, "wn": 3}, {"q": ["Water boils below 100 °C in Addis Ababa because…", "በአዲስ አበባ ውሃ ከ100 °C በታች የሚፈላው…"], "v": "1f3d4", "a": ["", "air pressure is lower at high altitude", "በከፍታ ላይ የአየር ግፊት ዝቅተኛ ስለሆነ"], "w": [["", "the water is cleaner", "ውሃው ንጹሕ ስለሆነ"], ["", "the sun is closer", "ፀሐይ ቅርብ ስለሆነች"], ["", "stoves are hotter", "ምድጃዎች ይበልጥ ሞቃት ስለሆኑ"]], "n": ["About 2400 m: water boils near 92 °C.", "ወደ 2400 m፦ ውሃ በ92 °C አካባቢ ይፈላል።"], "x": 1, "wn": 3}, {"q": ["A liquid's resistance to flow is its…", "የፈሳሽ ፍሰትን የመቋቋም ባሕርይ…"], "v": "1f36f", "a": ["", "viscosity", "ቪስኮሲቲ (ዝልግልግነት)"], "w": [["", "surface tension", "የወለል ውጥረት"], ["", "vapour pressure", "የእንፋሎት ግፊት"], ["", "density", "ጥግግት"]], "n": ["Honey is more viscous than water.", "ማር ከውሃ የበለጠ ዝልግልግ ነው።"], "x": 1, "wn": 3}, {"q": ["A solid turning directly into a gas is…", "ጠጣር በቀጥታ ወደ ጋዝ መለወጥ…"], "v": "", "a": ["", "sublimation", "ሰብሊሜሽን"], "w": [["", "melting", "መቅለጥ"], ["", "condensation", "ኮንደንሴሽን"], ["", "freezing", "መቀዝቀዝ"]], "n": ["e.g. dry ice, iodine.", "ለምሳሌ ደረቅ በረዶ፣ አዮዲን።"], "x": 1, "wn": 3}, {"q": ["Diamond, a giant network of covalent bonds, is a…", "አልማዝ፣ ግዙፍ የኮቫለንት ትስስሮች መረብ፣ … ነው።"], "v": "1f48e", "a": ["", "covalent network solid", "የኮቫለንት መረብ ጠጣር"], "w": [["", "ionic solid", "አዮኒክ ጠጣር"], ["", "molecular solid", "ሞለኪውላር ጠጣር"], ["", "metallic solid", "የብረት ጠጣር"]], "n": ["Very hard, very high melting point.", "በጣም ጠንካራ፣ በጣም ከፍተኛ የመቅለጫ ነጥብ።"], "x": 1, "wn": 3}, {"q": ["Glass, whose particles have no regular pattern, is an… solid.", "ቅንጣቶቹ መደበኛ ንድፍ የሌላቸው መስታወት … ጠጣር ነው።"], "v": "", "a": ["", "amorphous", "አሞርፈስ"], "w": [["", "crystalline", "ክሪስታላዊ"], ["", "ionic", "አዮኒክ"], ["", "metallic", "የብረት"]], "n": ["It softens over a range of temperatures.", "በተለያዩ የሙቀት መጠኖች ውስጥ ይለሰልሳል።"], "x": 1, "wn": 3}, {"tf": true, "s": ["Evaporation causes cooling.", "ትነት ማቀዝቀዝን ያስከትላል።"], "v": "", "n": ["The fastest particles escape.", "ፈጣኖቹ ቅንጣቶች ያመልጣሉ።"], "x": 1}, {"tf": false, "s": ["A liquid's vapour pressure decreases as temperature rises.", "የፈሳሽ የእንፋሎት ግፊት የሙቀት መጠን ሲጨምር ይቀንሳል።"], "v": "", "n": ["It increases.", "ይጨምራል።"], "x": 1}]}]},CHT={"days": [["Mon", "ሰኞ"], ["Tue", "ማክሰኞ"], ["Wed", "ረቡዕ"], ["Thu", "ሐሙስ"], ["Fri", "ዓርብ"]], "qHot": ["Which day was the hottest?", "በጣም ሞቃቱ ቀን የትኛው ነበር?"], "qCold": ["Which day was the coldest?", "በጣም ቀዝቃዛው ቀን የትኛው ነበር?"], "qTemp": ["What was the temperature on {d}?", "{d} የሙቀት መጠኑ ስንት ነበር?"], "qDiff": ["How many degrees warmer was {a} than {b}?", "{a} ከ{b} በስንት ዲግሪ ይሞቃል?"]};
+/* Grades 4–6 helpers. TX = {key:[en, am]} from r8_data (family-checked lines). */
+const T=(k,o)=>{let s=(TX[k]||[k,k])[LANG==="am"?1:0];for(const x in o||{})s=s.split("{"+x+"}").join(o[x]);return s};
+const N=n=>Number(n).toLocaleString("en-US");
+/* three different answers including the right one, as strings */
+function three(ans,cands){const s=[String(ans)];for(const c of shuffle(cands.map(String))){if(s.length>=3)break;if(!s.includes(c)&&c!=="NaN"&&!c.startsWith("-"))s.push(c)}
+ let k=1;while(s.length<3){const c=String(+ans+k*(+ans>20?10:1));if(!s.includes(c))s.push(c);k++}return shuffle(s)}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const FR=(n,d)=>'<span class="fr"><b>'+n+'</b><i>'+d+'</i></span>';
+const frTxt=s=>{const [n,d]=String(s).split("/");return d?FR(n,d):esc(s)};
+function page46(titleEn,titleAm,grades,round){const lv=grades.map((g,i)=>[TX["l"+i][0],"Grade "+g]),lva=grades.map((g,i)=>[TX["l"+i][1],g.split("–").map(x=>x+"ኛ").join("–")+" ክፍል"]);
+ return{en:Object.assign({},COMMON_GAME_T.en,{pageTitle:titleEn+" · Gobez Kids",title:titleEn,howTo:TX.howTo[0],levels:lv,tutDone:TX.tutDone[0],roundDone:round||"Great work!"}),
+  am:Object.assign({},COMMON_GAME_T.am,{pageTitle:titleAm+" · ጎበዝ ልጆች",title:titleAm,howTo:TX.howTo[1],levels:lva,tutDone:TX.tutDone[1],roundDone:"ጎበዝ!"})}}
+const big=s=>'<div class="m46big">'+s+'</div>';
+
+const LVX={icons:(...ks)=>'<span style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+ks.map(k=>k==="27a1"||k==="1f504"?img(k,"md"):img(k,"md")).join("")+'</span>',wchart:()=>wchart([19,22,25,21,26],-1),html:s=>s};
+function wchart(t,hl){const W=360,H=200,top=30,step=5;let s='<svg class="svgvis" viewBox="0 0 360 240" aria-hidden="true">';
+ for(let v=0;v<=top;v+=step){const y=200-v/top*170;s+='<line x1="44" x2="350" y1="'+y+'" y2="'+y+'" stroke="#E3ECF2"/><text x="38" y="'+(y+5)+'" text-anchor="end" font-size="13" fill="#5B7083">'+v+'°</text>'}
+ t.forEach((v,i)=>{const x=56+i*60,h=v/top*170;s+='<rect x="'+x+'" y="'+(200-h)+'" width="38" height="'+h+'" rx="4" fill="'+(i===hl?"#E0533D":"#F5B700")+'"/><text x="'+(x+19)+'" y="'+(195-h)+'" text-anchor="middle" font-size="13" font-weight="800">'+v+'°</text><text x="'+(x+19)+'" y="222" text-anchor="middle" font-size="13" font-weight="700">'+esc(CHT.days[i][LANG==="am"?1:0])+'</text>'});
+ return s+'<line x1="44" x2="350" y1="200" y2="200" stroke="#1F3A4D" stroke-width="2"/></svg>'}
+const CT=(k,o)=>{let s=CHT[k][LANG==="am"?1:0];for(const x in o||{})s=s.split("{"+x+"}").join(o[x]);return s};
+function chartMake(){let t=[0,0,0,0,0].map(()=>rnd(14,29));while(new Set(t).size<5)t=t.map(()=>rnd(14,29));const k=rnd(0,3);
+ if(k<=1)return{lv:SCI.chartLv,t,k};if(k===2){const i=rnd(0,4);return{lv:SCI.chartLv,t,k,i,opts:three(t[i],[t[i]+1,t[i]-1,t[(i+1)%5]])}}
+ let [a,b]=shuffle([0,1,2,3,4]).slice(0,2);if(t[a]<t[b])[a,b]=[b,a];const r=t[a]-t[b];return{lv:SCI.chartLv,t,k,a,b,opts:three(r,[r+1,r-1,t[a]])}}
+function chartView(d){const v=wchart(d.t,-1),day=i=>CHT.days[i][LANG==="am"?1:0];
+ if(d.k<=1){const i=d.t.indexOf(d.k===0?Math.max(...d.t):Math.min(...d.t));return{q:CT(d.k===0?"qHot":"qCold"),type:"choice",ccls:"txt",vis:v,opts:[0,1,2,3,4].map(j=>({k:String(j),html:esc(day(j))})),ans:String(i),note:day(i)+": "+d.t[i]+"°"}}
+ if(d.k===2)return{q:CT("qTemp",{d:day(d.i)}),type:"choice",ccls:"num",vis:v,opts:d.opts.map(k=>({k,html:k+"°"})),ans:String(d.t[d.i]),note:""};
+ return{q:CT("qDiff",{a:day(d.a),b:day(d.b)}),type:"choice",ccls:"num",vis:v,opts:d.opts.map(k=>({k,html:k+"°"})),ans:String(d.t[d.a]-d.t[d.b]),note:d.t[d.a]+"° − "+d.t[d.b]+"° = "+(d.t[d.a]-d.t[d.b])+"°"}}
+const GAME={key:SCI.key,tut1:SCI.tut1,
+ make(lvl,tut){if(tut){const it=SCI.levels[0].items[0];const r=Array.isArray(it.a[0])?0:-1;return{lv:0,i:0,r,o:shuffle(["a"].concat(it.w.slice(0,2).map((_,j)=>"w"+j)))}}
+  if(SCI.levels[lvl].chart)return chartMake();return itemMake(lvl,SCI.levels[lvl].items)},
+ view(d){if(SCI.levels[d.lv].chart)return chartView(d);return itemView(SCI.levels[d.lv].items,d)}};
+SCI.chartLv=SCI.levels.findIndex(l=>l.chart);
+PAGE_T={en:Object.assign({},COMMON_GAME_T.en,{pageTitle:SCI.title[0]+" · Gobez Kids",title:SCI.title[0],howTo:SCI.howTo[0],levels:SCI.levels.map(l=>[l.name[0],"Grade"+(l.g.includes("–")?"s ":" ")+l.g]),tutDone:SCI.tutDone[0],roundDone:(SCI.roundDone||["Super scientist!"])[0]}),
+ am:Object.assign({},COMMON_GAME_T.am,{pageTitle:SCI.title[1]+" · ጎበዝ ልጆች",title:SCI.title[1],howTo:SCI.howTo[1],levels:SCI.levels.map(l=>[l.name[1],l.g.split("–").map(x=>x+"ኛ").join("–")+" ክፍል"]),tutDone:SCI.tutDone[1],roundDone:(SCI.roundDone||[0,"ጎበዝ ሳይንቲስቶች!"])[1]})};
+/* Release 5 question engine. A game defines GAME = {key, make(lvl,tut) -> data, view(data) -> R, tut1, levels...}
+   R = {q, vis (html), type: "choice" | "tap" | "order" | "multi", opts: [{k, html, label}], ans: key or [keys], note, ccls}
+   - choice: tap the right button; tap: tap the right [data-k] inside the picture;
+   - order: tap buttons in the right order, filling [data-slot] boxes in the picture; multi: tap every right button. */
+const img=(k,cls)=>'<span class="pi '+(cls||"")+'">'+(PICS[k]||"").replace("<svg ",'<svg aria-hidden="true" ')+'</span>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const L2=(en,am)=>LANG==="am"?am:en;
+/* question banks. W = {key:[en, am, picture?]}. A bank item: {q:[en,am], v: picture or html, a: right key, alt: [other right keys], from: [keys to pick wrong answers from], n:[en,am] note}
+   bankMake picks an item and 2 wrong answers; bankView draws it. True/false items: {s:[en,am], t:true|false, v, n} */
+function bankMake(lv,items,n){const i=rnd(0,items.length-1),it=items[i];const ds=shuffle(it.from.filter(k=>k!==it.a&&!(it.alt||[]).includes(k))).slice(0,(n||3)-1);return{lv,i,opts:shuffle([it.a].concat(ds))}}
+function optHtml(W,k){const w=W[k],L=LANG==="am"?1:0;return w[2]?img(w[2])+"<small>"+esc(w[L])+"</small>":esc(w[L])}
+function visHtml(v){return !v?"":v.charAt(0)==="<"?v:v.length<3?'<span style="font-size:4rem">'+v+'</span>':img(v,"big")}
+function bankView(items,W,d){const it=items[d.i],L=LANG==="am"?1:0;const pics=d.opts.some(k=>W[k][2]);
+ return{q:it.q[L],type:"choice",ccls:pics?"":"txt",vis:visHtml(it.v),opts:d.opts.map(k=>({k,html:optHtml(W,k),label:W[k][L]})),ans:it.a,alt:it.alt||[],note:it.n?it.n[L]:""}}
+function tfMake(lv,items){return{lv,i:rnd(0,items.length-1)}}
+function tfView(items,d,qEn,qAm){const it=items[d.i],L=LANG==="am"?1:0;
+ return{q:L2(qEn||"True or false?",qAm||"እውነት ነው ወይስ ሐሰት?"),type:"choice",ccls:"tf",vis:visHtml(it.v)+'<div class="tfs">'+esc(it.s[L])+'</div>',
+  opts:[{k:"t",html:'<b class="tfm">✓</b><small>'+L2("True","እውነት")+'</small>',label:L2("True","እውነት")},{k:"f",html:'<b class="tfm">✗</b><small>'+L2("False","ሐሰት")+'</small>',label:L2("False","ሐሰት")}],
+  ans:it.t?"t":"f",note:it.n?it.n[L]:""}}
+/* odd one out: 3 from one group, 1 from another. groups = {name:[keys]} */
+function oddMake(lv,groups){const gs=Object.keys(groups),g=pick(gs),o=pick(gs.filter(x=>x!==g));const odd=pick(groups[o]);return{lv,g,odd,opts:shuffle(shuffle(groups[g]).slice(0,3).concat([odd]))}}
+/* item lists: one level = a list of items, picked at random (x = how often).
+   choice: {q:[en,am], v:picture, a:option or [options] (one is picked), w:[wrong options] (2 are picked), n:[en,am] note, num:true for big numbers}
+   option = [picture or "", en, am].  yes/no: {yn:true|false, q, v, n}.  true/false sentence: {tf:true|false, s:[en,am], v}.  order: {set:[options], q, n} */
+function itemMake(lv,items){const bag=[];items.forEach((it,i)=>{for(let x=0;x<(it.x||1);x++)bag.push(i)});const i=pick(bag),it=items[i];
+ if(it.set)return{lv,i,o:shuffle(it.set.map((_,j)=>String(j)))};
+ if(it.yn!=null||it.tf!=null)return{lv,i};
+ const r=Array.isArray(it.a[0])?rnd(0,it.a.length-1):-1;const w=shuffle(it.w.map((_,j)=>j)).slice(0,it.wn||2);
+ return{lv,i,r,o:shuffle(["a"].concat(w.map(j=>"w"+j)))}}
+function optOf(o,big){const L=LANG==="am"?2:1;return o[0]?img(o[0])+"<small>"+esc(o[L])+"</small>":big?'<span class="bignum">'+esc(o[L])+'</span>':esc(o[L])}
+function itemView(items,d){const it=items[d.i],l=LANG==="am"?1:0,L=l+1,note=it.n?it.n[l]:"";
+ if(it.set){const n=it.set.length;return{q:it.q[l],type:"order",vis:(it.v?visHtml(it.v):"")+'<div class="steps" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">'+it.set.map((_,j)=>'<div><div class="slot" data-slot="'+j+'"></div><div class="n">'+(j+1)+'</div></div>').join("")+'</div>',
+  opts:d.o.map(k=>({k,html:optOf(it.set[+k]),label:it.set[+k][L]})),ans:it.set.map((_,j)=>String(j)),note}}
+ if(it.tf!=null)return tfView([{s:it.s,t:it.tf,v:it.v,n:it.n}],{i:0});
+ if(it.yn!=null){const Y=["","Yes","አዎ"],N=["","No","አይደለም"];return{q:it.q[l],type:"choice",ccls:"txt",vis:visHtml(it.v),opts:[{k:"y",html:esc(Y[L])},{k:"n",html:esc(N[L])}],ans:it.yn?"y":"n",note}}
+ const right=d.r>=0?it.a[d.r]:it.a,opt=k=>k==="a"?right:it.w[+k.slice(1)];const pics=!!right[0];
+ return{q:it.q[l],type:"choice",ccls:it.num?"num":pics?"":"txt",vis:visHtml(it.v)+(it.lab?'<b style="flex-basis:100%;text-align:center;font-size:1.5rem">'+esc(it.lab[l])+'</b>':""),opts:d.o.map(k=>({k,html:optOf(opt(k),it.num),label:opt(k)[L]})),ans:"a",note}}
+let cur=null,lastSig="";
+const G=makeGame({key:GAME.key,nQ:GAME.nQ,renderQ,onLang:draw,tutStart:()=>{G.coach(()=>L2(GAME.tut1[0],GAME.tut1[1]));draw()}});
+/* no repeats: a round never shows the same question twice, and the last 40 questions of each level are kept on this device and avoided */
+let roundSeen=[];const seenKey=()=>"seen."+GAME.key+"."+G.lvl;
+const qSig=d=>JSON.stringify(d,(k,v)=>k==="opts"||k==="o"?undefined:v);
+/* the same question wording also shows at most once a round (true/false counts each sentence) */
+let roundText=[];const qText=d=>{try{const R=GAME.view(d),m=(R.vis||"").match(/class="tfs">([^<]*)/);return R.q+(m?m[1]:"")}catch(e){return""}};
+function renderQ(){G.say("");$("note").textContent="";if(G.qi===0){roundSeen=[];roundText=[]}const recent=G.tut?[]:LS.get(seenKey(),[]);let d,guard=0,sig,tx;
+ do{d=GAME.make(G.lvl,!!G.tut);sig=qSig(d);tx=qText(d);guard++}while(guard<80&&(sig===lastSig||roundSeen.includes(sig)||(guard<60&&roundText.includes(tx))||(guard<40&&recent.includes(sig))));
+ lastSig=sig;roundSeen.push(sig);roundText.push(tx);if(!G.tut)LS.set(seenKey(),recent.filter(x=>x!==sig).concat([sig]).slice(-40));
+ cur={d,got:[],done:false,no:[]};draw()}
+function view(){return GAME.view(cur.d)}
+function draw(){if(!cur)return;const R=view();$("q").textContent=R.q;const v=$("vis");v.innerHTML=R.vis||"";
+ if(R.type==="tap")v.querySelectorAll("[data-k]").forEach(e=>{e.setAttribute("role","button");e.setAttribute("tabindex","0");e.classList.add("tapk");
+  if(cur.done&&e.dataset.k===R.ans)e.classList.add("ok");if(cur.no.includes(e.dataset.k))e.classList.add("no");
+  const go=()=>answer(e.dataset.k,e);e.onclick=go;e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go()}}});
+ if(R.type==="order"){const sl=[...v.querySelectorAll("[data-slot]")];cur.got.forEach((k,i)=>{const o=R.opts.find(x=>x.k===k);if(sl[i]&&o){sl[i].innerHTML=o.html;sl[i].classList.add("f")}})}
+ const ch=$("choices");ch.innerHTML="";ch.className="choices "+(R.ccls||"");
+ (R.opts||[]).forEach(o=>{if(R.type==="tap")return;const b=document.createElement("button");b.type="button";b.className="choice opt";b.dataset.k=o.k;b.innerHTML=o.html;if(o.label)b.setAttribute("aria-label",o.label);
+  const used=(R.type==="order"||R.type==="multi")&&cur.got.includes(o.k);if(used)b.classList.add(R.type==="order"?"used":"ok");
+  if(cur.done&&R.type==="choice"&&o.k===R.ans)b.classList.add("ok");if(cur.no.includes(o.k))b.classList.add("no");
+  b.onclick=()=>answer(o.k,b);ch.appendChild(b)});
+ $("note").textContent=cur.done&&R.note?R.note:"";if(G.tut)tutGlow(R)}
+function want(R){if(R.type==="order")return R.ans[cur.got.length];if(R.type==="multi")return R.ans.find(k=>!cur.got.includes(k));return R.ans}
+function tutGlow(R){if(cur.done){coach.glow([]);return}const k=want(R);const el=R.type==="tap"?document.querySelector('#vis [data-k="'+k+'"]'):document.querySelector('#choices [data-k="'+k+'"]');coach.glow([el])}
+function answer(k,el){if(!cur||cur.done)return;const R=view();
+ if(G.tut&&k!==want(R))return;
+ const ok=R.type==="order"?k===R.ans[cur.got.length]:R.type==="multi"?R.ans.includes(k)&&!cur.got.includes(k):k===R.ans||(R.alt||[]).includes(k);
+ if(!ok){if(R.type==="multi"&&cur.got.includes(k))return;el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),450);if(R.type!=="order"&&!cur.no.includes(k))cur.no.push(k);
+  if(R.type!=="order")el.classList.add("no");if(GAME.onWrong)GAME.onWrong(cur.d,k);G.say(R.wrong||t("tryAgain"),"hmm");return}
+ if(R.type==="order"||R.type==="multi"){cur.got.push(k);G.say("");const need=R.type==="order"?R.ans.length:R.ans.length;if(cur.got.length<need){draw();return}}
+ cur.done=true;cur.no=[];draw();if(GAME.onRight)GAME.onRight(cur.d);G.right()}
+G.renderSetup();applyLang();G.show("setup");
+
+/* Lessons (ትምህርት): taught before a level is played. LES[level] = {goal, steps, ex, words, rem}; LUI = button words. */
+const LES=[{"goal": ["Kinetic theory and the gas laws.", "የኪኔቲክ ንድፈ ሐሳብና የጋዝ ሕጎች።"], "steps": [["Gas particles: far apart, random fast motion, elastic collisions; pressure comes from collisions with the walls.", "የጋዝ ቅንጣቶች፦ ርቀው፣ በዘፈቀደ ፈጣን እንቅስቃሴ፣ ላስቲካዊ ግጭቶች፤ ግፊት ከግድግዳዎቹ ጋር ካሉ ግጭቶች ይመጣል።", ["icon", "1f388"]], ["Boyle P₁V₁ = P₂V₂; Charles V₁/T₁ = V₂/T₂; Gay-Lussac P₁/T₁ = P₂/T₂.", "ቦይል P₁V₁ = P₂V₂፤ ቻርልስ V₁/T₁ = V₂/T₂፤ ጌይ-ሉሳክ P₁/T₁ = P₂/T₂።", ["html", "<div class=\"fbox\">P₁V₁/T₁ = P₂V₂/T₂</div>"]], ["Always use kelvin.", "ሁልጊዜ ኬልቪን ተጠቀሙ።", ["html", "<div class=\"fbox\">K = °C + 273</div>"]]], "ex": ["A gas has V = 4 L at 27 °C and 1 atm. Find V at 127 °C and 2 atm.", "ጋዝ በ27 °C እና 1 atm V = 4 L አለው። በ127 °C እና 2 atm Vን ፈልጉ።", null, [["T₁ = 300 K, T₂ = 400 K.", "T₁ = 300 K፣ T₂ = 400 K።"], ["V₂ = 4 × (1/2) × (400/300).", "V₂ = 4 × (1/2) × (400/300)።"]], "≈ 2.67 L", "≈ 2.67 L"], "words": [["ግፊት", "pressure"], ["መጠነ ይዘት", "volume"], ["ፍጹም የሙቀት መጠን", "absolute temperature"]], "rem": ["Change °C to K first.", "መጀመሪያ °Cን ወደ K ቀይሩ።"], "kidea": ["The combined gas law contains all three laws.", "የተጣመረው የጋዝ ሕግ ሦስቱንም ሕጎች ይይዛል።", ["html", "<div class=\"fbox\">P₁V₁/T₁ = P₂V₂/T₂</div>"]], "mistake": ["Using °C in gas-law calculations.", "በጋዝ ሕግ ስሌቶች ውስጥ °C መጠቀም።"], "practice": [["P × V = 12 at 3 atm. V = ?", "P × V = 12 በ3 atm። V = ?", null, [["12 ÷ 3", "12 ÷ 3"]], "4 L", "4 L"]]}, {"goal": ["The ideal gas equation and gas mixtures.", "የጥሩ ጋዝ እኩልታና የጋዝ ድብልቆች።"], "steps": [["PV = nRT, R = 0.0821 L·atm/(mol·K); at STP 1 mol ≈ 22.4 L.", "PV = nRT፣ R = 0.0821 L·atm/(mol·K)፤ በSTP 1 ሞል ≈ 22.4 L።", ["html", "<div class=\"fbox\">PV = nRT</div>"]], ["Dalton: P_total = P₁ + P₂ + …", "ዳልተን፦ P_ጠቅላላ = P₁ + P₂ + …", ["html", "<div class=\"fbox\">P = ΣPᵢ</div>"]], ["Graham: rate₁/rate₂ = √(M₂/M₁); lighter gases spread faster.", "ግራሃም፦ ፍጥነት₁/ፍጥነት₂ = √(M₂/M₁)፤ ቀላል ጋዞች በፍጥነት ይሰራጫሉ።", ["html", "<div class=\"fbox\">rate ∝ 1/√M</div>"]]], "ex": ["How many moles of gas are in 44.8 L at STP?", "በSTP 44.8 L ውስጥ ስንት ሞል ጋዝ አለ?", null, [["1 mol = 22.4 L.", "1 ሞል = 22.4 L።"], ["44.8 ÷ 22.4.", "44.8 ÷ 22.4።"]], "2 mol", "2 ሞል"], "words": [["ጥሩ ጋዝ", "ideal gas"], ["ከፊል ግፊት", "partial pressure"], ["ስርጭት (diffusion)", "diffusion"]], "rem": ["PV = nRT does it all.", "PV = nRT ሁሉንም ይሠራል።"], "kidea": ["Choose R to match your units (L·atm or J).", "ከአሃዶቻችሁ ጋር የሚስማማ R ምረጡ (L·atm ወይም J)።", ["html", "<div class=\"fbox\">R = 0.0821 or 8.314</div>"]], "mistake": ["Mixing units: litres with R in m³ or kPa.", "አሃዶችን ማደባለቅ፦ ሊትርን ከm³ ወይም kPa R ጋር።"], "practice": [["Total P of 0.3 + 0.5 + 0.2 atm?", "የ0.3 + 0.5 + 0.2 atm ጠቅላላ P?", null, [["Add.", "ደምሩ።"]], "1.0 atm", "1.0 atm"]]}, {"goal": ["Liquids, solids and changes of state.", "ፈሳሾች፣ ጠጣሮችና የሁኔታ ለውጦች።"], "steps": [["Liquids: vapour pressure (rises with temperature), boiling when it equals outside pressure, viscosity, surface tension.", "ፈሳሾች፦ የእንፋሎት ግፊት (በሙቀት መጠን ይጨምራል)፣ ከውጭ ግፊት ጋር ሲእኩል መፍላት፣ ቪስኮሲቲ፣ የወለል ውጥረት።", ["icon", "1f3d4"]], ["Solids: crystalline (ionic, molecular, covalent network, metallic) or amorphous (glass).", "ጠጣሮች፦ ክሪስታላዊ (አዮኒክ፣ ሞለኪውላር፣ የኮቫለንት መረብ፣ የብረት) ወይም አሞርፈስ (መስታወት)።", ["icon", "1f48e"]], ["Changes of state and their names.", "የሁኔታ ለውጦችና ስሞቻቸው።", ["html", "<table style=\"border-collapse:collapse;font-size:1.1rem;font-weight:700;margin:auto\"><tr><th style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">change</th><th style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">name</th></tr><tr><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">solid → liquid</td><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">melting</td></tr><tr><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">liquid → gas</td><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">boiling / evaporation</td></tr><tr><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">solid → gas</td><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">sublimation</td></tr><tr><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">gas → liquid</td><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">condensation</td></tr></table>"]]], "ex": ["Why does food take longer to cook in boiling water in the highlands?", "በደጋማ አካባቢዎች በሚፈላ ውሃ ውስጥ ምግብ ለመብሰል ለምን ብዙ ጊዜ ይወስዳል?", null, [["Lower air pressure → lower boiling point.", "ዝቅተኛ የአየር ግፊት → ዝቅተኛ የመፍያ ነጥብ።"], ["Cooler boiling water cooks slower.", "ቀዝቃዛ የሚፈላ ውሃ በዝግታ ያበስላል።"]], "water boils at a lower temperature, so food heats more slowly", "ውሃ በዝቅተኛ የሙቀት መጠን ይፈላል፤ ስለዚህ ምግቡ በዝግታ ይሞቃል"], "words": [["የእንፋሎት ግፊት", "vapour pressure"], ["ቪስኮሲቲ", "viscosity"], ["ሰብሊሜሽን", "sublimation"]], "rem": ["Pressure down, boiling point down.", "ግፊት ሲወርድ፣ የመፍያ ነጥብ ይወርዳል።"], "kidea": ["A pressure cooker raises the pressure, so water boils hotter and food cooks faster.", "የግፊት ድስት ግፊቱን ያሳድጋል፤ ስለዚህ ውሃ በከፍተኛ ሙቀት ይፈላል፣ ምግብ በፍጥነት ይበስላል።", ["icon", "1f372"]], "mistake": ["Thinking boiling point is fixed at 100 °C everywhere.", "የመፍያ ነጥብ በየቦታው በ100 °C ቋሚ ነው ብሎ ማሰብ።"], "practice": [["Gas → liquid is called…?", "ጋዝ → ፈሳሽ … ይባላል?", null, [["Dew forms this way.", "ጤዛ በዚህ መንገድ ይፈጠራል።"]], "condensation", "ኮንደንሴሽን"]]}, {"goal": ["Unit check: review the whole unit, then test yourself with mixed questions.", "የምዕራፍ መፈተሻ፦ ምዕራፉን በሙሉ ከልሱ፤ ከዚያ በተደባለቁ ጥያቄዎች ራሳችሁን ፈትኑ።"], "steps": [["P₁V₁ = P₂V₂; V/T and P/T constant; kelvin.", "P₁V₁ = P₂V₂፤ V/T እና P/T ቋሚ፤ ኬልቪን።", ["html", "<div class=\"fbox\">P₁V₁/T₁ = P₂V₂/T₂</div>"]], ["PV = nRT; 22.4 L/mol at STP; partial pressures; rate ∝ 1/√M.", "PV = nRT፤ በSTP 22.4 L/mol፤ ከፊል ግፊቶች፤ ፍጥነት ∝ 1/√M።", ["html", "<div class=\"fbox\">PV = nRT</div>"]], ["Vapour pressure and boiling; viscosity; crystalline and amorphous solids.", "የእንፋሎት ግፊትና መፍላት፤ ቪስኮሲቲ፤ ክሪስታላዊና አሞርፈስ ጠጣሮች።", ["html", "<table style=\"border-collapse:collapse;font-size:1.1rem;font-weight:700;margin:auto\"><tr><th style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">change</th><th style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">name</th></tr><tr><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">solid → liquid</td><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">melting</td></tr><tr><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">liquid → gas</td><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">boiling / evaporation</td></tr><tr><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">solid → gas</td><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">sublimation</td></tr><tr><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">gas → liquid</td><td style=\"border:2px solid #D5E3EC;padding:4px 12px;text-align:center\">condensation</td></tr></table>"]]], "ex": ["Moles in 11.2 L at STP?", "በSTP 11.2 L ውስጥ ሞሎች?", null, [["÷ 22.4", "÷ 22.4"]], "0.5 mol", "0.5 ሞል"], "words": [["ግፊት", "pressure"], ["ጥሩ ጋዝ", "ideal gas"], ["የእንፋሎት ግፊት", "vapour pressure"]], "rem": ["Read each question carefully and use the explanations to learn from mistakes.", "እያንዳንዱን ጥያቄ በጥንቃቄ አንብቡ፤ ከስሕተታችሁ ለመማር ማብራሪያዎቹን ተጠቀሙ።"]}],LUI={"learn": ["📖 Learn first", "📖 መጀመሪያ ተማሩ"], "lesson": ["Lesson", "ትምህርት"], "goal": ["What you will learn", "የምትማሩት"], "step": ["Step", "ደረጃ"], "example": ["Worked example", "የተሠራ ምሳሌ"], "showStep": ["Show the next step", "ቀጣዩን ደረጃ አሳይ"], "answer": ["Answer", "መልስ"], "words": ["Key words", "ቁልፍ ቃላት"], "check": ["Check yourself", "ራሳችሁን ፈትሹ"], "checkNote": ["No score — just practice.", "ነጥብ የለም፤ ልምምድ ብቻ ነው።"], "lookBack": ["Not yet. Look back at the lesson, then try again.", "ገና ነው። ትምህርቱን መለስ ብላችሁ ተመልከቱ፤ ከዚያ እንደገና ሞክሩ።"], "right": ["Right!", "ትክክል!"], "remember": ["Remember", "አስታውሱ"], "play": ["▶ Now practise in the game", "▶ አሁን በጨዋታው ተለማመዱ"], "skip": ["I know this — let me play", "ይህን አውቀዋለሁ፤ ልጫወት"], "back": ["Back", "ተመለስ"], "next": ["Next", "ቀጣይ"], "done": ["✓ Lesson done", "✓ ትምህርቱ ተጠናቋል"], "print": ["🖨 Print handout", "🖨 መማሪያውን አትም"], "practice": ["Practice", "ልምምድ"], "key": ["Answer key (for parents and teachers)", "የመልስ ቁልፍ (ለወላጆችና ለመምህራን)"], "name": ["Name", "ስም"], "date": ["Date", "ቀን"], "lessons": ["Lessons", "ትምህርቶች"], "open": ["Open lesson", "ትምህርቱን ክፈቱ"], "circle": ["Circle the right answer.", "ትክክለኛውን መልስ አክብቡ።"], "keyIdea": ["🔑 Key idea", "🔑 ቁልፍ ሐሳብ"], "tryIt": ["✏️ Try it yourself", "✏️ ራሳችሁ ሞክሩ"], "tryNote": ["Work it out on paper first, then check.", "መጀመሪያ በወረቀት ሥሩት፤ ከዚያ አረጋግጡ።"], "showWork": ["Show the working", "አሠራሩን አሳይ"], "mistake": ["⚠️ Common mistake", "⚠️ የተለመደ ስሕተት"], "study": ["📘 Study notes", "📘 የጥናት ማስታወሻ"]};
+const lu=k=>(LUI[k]||[k,k])[LANG==="am"?1:0],tw=x=>x?x[LANG==="am"?1:0]:"";
+(function(){const st=document.createElement("style");st.textContent=`.m46big{flex-basis:100%;text-align:center;font-weight:800;line-height:1.3}.colsum{display:inline-block;text-align:right;font-size:clamp(1.8rem,8vw,2.6rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}.colsum .ln{border-top:4px solid #1F3A4D;margin-top:4px}.pv{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.pv span{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:clamp(1.6rem,7vw,2.4rem);min-width:1.4em;border:2px solid #CFE3EE;border-radius:10px;padding:2px 4px}.pv span small{font-size:.6rem;font-weight:700}.pv span.hl{border-color:#E0533D;background:#FDE2DD;color:#E0533D}
+
+#v-lesson .lhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}#v-lesson .lhead h2{margin:0;flex:1;font-size:1.25rem}
+#v-lesson .ldots{display:flex;gap:6px;justify-content:center;margin:6px 0 12px}#v-lesson .ldots i{width:12px;height:12px;border-radius:50%;background:var(--line)}#v-lesson .ldots i.on{background:var(--leaf2)}
+#v-lesson .lcard{background:var(--surface);border:3px solid var(--line);border-radius:var(--r);padding:18px;min-height:280px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+#v-lesson .lkick{font-weight:800;color:var(--sky3);text-transform:uppercase;letter-spacing:.04em;font-size:.85rem}
+#v-lesson .ltext{font-size:1.3rem;font-weight:700;line-height:1.5;max-width:620px}
+#v-lesson .lvis{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;width:100%}
+#v-lesson .lex{display:grid;gap:8px;width:100%;max-width:560px;text-align:left}
+#v-lesson .lex div{background:#F4FBFF;border-left:6px solid var(--sky2);border-radius:10px;padding:8px 12px;font-weight:700;font-size:1.15rem;animation:lin .35s ease}
+#v-lesson .lex .ans{background:#E4F6E6;border-color:var(--leaf2);font-size:1.3rem}
+#v-lesson .lex div,#v-lesson .ltext,#v-lesson .rem{overflow-wrap:anywhere}
+@keyframes lin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#v-lesson table.lw{border-collapse:collapse;font-size:1.2rem}#v-lesson table.lw td{border:2px solid var(--line);padding:6px 14px}#v-lesson table.lw td:first-child{font-weight:800}
+#v-lesson .rem{background:#FFF8DD;border:3px solid #F5B700;border-radius:18px;padding:14px 18px;font-size:1.35rem;font-weight:800;max-width:600px}
+#v-lesson .chk{width:100%;border-top:2px dashed var(--line);padding-top:10px}#v-lesson .chk .choices{justify-content:center}
+#v-lesson .lnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.learnb.done:after{content:" ✓";color:var(--leaf2)}
+.lesson-print{display:none}
+@media print{body.lprint{background:#fff!important}body.lprint main.wrap,body.lprint .tibeb,body.lprint #party,body.lprint .coach{display:none!important}body.lprint .lesson-print{display:block}
+ .lesson-print{font-size:12pt}.lesson-print h1{font-size:18pt;margin:0 0 4pt}.lesson-print h2{font-size:14pt;margin:12pt 0 4pt;border-bottom:2px solid #F5B700}
+ .lesson-print .pb{page-break-before:always;break-before:page}.lesson-print .lp-step{display:flex;gap:10pt;align-items:center;margin:6pt 0;page-break-inside:avoid}
+ .lesson-print .lp-step .v{flex:0 0 45%}.lesson-print .lp-step .v svg,.lesson-print .lp-q svg{max-width:100%;height:auto;max-height:55mm}
+ .lesson-print .am{font-weight:700}.lesson-print .en{color:#555;font-size:10pt}
+ .lesson-print .lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6pt}.lesson-print .lp-q{page-break-inside:avoid;break-inside:avoid;border:1px solid #ccc;border-radius:8pt;padding:6pt}.lesson-print .lp-q svg{max-height:38mm!important;width:auto!important;max-width:100%}.lesson-print .lp-q .pi{width:40px;height:40px}
+ .lesson-print .lp-opts{display:flex;gap:18pt;flex-wrap:wrap;margin-top:4pt;font-size:13pt}.lesson-print .lp-opts span{display:inline-flex;gap:4pt;align-items:center}
+ .lesson-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;document.head.appendChild(st)})();
+/* drawings used by lessons; each game page supplies the ones it needs (injera, angleSvg, grid…) */
+const LESV={eq:s=>'<div class="m46big" style="font-size:clamp(1.5rem,6vw,2.2rem)">'+String(s).replace(/(\d+)\/(\d+)/g,(m,a,b)=>FR(a,b))+'</div>',
+ icon:k=>img(k,"big"),icons:(...ks)=>'<span style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">'+ks.map(k=>img(k,"md")).join("")+'</span>',html:s=>s,
+ pv:(n,p)=>{const s=String(n),len=s.length,P=[1,10,100,1000,10000,100000];return '<div class="pv">'+s.split("").map((c,i)=>'<span class="'+(i===p?"hl":"")+'">'+c+'<small>'+(typeof N==="function"?N(P[len-1-i]):P[len-1-i])+'</small></span>').join("")+'</div>'},
+ round:(n,p)=>{const lo=Math.floor(n/p)*p,hi=lo+p,x=40+(n-lo)/p*320;return '<svg class="svgvis" viewBox="0 0 400 90"><line x1="40" x2="360" y1="50" y2="50" stroke="#1F3A4D" stroke-width="4"/><line x1="40" x2="40" y1="38" y2="62" stroke="#1F3A4D" stroke-width="4"/><line x1="360" x2="360" y1="38" y2="62" stroke="#1F3A4D" stroke-width="4"/><line x1="200" x2="200" y1="42" y2="58" stroke="#9DB3C4" stroke-width="3"/><text x="40" y="84" text-anchor="middle" font-size="16" font-weight="700">'+N(lo)+'</text><text x="360" y="84" text-anchor="middle" font-size="16" font-weight="700">'+N(hi)+'</text><circle cx="'+x+'" cy="50" r="9" fill="#E0533D"/><text x="'+x+'" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#E0533D">'+N(n)+'</text></svg>'},
+ col:(a,b,op)=>{const F=typeof N==="function"?N:x=>x;return '<div class="colsum">'+F(a)+'<br>'+op+' '+F(b)+'<div class="ln"></div><span class="qm">?</span></div>'},
+ inj:(n,d)=>typeof injera==="function"?injera(n,d):"",inj2:(a,b,c,d)=>typeof injera==="function"?'<div class="two">'+injera(a,b)+injera(c,d)+'</div>':"",
+ grid100:n=>{let s='<svg class="svgvis" viewBox="0 0 220 220" style="max-width:220px">';for(let i=0;i<100;i++)s+='<rect x="'+(10+(i%10)*20)+'" y="'+(10+Math.floor(i/10)*20)+'" width="20" height="20" fill="'+(i<n?"#2D8FC4":"#fff")+'" stroke="#9DB3C4"/>';return s+'</svg>'},
+ ang:d=>typeof angleSvg==="function"?angleSvg(d,true):"",prot:d=>typeof protractor==="function"?protractor(d):"",
+ tri:k=>typeof triSvg==="function"?triSvg(k==="equi"?[[160,25],[60,198],[260,198]]:k==="isos"?[[160,25],[90,198],[230,198]]:[[110,30],[40,198],[280,198]],k==="equi"?["6 cm","6 cm","6 cm"]:k==="isos"?["5 cm","8 cm","5 cm"]:["4 cm","7 cm","6 cm"]):"",
+ triang:(a,b)=>typeof triSvg==="function"?triSvg([[150,30],[40,198],[280,198]],null,[(180-a-b)+"°",a+"°",b+"°"].map((x,i)=>i===0?"?":x)):"",
+ quad:k=>typeof QUAD!=="undefined"?'<svg class="svgvis" viewBox="0 0 320 220" style="max-width:300px"><path d="'+QUAD[k]+'" fill="#DCEFFB" stroke="#1F3A4D" stroke-width="4" stroke-linejoin="round"/></svg>':"",
+ solid:k=>typeof SOLID!=="undefined"?'<svg class="svgvis" viewBox="0 0 320 210" style="max-width:280px">'+SOLID[k][1]+'</svg>':"",
+ grid:(w,h,f)=>typeof grid==="function"?grid(w,h,!!f):"",box:(l,w,h)=>typeof box==="function"?box(l,w,h):"",
+ clock:t=>'<span class="clk">'+t+'</span>',tally:n=>typeof tally==="function"?tally(n):"",
+ bars:()=>typeof bars==="function"&&typeof ANIM!=="undefined"?bars(ANIM.slice(0,4),[7,3,5,2],1):"",
+ scale:(l,r)=>typeof scale==="function"?scale(l,r,0):"",
+ array:(r,c)=>{let s='<svg class="svgvis" viewBox="0 0 '+(c*30+20)+' '+(r*30+20)+'" style="max-width:'+Math.min(360,c*30+20)+'px">';for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+='<circle cx="'+(25+j*30)+'" cy="'+(25+i*30)+'" r="11" fill="#F5B700"/>';return s+'</svg>'}};
+function lvis(v){if(!v)return"";const f=LESV[v[0]]||(typeof LVX!=="undefined"&&LVX[v[0]]);try{return f?f(...v.slice(1)):""}catch(e){return""}}
+const lesDone=l=>LS.get("les."+GAME.key+"."+l,false);
+let LS_={l:0,p:0,fromStart:false,exN:0,chk:null};
+function lesPages(l){const x=LES[l];const P=[{k:"goal"}];x.steps.forEach((s,i)=>P.push({k:"step",i}));if(x.kidea)P.push({k:"kidea"});P.push({k:"ex"});(x.practice||[]).forEach((p,i)=>P.push({k:"prac",i}));if(x.mistake)P.push({k:"mist"});if(x.words&&x.words.length)P.push({k:"words"});P.push({k:"check"});P.push({k:"rem"});return P}
+function ensureLessonView(){if($("v-lesson"))return;const s=document.createElement("section");s.id="v-lesson";s.hidden=true;
+ s.innerHTML='<div class="lhead"><span style="font-size:1.8rem">📖</span><h2 id="lTitle"></h2></div><div class="ldots" id="lDots"></div><div class="lcard" id="lCard"></div><div class="lnav"><button class="btn ghost" type="button" id="lBack"></button><button class="btn ghost sm" type="button" id="lSkip"></button><button class="btn go" type="button" id="lNext"></button></div>';
+ $("v-play").after(s);const pr=document.createElement("div");pr.className="lesson-print";pr.id="lPrint";document.body.appendChild(pr);
+ $("lBack").onclick=()=>{if(LS_.p>0){LS_.p--;LS_.exN=0;drawLesson()}else closeLesson()};$("lNext").onclick=()=>{const P=lesPages(LS_.l);if(LS_.p<P.length-1){LS_.p++;LS_.exN=0;LS_.chk=null;drawLesson()}else finishLesson()};
+ $("lSkip").onclick=()=>{LS.set("les."+GAME.key+"."+LS_.l,"skip");G.lvl=LS_.l;closeLesson(true)}}
+function openLesson(l,fromStart){ensureLessonView();LS_={l,p:0,fromStart:!!fromStart,exN:0,chk:null};$("v-setup").hidden=true;$("v-play").hidden=true;$("v-lesson").hidden=false;drawLesson();window.scrollTo(0,0);track("lesson-open",{game:GAME.key,level:l+1})}
+function closeLesson(play){$("v-lesson").hidden=true;if(play)startOrig();else{G.show("setup");addLearn()}}
+function finishLesson(){LS.set("les."+GAME.key+"."+LS_.l,true);track("lesson-done",{game:GAME.key,level:LS_.l+1});G.lvl=LS_.l;$("v-lesson").hidden=true;startOrig()}
+function drawLesson(){const x=LES[LS_.l],P=lesPages(LS_.l),pg=P[LS_.p],lvName=t("levels")[LS_.l]?t("levels")[LS_.l][0]:"";
+ $("lTitle").textContent=lu("lesson")+" · "+lvName;$("lDots").innerHTML=P.map((_,i)=>'<i class="'+(i<=LS_.p?"on":"")+'"></i>').join("");
+ const c=$("lCard");let h="";
+ if(pg.k==="goal")h='<div class="lkick">'+esc(lu("goal"))+'</div><div class="ltext">'+esc(tw(x.goal))+'</div><div class="lvis">'+lvis(x.steps[0][2])+'</div>';
+ if(pg.k==="step"){const s=x.steps[pg.i];h='<div class="lkick">'+esc(lu("step"))+' '+(pg.i+1)+'</div><div class="ltext">'+esc(tw(s))+'</div><div class="lvis">'+lvis(s[2])+'</div>'}
+ if(pg.k==="ex"){const e=x.ex,steps=e[3],n=LS_.exN;h='<div class="lkick">'+esc(lu("example"))+'</div><div class="ltext">'+esc(LANG==="am"?e[1]:e[0])+'</div><div class="lvis">'+lvis(e[2])+'</div><div class="lex">'+
+   steps.slice(0,n).map((s,i)=>'<div>'+(i+1)+'. '+esc(tw(s))+'</div>').join("")+(n>=steps.length?'<div class="ans">'+esc(lu("answer"))+': '+esc(LANG==="am"?e[5]:e[4])+'</div>':'')+'</div>'+
+   (n<steps.length?'<button class="btn sun" type="button" id="exMore">'+esc(lu("showStep"))+'</button>':'')}
+ if(pg.k==="kidea")h='<div class="lkick">'+esc(lu("keyIdea"))+'</div><div class="ltext">'+esc(tw(x.kidea))+'</div><div class="lvis">'+lvis(x.kidea[2])+'</div>';
+ if(pg.k==="prac"){const e=x.practice[pg.i],steps=e[3],n=LS_.exN;h='<div class="lkick">'+esc(lu("tryIt"))+(x.practice.length>1?' '+(pg.i+1):'')+'</div><div class="ltext">'+esc(LANG==="am"?e[1]:e[0])+'</div><div class="lvis">'+lvis(e[2])+'</div><div class="muted">'+esc(lu("tryNote"))+'</div><div class="lex">'+
+   steps.slice(0,n).map((s,i)=>'<div>'+(i+1)+'. '+esc(tw(s))+'</div>').join("")+(n>=steps.length?'<div class="ans">'+esc(lu("answer"))+': '+esc(LANG==="am"?e[5]:e[4])+'</div>':'')+'</div>'+
+   (n<steps.length?'<button class="btn sun" type="button" id="exMore">'+esc(lu(n===0?"showWork":"showStep"))+'</button>':'')}
+ if(pg.k==="mist")h='<div class="lkick">'+esc(lu("mistake"))+'</div><div class="rem" style="background:#FDECEA;border-color:#E0533D">'+esc(tw(x.mistake))+'</div>';
+ if(pg.k==="words")h='<div class="lkick">'+esc(lu("words"))+'</div><table class="lw">'+x.words.map(w=>'<tr><td>'+esc(w[0])+'</td><td>'+esc(w[1])+'</td></tr>').join("")+'</table>';
+ if(pg.k==="check"){if(!LS_.chk)LS_.chk=[0,1].map(()=>checkQ(LS_.l));h='<div class="lkick">'+esc(lu("check"))+'</div><div class="muted">'+esc(lu("checkNote"))+'</div>'+LS_.chk.map((q,i)=>chkHtml(q,i)).join("")}
+ if(pg.k==="rem")h='<div class="lkick">'+esc(lu("remember"))+'</div><div class="rem">'+esc(tw(x.rem))+'</div><button class="btn ghost" type="button" id="lPrintB">'+esc(lu("print"))+'</button>';
+ c.innerHTML=h;
+ const more=$("exMore");if(more)more.onclick=()=>{LS_.exN++;drawLesson()};const pb=$("lPrintB");if(pb)pb.onclick=()=>printLesson(LS_.l);
+ c.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.ck.split("|");const q=LS_.chk[+i];if(q.got)return;if(k===q.R.ans||(q.R.alt||[]).includes(k)){q.got=true;q.msg="right"}else{q.no=(q.no||[]).concat(k);q.msg="no"}drawLesson()});
+ c.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{LS_.p=1;drawLesson()});
+ $("lBack").textContent="← "+lu("back");
+ $("lNext").textContent=LS_.p<P.length-1?lu("next")+" →":lu("play");
+ $("lSkip").hidden=!(LS_.fromStart&&LS_.p===0);$("lSkip").textContent=lu("skip")}
+function checkQ(l){for(let i=0;i<20;i++){const d=GAME.make(l,false),R=GAME.view(d);if(R.type==="choice")return{d,R}}return{d:null,R:{q:"",opts:[],ans:""}}}
+function chkHtml(q,i){const R=q.R;return '<div class="chk"><div class="ltext" style="font-size:1.1rem">'+esc(R.q)+'</div><div class="vis" style="border:0;box-shadow:none;min-height:0">'+(R.vis||"")+'</div><div class="choices '+(R.ccls||"")+'">'+
+ R.opts.map(o=>'<button class="choice opt'+(q.got&&o.k===R.ans?" ok":"")+((q.no||[]).includes(o.k)?" no":"")+'" type="button" data-ck="'+i+'|'+esc(o.k)+'">'+o.html+'</button>').join("")+'</div>'+
+ (q.msg==="right"?'<div class="note">'+esc(lu("right"))+(R.note?" "+esc(R.note):"")+'</div>':q.msg==="no"?'<div class="note" style="color:#C0392B">'+esc(lu("lookBack"))+' <button class="btn ghost sm" type="button" data-goto="1">↩ '+esc(lu("step"))+' 1</button></div>':"")+'</div>'}
+/* printable handout: the lesson in both languages, 10 practice questions, then the answer key */
+function printLesson(l){const x=LES[l],lvn=PAGE_T.am.levels[l][0]+" · "+PAGE_T.en.levels[l][0],B=(p)=>'<div class="am">'+esc(p[1])+'</div><div class="en">'+esc(p[0])+'</div>';
+ const saveL=LANG;let h='<h1>📖 '+esc(PAGE_T.am.title)+' · '+esc(PAGE_T.en.title)+'</h1><div>'+esc(lvn)+'</div><div style="margin:6pt 0">'+esc(LUI.name[1])+' / '+esc(LUI.name[0])+': ____________________ &nbsp; '+esc(LUI.date[1])+' / '+esc(LUI.date[0])+': __________</div>';
+ h+='<h2>'+esc(LUI.goal[1])+' · '+esc(LUI.goal[0])+'</h2>'+B(x.goal);
+ x.steps.forEach((s,i)=>{h+='<div class="lp-step"><div style="flex:1"><b>'+(i+1)+'.</b> '+B(s)+'</div><div class="v">'+lvis(s[2])+'</div></div>'});
+ if(x.kidea)h+='<h2>'+esc(LUI.keyIdea[1])+' · '+esc(LUI.keyIdea[0])+'</h2><div class="lp-step"><div style="flex:1">'+B(x.kidea)+'</div><div class="v">'+lvis(x.kidea[2])+'</div></div>';
+ const e=x.ex;h+='<h2>'+esc(LUI.example[1])+' · '+esc(LUI.example[0])+'</h2><div class="lp-step"><div style="flex:1">'+B([e[0],e[1]])+e[3].map((s,i)=>'<div>'+(i+1)+'. '+esc(s[1])+' <span class="en">'+esc(s[0])+'</span></div>').join("")+'<div><b>'+esc(LUI.answer[1])+': '+esc(e[5])+'</b> <span class="en">'+esc(e[4])+'</span></div></div><div class="v">'+lvis(e[2])+'</div></div>';
+ (x.practice||[]).forEach(p=>{h+='<h2>'+esc(LUI.tryIt[1])+' · '+esc(LUI.tryIt[0])+'</h2><div class="lp-step"><div style="flex:1">'+B([p[0],p[1]])+p[3].map((s,i)=>'<div>'+(i+1)+'. '+esc(s[1])+' <span class="en">'+esc(s[0])+'</span></div>').join("")+'<div><b>'+esc(LUI.answer[1])+': '+esc(p[5])+'</b> <span class="en">'+esc(p[4])+'</span></div></div><div class="v">'+lvis(p[2])+'</div></div>'});
+ if(x.mistake)h+='<h2>'+esc(LUI.mistake[1])+' · '+esc(LUI.mistake[0])+'</h2>'+B(x.mistake);
+ if(x.words&&x.words.length)h+='<h2>'+esc(LUI.words[1])+' · '+esc(LUI.words[0])+'</h2>'+x.words.map(w=>'<span style="display:inline-block;margin:2pt 10pt 2pt 0"><b>'+esc(w[0])+'</b> — '+esc(w[1])+'</span>').join("");
+ h+='<h2>'+esc(LUI.remember[1])+' · '+esc(LUI.remember[0])+'</h2>'+B(x.rem);
+ const qs=[];for(let i=0;i<40&&qs.length<10;i++){const q=checkQ(l);if(q.d&&!qs.some(z=>JSON.stringify(z.d)===JSON.stringify(q.d)))qs.push(q)}
+ const L=["A","B","C","D"];h+='<div class="pb"></div><h2>'+esc(LUI.practice[1])+' · '+esc(LUI.practice[0])+'</h2><div class="en">'+esc(LUI.circle[1])+' '+esc(LUI.circle[0])+'</div>';
+ h+='<div class="lp-grid">';qs.forEach((q,i)=>{h+='<div class="lp-q"><b>'+(i+1)+'. '+esc(q.R.q)+'</b><div>'+(q.R.vis||"")+'</div><div class="lp-opts">'+q.R.opts.map((o,j)=>'<span>'+L[j]+') '+o.html+'</span>').join("")+'</div></div>'});h+='</div>';
+ h+='<div class="pb"></div><h2>'+esc(LUI.key[1])+' · '+esc(LUI.key[0])+'</h2>'+qs.map((q,i)=>{const j=q.R.opts.findIndex(o=>o.k===q.R.ans);return '<div>'+(i+1)+'. '+L[j]+') '+q.R.opts[j].html+(q.R.note?' <span class="en">— '+esc(q.R.note)+'</span>':'')+'</div>'}).join("");
+ $("lPrint").innerHTML=h;document.body.classList.add("lprint");track("lesson-print",{game:GAME.key,level:l+1});setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("lprint"),600)},80)}
+/* setup screen: a Learn first button; Start opens the lesson the first time */
+const startOrig=$("startBtn").onclick;
+function addLearn(){let b=$("learnBtn");if(!LES[G.lvl]){if(b)b.hidden=true;return}if(!b){b=document.createElement("button");b.type="button";b.id="learnBtn";b.className="btn sun learnb";$("startBtn").before(b);b.onclick=()=>openLesson(G.lvl,false)}
+ b.hidden=false;b.textContent=lu("learn");b.classList.toggle("done",lesDone(G.lvl)===true)}
+const _gshow=G.show;G.show=v=>{if($("v-lesson"))$("v-lesson").hidden=true;_gshow(v);if(v==="setup")addLearn()};
+$("startBtn").onclick=()=>{if(LES[G.lvl]&&!lesDone(G.lvl))openLesson(G.lvl,true);else startOrig()};
+$("levels").addEventListener("click",()=>setTimeout(addLearn,0));onLang.push(()=>{addLearn();if($("v-lesson")&&!$("v-lesson").hidden)drawLesson()});addLearn();
+(function(){const q=new URLSearchParams(location.search).get("learn");if(q!=null&&LES[+q]){G.lvl=+q;openLesson(+q,false)}})();
+
+/* animated drawings: ↻ plays again; with reduced motion the finished picture shows (and ↻ still plays it on request) */
+(function(){const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const st=document.createElement("style");st.textContent='.animw{position:relative;display:block;width:100%;margin:0 auto}.animw svg{display:block;width:100%;max-width:100%;height:auto}.replay{position:absolute;right:2px;top:2px;width:38px;height:38px;border-radius:50%;border:2px solid var(--line,#D5E3EC);background:#fff;font-size:1.2rem;font-weight:800;color:#1F3A4D;cursor:pointer;line-height:1}.replay:focus-visible{outline:3px solid #2D8FC4}.fbox{display:inline-block;background:#FFF8DD;border:3px solid #F5B700;border-radius:14px;padding:10px 18px;font-size:clamp(1.2rem,5vw,1.6rem);font-weight:800;text-align:center}.fbox small{display:block;font-size:.85rem;font-weight:600;color:#5B7083;margin-top:4px}@media print{.replay{display:none}}';document.head.appendChild(st);
+ function fix(){document.querySelectorAll("svg.anim:not([data-ok])").forEach(s=>{s.setAttribute("data-ok","1");if(RM&&s.setCurrentTime){try{s.setCurrentTime(60);s.pauseAnimations()}catch(e){}}})}
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".replay");if(!b)return;const s=b.parentNode.querySelector("svg");if(!s)return;const c=s.cloneNode(true);c.setAttribute("data-ok","1");s.replaceWith(c);if(typeof track==="function")track("anim-replay",{})});
+ new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});fix()})();
+
+(function(){const a=document.createElement("a");a.className="btn ghost studyb";a.href="../study/index.html#"+SCI.key;const set=()=>{a.textContent=lu("study")};set();$("startBtn").parentNode.appendChild(a);onLang.push(set);a.addEventListener("click",()=>{if(typeof track==="function")track("study-open",{game:SCI.key})})})();
+
+</script>
+<script>(function(){var P=window.GKP||{};
+var T={en:{back:"Back",top:"Top",done:"✓ Round complete"},am:{back:"ተመለሱ",top:"ወደ ላይ",done:"✓ ዙሩ ተጠናቋል"}};
+function lg(){return (document.documentElement.lang||"en").indexOf("am")===0?"am":"en"}
+function tr(){var L=T[lg()];document.querySelectorAll("[data-gk]").forEach(function(e){e.textContent=L[e.getAttribute("data-gk")]})}
+function vis(id){var e=document.getElementById(id);return e&&!e.hidden}
+window.gkBack=function(){try{
+ if(typeof window.gkBackHook==="function"&&window.gkBackHook())return;
+ if(vis("v-lesson")&&typeof closeLesson==="function"){closeLesson(false);return}
+ if(vis("v-play")&&document.getElementById("v-setup")){var b=document.getElementById("backBtn");if(b){b.click();return}}
+}catch(e){}location.href=P.up||"../index.html"};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-gkback]");if(b){e.preventDefault();window.gkBack()}
+ var u=e.target.closest("[data-gktop]");if(u){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
+if(typeof window.party==="function"){var _p=window.party;window.party=function(a,b,c){if(window.GK_BAND>=4)a=T[lg()].done;return _p.call(this,a,b,c)}}
+new MutationObserver(tr).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});tr()})();</script>
+<script src="../fx.js"></script>
+</body>
+</html>

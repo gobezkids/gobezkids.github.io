@@ -1,0 +1,91 @@
+/* gk-v60 · the two new looks: Aurora Day (data-fx="day") and Night Orbit (data-fx="night").
+   Only colours and surfaces change; grade-band sizes, games and notes stay the same. Screen only: printing stays plain. */
+@media screen{
+html[data-fx="day"]{--sky:#DCE9FF;--sky2:#7F95FF;--sky3:#4B5BFF;--sun:#FFD54A;--sun2:#F0B400;--leaf:#2FC07A;--leaf2:#14945A;--ink:#18204A;--muted:#525C86;
+ --bg:#F5F8FF;--surface:#FFFFFF;--line:#DCE2FF;--red:#E5484D;--fxg:linear-gradient(135deg,#4B5BFF,#00A9C2);--fxglow:rgba(75,91,255,.33);
+ --fxcard:rgba(255,255,255,.86);--fxbd:rgba(110,125,255,.24);--fxsh:0 10px 30px rgba(75,91,255,.12);--fxpress:#EEF0FF;--fxsoft:#F3F5FF;color-scheme:light}
+html[data-fx="night"]{--sky:#23306E;--sky2:#6E8BFF;--sky3:#7FD8FF;--sun:#FFC93C;--sun2:#E0A800;--leaf:#3DDC97;--leaf2:#2BB47A;--ink:#EEF2FF;--muted:#AEB8E4;
+ --bg:#0C1130;--surface:#1A2150;--line:rgba(150,170,255,.30);--red:#FF7A85;--fxg:linear-gradient(135deg,#7C5CFF,#16B8D8);--fxglow:rgba(124,92,255,.5);
+ --fxcard:rgba(30,38,92,.78);--fxbd:rgba(150,170,255,.30);--fxsh:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);--fxpress:rgba(124,92,255,.30);--fxsoft:#151C48;color-scheme:dark}
+html[data-fx] body{color:var(--ink);background-color:var(--bg)!important;background-attachment:fixed!important}
+html[data-fx="day"] body{background-image:radial-gradient(60% 40% at 8% 0%,#CFF6EA 0%,transparent 70%),radial-gradient(55% 40% at 100% 8%,#E6DDFF 0%,transparent 70%),radial-gradient(70% 50% at 50% 100%,#D6EBFF 0%,transparent 70%)!important}
+html[data-fx="night"] body{background-image:radial-gradient(55% 35% at 0% 0%,rgba(124,92,255,.42) 0%,transparent 70%),radial-gradient(50% 40% at 100% 30%,rgba(34,211,238,.24) 0%,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='20' r='1' opacity='.7'/%3E%3Ccircle cx='90' cy='44' r='.8' opacity='.5'/%3E%3Ccircle cx='140' cy='12' r='1.2' opacity='.6'/%3E%3Ccircle cx='60' cy='110' r='.9' opacity='.5'/%3E%3Ccircle cx='130' cy='130' r='1' opacity='.7'/%3E%3Ccircle cx='30' cy='150' r='.7' opacity='.4'/%3E%3C/g%3E%3C/svg%3E")!important}
+html.fxfade body,html.fxfade .panel,html.fxfade .btn,html.fxfade .game,html.fxfade .choice{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s}
+html[data-fx] a:not([class]){color:var(--sky3)}
+/* the Ethiopian colours as a glowing line */
+html[data-fx] .tibeb{height:6px!important;background:linear-gradient(90deg,#1FAA59 0 33.3%,#FFC93C 33.3% 66.6%,#F0533D 66.6%)!important;box-shadow:0 0 12px rgba(255,201,60,.5)}
+html[data-fx] .news{background:var(--fxg)!important;color:#fff}
+html[data-fx] .hero svg{filter:drop-shadow(0 0 16px rgba(255,201,60,.7))}
+html[data-fx] .hero h1{background:linear-gradient(90deg,#14945A,#4B5BFF 55%,#00A9C2);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-fx="night"] .hero h1{background-image:linear-gradient(90deg,#5BE7A9,#A996FF 55%,#7FD8FF)}
+html[data-fx] .hero h1 *{color:transparent}
+/* cards */
+html[data-fx] :is(.panel,.inst,.soonbox,.notesb,.game,.coach,.units a,.sn,.card,.lessonbox,.lcard){background:var(--fxcard)!important;border:1px solid var(--fxbd)!important;box-shadow:var(--fxsh)!important;color:var(--ink)}
+html[data-fx] .coach{border-left:6px solid var(--sun)!important}
+html[data-fx] .party{background:rgba(12,17,48,.55)}
+html[data-fx] .party .bx{background:var(--surface)!important;border:2px solid var(--sun)!important;box-shadow:0 0 40px var(--fxglow)}
+/* buttons */
+html[data-fx] .btn{box-shadow:0 3px 10px rgba(40,50,140,.10)}
+html[data-fx] .btn.ghost{background:var(--fxcard)!important;border:1.5px solid var(--fxbd)!important;color:var(--ink)!important}
+html[data-fx] :is(.btn.go,.btn.sky){background:var(--fxg)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 20px var(--fxglow)!important}
+html[data-fx] .btn.sun{background:linear-gradient(135deg,#FFE27A,#FFB938)!important;color:#2A1E00!important;border-color:transparent!important}
+html[data-fx] :is(.seg button,.levels button,.rate button){background:var(--fxcard)!important;border:1.5px solid var(--fxbd)!important;color:var(--ink)!important;box-shadow:0 3px 10px rgba(40,50,140,.08)!important}
+html[data-fx] :is(.seg button,.levels button)[aria-pressed="true"]{background:var(--fxpress)!important;border-color:var(--sky3)!important;box-shadow:0 0 0 3px var(--fxglow)!important}
+html[data-fx] .levels button span{color:var(--muted)!important}
+html[data-fx] .stars{border:none!important;background:linear-gradient(135deg,#FFE27A,#FFB938)!important;color:#3A2A00!important;box-shadow:0 4px 14px rgba(255,185,56,.45)}
+html[data-fx] .prog i{background:var(--fxsoft)!important;border-color:var(--fxbd)!important}
+html[data-fx] .prog i.on{background:var(--sun)!important;border-color:var(--sun2)!important;box-shadow:0 0 10px rgba(255,201,60,.6)}
+html[data-fx] .voice{background:var(--fxcard)}
+/* answers */
+html[data-fx] .choice:not(.ok){background:linear-gradient(180deg,#FFE27A,#FFC93C)!important;box-shadow:0 5px 0 #E0A800,0 10px 22px rgba(255,185,56,.30)!important;color:#2A1E00!important}
+html[data-fx] .choice.ok{background:linear-gradient(180deg,#3DDC97,#14945A)!important;box-shadow:0 5px 0 #0E7A48,0 0 22px rgba(61,220,151,.5)!important;color:#fff!important}
+html[data-fx]:is([data-band="3"],[data-band="4"]) .choice:not(.ok){background:var(--fxcard)!important;border:1.5px solid var(--fxbd)!important;box-shadow:0 4px 0 var(--fxbd),0 8px 20px rgba(40,50,140,.10)!important;color:var(--ink)!important}
+html[data-fx="night"]:is([data-band="3"],[data-band="4"]) .choice:not(.ok){border-color:rgba(127,216,255,.45)!important;box-shadow:0 0 16px rgba(34,211,238,.20),0 4px 0 #070B22!important}
+html[data-fx] .slot{background:var(--fxsoft)!important}
+html[data-fx] .slot.f{border-color:var(--leaf2)!important}
+html[data-fx] .msg.yay,html[data-fx] .note{color:var(--leaf2)}
+/* pictures and diagrams always sit on a light card, so they read the same in both looks */
+html[data-fx] .vis{background:#FFFFFF!important;border:1px solid var(--fxbd)!important;box-shadow:var(--fxsh)!important}
+html[data-fx="night"] .vis{--ink:#1F2A55;--muted:#4F5A82;--line:#DCE2FF;--surface:#FFFFFF;--sky3:#3B4BDB;--leaf2:#14945A;--fxsoft:#F3F5FF;--fxcard:#FFFFFF;--fxbd:#C9D0FF;color:#1F2A55;box-shadow:0 0 26px rgba(127,216,255,.22)!important}
+html[data-fx="night"] .vis .choice:not(.ok){color:#1F2A55!important}
+/* pages that draw their own light cards: in the dark look, text on them stays dark */
+html[data-fx="night"][data-pg="chart"] .w,
+html[data-fx="night"][data-pg="notes"] .tile,
+html[data-fx="night"][data-pg="notes"] .q,
+html[data-fx="night"][data-pg="notes"] .facts div,
+html[data-fx="night"][data-pg="turtle"] .chfc,
+html[data-fx="night"][data-pg="turtle"] .chip,
+html[data-fx="night"][data-pg="turtle"] .ch,
+html[data-fx="night"][data-pg="turtle"] code,
+html[data-fx="night"][data-pg="days"] .ep,
+html[data-fx="night"][data-pg="days"] .in,
+html[data-fx="night"][data-pg="days"] .n,
+html[data-fx="night"][data-pg="index"] em,
+html[data-fx="night"][data-pg="abc"] .fa,
+html[data-fx="night"][data-pg="study"] .box,
+html[data-fx="night"][data-pg="study"] .psg,
+html[data-fx="night"][data-pg="study"] .work,
+html[data-fx="night"][data-pg="study"] .units a.on,
+html[data-fx="night"][data-pg="ltrain"] .fam,
+html[data-fx="night"][data-pg="sentence"] .flower{
+ --ink:#1F2A55;--muted:#4F5A82;--line:#DCE2FF;--surface:#FFFFFF;--sky3:#3B4BDB;--leaf2:#14945A;--fxsoft:#F3F5FF;--fxcard:#FFFFFF;--fxbd:#C9D0FF;color:#1F2A55}
+/* notes: lesson titles in a solid deep blue on their white cards, in both looks */
+html[data-fx][data-pg="notes"] .lesi{background:#FFFFFF!important;color:#1F2A55!important}
+html[data-fx][data-pg="notes"] .lesi b{color:#2338B8!important}
+html[data-fx][data-pg="notes"] .lesi small{color:#4F5A82!important}
+html[data-fx][data-pg="notes"] .lesi .go{color:#0E7A48!important}
+/* home: the Grade 11–12 stream headings */
+html[data-fx] .stream{background:var(--fxcard)!important;border:1px solid var(--fxbd);border-left:6px solid var(--sky3)!important;color:var(--ink)!important;box-shadow:var(--fxsh)}
+html[data-fx] .stream b{color:var(--ink)!important}html[data-fx] .stream small{color:var(--muted)!important}
+html[data-fx]:is([data-band="1"],[data-band="2"]) .choice:not(.ok){--muted:#5A4A10}
+html[data-fx][data-pg="notes"] .lesi .n{background:#3B4BDB!important;color:#fff!important}
+html[data-fx] .fbox small{color:var(--muted)!important}
+/* formula boxes and code */
+html[data-fx] .fbox{background:var(--fxsoft)!important;border-color:var(--sky2)!important;color:var(--ink)!important}
+html[data-fx="night"] .vis .fbox{background:#F3F5FF!important;color:#1F2A55!important}
+/* the ☀️/🌙 switch */
+.fxsw{min-width:46px;padding:6px 10px!important;font-size:1.2rem!important}
+html:not([data-fx]) .fxsw{display:none!important}
+html[data-fx] .foot{color:var(--muted)}
+}
+@media screen and (prefers-reduced-motion:reduce){html.fxfade *{transition:none!important}}

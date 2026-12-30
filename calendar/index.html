@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-pg="calendar" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -189,6 +189,37 @@ window.GKP=P;window.gkLook=function(g){var o=rd("look",{})||{},d=document.docume
  if(g==null){var s=rd("grade",0);g=P.g&&P.g.length?(P.g.indexOf(s)>=0?s:P.g[0]):(typeof s==="number"&&s>0?s:1)}
  var st=o.st&&o.st!=="auto"?+o.st:band(g);d.setAttribute("data-band",String(st));d.setAttribute("data-bg",o.bg||"solid");window.GK_BAND=st;return st};
 gkLook()})();</script>
+<link rel="canonical" href="https://www.gobezkids.com/calendar/"><link rel="stylesheet" id="gkFx" href="../fx.css"><script>(function(){var d=document.documentElement,W="https://www.gobezkids.com";
+function rd(k,v){try{var x=localStorage.getItem("gk."+k);return x==null?v:JSON.parse(x)}catch(e){return v}}
+/* Only plain progress values travel: numbers, true/false and short simple words. No typed text, nothing that could become page code. */
+function safe(v,n){if(n>4)return false;if(v===null||typeof v==="boolean")return true;if(typeof v==="number")return isFinite(v);
+ if(typeof v==="string")return /^[A-Za-z0-9 _.\-]{0,60}$/.test(v);
+ if(Array.isArray(v)){if(v.length>200)return false;for(var i=0;i<v.length;i++)if(!safe(v[i],n+1))return false;return true}
+ if(typeof v==="object"){var c=0;for(var k in v){if(++c>300||!/^[A-Za-z0-9_.\-]{1,60}$/.test(k)||!safe(v[k],n+1))return false}return true}return false}
+var okKey=function(k){return /^gk\.[A-Za-z0-9_.\-]{1,60}$/.test(k)||k==="games.countingOff"};
+try{
+ /* 1 · the old address: take the child's stars along to www.gobezkids.com (online only; offline the old app keeps working) */
+ if(location.hostname==="gobezkids.github.io"&&navigator.onLine!==false){var o={},n=0;
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!okKey(k))continue;try{var v=JSON.parse(localStorage.getItem(k));if(safe(v,0)&&n<1500){o[k]=v;n++}}catch(e){}}
+  o["#"]=location.hash.slice(0,80);var s=encodeURIComponent(JSON.stringify(o));if(s.length>60000)s=encodeURIComponent(JSON.stringify({"#":o["#"]}));
+  location.replace(W+location.pathname+location.search+"#gkmove="+s);return}
+ /* 2 · the new address: save what came with the link, keep anything already here, then tidy the address bar */
+ if(location.hash.indexOf("#gkmove=")===0){var m=JSON.parse(decodeURIComponent(location.hash.slice(8))),h="";
+  if(m&&typeof m==="object"&&!Array.isArray(m)){for(var k2 in m){if(k2==="#"){if(typeof m[k2]==="string"&&/^#[A-Za-z0-9_.=&\-]{0,79}$/.test(m[k2]))h=m[k2];continue}
+    if(okKey(k2)&&safe(m[k2],0)&&localStorage.getItem(k2)==null)localStorage.setItem(k2,JSON.stringify(m[k2]))}
+   localStorage.setItem("gk.moved",JSON.stringify(1))}
+  history.replaceState(null,"",location.pathname+location.search+h)}
+}catch(e){try{if(location.hash.indexOf("#gkmove=")===0)history.replaceState(null,"",location.pathname+location.search)}catch(e2){}}
+/* the Look panel is retired (gk-v61): clear any old saved choice so no phone is stuck on a style it can no longer change */
+try{if(localStorage.getItem("gk.look")!=null){localStorage.removeItem("gk.look");if(window.gkLook)gkLook()}}catch(e){}
+/* 3 · which look: Classic (parents' choice), or the light/dark switch (the child's choice, else the phone's setting). Kept on this device only. */
+window.gkFx=function(){var o=rd("look",{})||{},t=null;if(o.fx!=="classic"){t=rd("theme",null);if(t!=="day"&&t!=="night")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}
+ if(t)d.setAttribute("data-fx",t);else d.removeAttribute("data-fx");
+ var mt=document.querySelector('meta[name="theme-color"]');if(!mt){mt=document.createElement("meta");mt.name="theme-color";document.head.appendChild(mt)}
+ mt.content=t==="night"?"#0C1130":t==="day"?"#EEF1FF":"#6EC6F0";return t};
+gkFx();var g=window.gkLook;if(g&&!g.fx){window.gkLook=function(x){var r=g(x);gkFx();return r};window.gkLook.fx=1}
+})();
+</script>
 </head>
 <body>
 <div class="tibeb" aria-hidden="true"></div>
@@ -300,7 +331,7 @@ function makeGame(o){/* o: {key, nQ, renderQ(), onLang()} */
  return G}
 </script>
 <script>
-const CFG={},PICS={"1f558": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><circle cx=\"18\" cy=\"18\" r=\"18\" fill=\"#99AAB5\"/><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"#E1E8ED\"/><path fill=\"#66757F\" d=\"M17 18a1 1 0 1 0 2 0V7a1 1 0 1 0-2 0v11z\"/><path fill=\"#66757F\" d=\"M8 18a1 1 0 0 0 1 1h9a1 1 0 1 0 0-2H9a1 1 0 0 0-1 1z\"/></svg>", "1f4c5": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#E0E7EC\" d=\"M36 32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v23z\"/><path fill=\"#66757F\" d=\"M23.657 19.12H17.87c-1.22 0-1.673-.791-1.673-1.56 0-.791.429-1.56 1.673-1.56h8.184c1.154 0 1.628 1.04 1.628 1.628 0 .452-.249.927-.52 1.492l-5.607 11.395c-.633 1.266-.882 1.717-1.899 1.717-1.244 0-1.877-.949-1.877-1.605 0-.271.068-.474.226-.791l5.652-10.716zM10.889 19h-.5c-1.085 0-1.538-.731-1.538-1.5 0-.792.565-1.5 1.538-1.5h2.015c.972 0 1.515.701 1.515 1.605V30.47c0 1.13-.558 1.763-1.53 1.763s-1.5-.633-1.5-1.763V19z\"/><path fill=\"#DD2F45\" d=\"M34 0h-3.277c.172.295.277.634.277 1a2 2 0 0 1-4 0c0-.366.105-.705.277-1H8.723C8.895.295 9 .634 9 1a2 2 0 0 1-4 0c0-.366.105-.705.277-1H2a2 2 0 0 0-2 2v11h36V2a2 2 0 0 0-2-2z\"/><path fill=\"#F5F8FA\" d=\"M13.182 4.604c0-.5.32-.78.75-.78.429 0 .749.28.749.78v5.017h1.779c.51 0 .73.38.72.72a.7.7 0 0 1-.72.659h-2.498c-.49 0-.78-.319-.78-.819V4.604zm-6.91 0c0-.5.32-.78.75-.78s.75.28.75.78v3.488c0 .92.589 1.649 1.539 1.649.909 0 1.529-.769 1.529-1.649V4.604c0-.5.319-.78.749-.78s.75.28.75.78v3.568c0 1.679-1.38 2.949-3.028 2.949-1.669 0-3.039-1.25-3.039-2.949V4.604zM5.49 9.001c0 1.679-1.069 2.119-1.979 2.119-.689 0-1.839-.27-1.839-1.14 0-.269.23-.609.56-.609.4 0 .75.37 1.199.37.56 0 .56-.52.56-.84V4.604c0-.5.32-.78.749-.78.431 0 .75.28.75.78v4.397z\"/><path fill=\"#F4ABBA\" d=\"M32 10a1 1 0 1 0 2 0 1 1 0 0 0-2 0m0-3a1 1 0 1 0 2 0 1 1 0 0 0-2 0m-3 3a1 1 0 1 0 2 0 1 1 0 0 0-2 0m0-3a1 1 0 1 0 2 0 1 1 0 0 0-2 0m-3 3a1 1 0 1 0 2 0 1 1 0 0 0-2 0m0-3a1 1 0 1 0 2 0 1 1 0 0 0-2 0m-3 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0m0 3a1 1 0 1 0 2 0 1 1 0 0 0-2 0\"/></svg>", "1f556": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><circle cx=\"18\" cy=\"18\" r=\"18\" fill=\"#99AAB5\"/><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"#E1E8ED\"/><path fill=\"#66757F\" d=\"M17 18a1 1 0 1 0 2 0V7a1 1 0 1 0-2 0v11z\"/><path fill=\"#66757F\" d=\"M13 26.661c.479.276 1.09.112 1.367-.366l4.5-7.795a1 1 0 0 0-1.732-1l-4.5 7.795A1 1 0 0 0 13 26.661z\"/></svg>", "1f563": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><circle cx=\"18\" cy=\"18\" r=\"18\" fill=\"#99AAB5\"/><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"#E1E8ED\"/><path fill=\"#66757F\" d=\"M17 29a1 1 0 1 0 2 0V18a1 1 0 1 0-2 0v11z\"/><path fill=\"#66757F\" d=\"M9.34 23a.998.998 0 0 0 1.365.367l7.795-4.5a1 1 0 1 0-1-1.732l-7.795 4.5A.998.998 0 0 0 9.34 23z\"/></svg>", "1f562": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><circle cx=\"18\" cy=\"18\" r=\"18\" fill=\"#99AAB5\"/><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"#E1E8ED\"/><path fill=\"#66757F\" d=\"M17 29a1 1 0 1 0 2 0V18a1 1 0 1 0-2 0v11z\"/><path fill=\"#66757F\" d=\"M13 26.661c.479.276 1.09.112 1.367-.366l4.5-7.795a1 1 0 0 0-1.732-1l-4.5 7.795A1 1 0 0 0 13 26.661z\"/></svg>"};
+const CFG={},PICS={"1f556": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><circle cx=\"18\" cy=\"18\" r=\"18\" fill=\"#99AAB5\"/><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"#E1E8ED\"/><path fill=\"#66757F\" d=\"M17 18a1 1 0 1 0 2 0V7a1 1 0 1 0-2 0v11z\"/><path fill=\"#66757F\" d=\"M13 26.661c.479.276 1.09.112 1.367-.366l4.5-7.795a1 1 0 0 0-1.732-1l-4.5 7.795A1 1 0 0 0 13 26.661z\"/></svg>", "1f558": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><circle cx=\"18\" cy=\"18\" r=\"18\" fill=\"#99AAB5\"/><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"#E1E8ED\"/><path fill=\"#66757F\" d=\"M17 18a1 1 0 1 0 2 0V7a1 1 0 1 0-2 0v11z\"/><path fill=\"#66757F\" d=\"M8 18a1 1 0 0 0 1 1h9a1 1 0 1 0 0-2H9a1 1 0 0 0-1 1z\"/></svg>", "1f562": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><circle cx=\"18\" cy=\"18\" r=\"18\" fill=\"#99AAB5\"/><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"#E1E8ED\"/><path fill=\"#66757F\" d=\"M17 29a1 1 0 1 0 2 0V18a1 1 0 1 0-2 0v11z\"/><path fill=\"#66757F\" d=\"M13 26.661c.479.276 1.09.112 1.367-.366l4.5-7.795a1 1 0 0 0-1.732-1l-4.5 7.795A1 1 0 0 0 13 26.661z\"/></svg>", "1f563": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><circle cx=\"18\" cy=\"18\" r=\"18\" fill=\"#99AAB5\"/><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"#E1E8ED\"/><path fill=\"#66757F\" d=\"M17 29a1 1 0 1 0 2 0V18a1 1 0 1 0-2 0v11z\"/><path fill=\"#66757F\" d=\"M9.34 23a.998.998 0 0 0 1.365.367l7.795-4.5a1 1 0 1 0-1-1.732l-7.795 4.5A.998.998 0 0 0 9.34 23z\"/></svg>", "1f4c5": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><path fill=\"#E0E7EC\" d=\"M36 32a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v23z\"/><path fill=\"#66757F\" d=\"M23.657 19.12H17.87c-1.22 0-1.673-.791-1.673-1.56 0-.791.429-1.56 1.673-1.56h8.184c1.154 0 1.628 1.04 1.628 1.628 0 .452-.249.927-.52 1.492l-5.607 11.395c-.633 1.266-.882 1.717-1.899 1.717-1.244 0-1.877-.949-1.877-1.605 0-.271.068-.474.226-.791l5.652-10.716zM10.889 19h-.5c-1.085 0-1.538-.731-1.538-1.5 0-.792.565-1.5 1.538-1.5h2.015c.972 0 1.515.701 1.515 1.605V30.47c0 1.13-.558 1.763-1.53 1.763s-1.5-.633-1.5-1.763V19z\"/><path fill=\"#DD2F45\" d=\"M34 0h-3.277c.172.295.277.634.277 1a2 2 0 0 1-4 0c0-.366.105-.705.277-1H8.723C8.895.295 9 .634 9 1a2 2 0 0 1-4 0c0-.366.105-.705.277-1H2a2 2 0 0 0-2 2v11h36V2a2 2 0 0 0-2-2z\"/><path fill=\"#F5F8FA\" d=\"M13.182 4.604c0-.5.32-.78.75-.78.429 0 .749.28.749.78v5.017h1.779c.51 0 .73.38.72.72a.7.7 0 0 1-.72.659h-2.498c-.49 0-.78-.319-.78-.819V4.604zm-6.91 0c0-.5.32-.78.75-.78s.75.28.75.78v3.488c0 .92.589 1.649 1.539 1.649.909 0 1.529-.769 1.529-1.649V4.604c0-.5.319-.78.749-.78s.75.28.75.78v3.568c0 1.679-1.38 2.949-3.028 2.949-1.669 0-3.039-1.25-3.039-2.949V4.604zM5.49 9.001c0 1.679-1.069 2.119-1.979 2.119-.689 0-1.839-.27-1.839-1.14 0-.269.23-.609.56-.609.4 0 .75.37 1.199.37.56 0 .56-.52.56-.84V4.604c0-.5.32-.78.749-.78.431 0 .75.28.75.78v4.397z\"/><path fill=\"#F4ABBA\" d=\"M32 10a1 1 0 1 0 2 0 1 1 0 0 0-2 0m0-3a1 1 0 1 0 2 0 1 1 0 0 0-2 0m-3 3a1 1 0 1 0 2 0 1 1 0 0 0-2 0m0-3a1 1 0 1 0 2 0 1 1 0 0 0-2 0m-3 3a1 1 0 1 0 2 0 1 1 0 0 0-2 0m0-3a1 1 0 1 0 2 0 1 1 0 0 0-2 0m-3 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0m0 3a1 1 0 1 0 2 0 1 1 0 0 0-2 0\"/></svg>"};
 const COMMON_GAME_T={en:{chooseLvl:"Choose a level",start:"Start",newLvl:"Change level"},am:{chooseLvl:"ደረጃ ምረጡ",start:"ጀምሩ",newLvl:"ደረጃ ቀይሩ"}};
 
 const MONTHS=[["መስከረም","Meskerem"],["ጥቅምት","Tikimt"],["ኅዳር","Hidar"],["ታኅሣሥ","Tahsas"],["ጥር","Tir"],["የካቲት","Yekatit"],["መጋቢት","Megabit"],["ሚያዝያ","Miyazia"],["ግንቦት","Ginbot"],["ሰኔ","Sene"],["ሐምሌ","Hamle"],["ነሐሴ","Nehase"],["ጳጉሜ","Pagume"]];
@@ -531,5 +562,6 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-gkba
  var u=e.target.closest("[data-gktop]");if(u){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
 if(typeof window.party==="function"){var _p=window.party;window.party=function(a,b,c){if(window.GK_BAND>=4)a=T[lg()].done;return _p.call(this,a,b,c)}}
 new MutationObserver(tr).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});tr()})();</script>
+<script src="../fx.js"></script>
 </body>
 </html>

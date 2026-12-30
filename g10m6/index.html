@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-pg="g10m6" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -188,6 +188,37 @@ window.GKP=P;window.gkLook=function(g){var o=rd("look",{})||{},d=document.docume
  if(g==null){var s=rd("grade",0);g=P.g&&P.g.length?(P.g.indexOf(s)>=0?s:P.g[0]):(typeof s==="number"&&s>0?s:1)}
  var st=o.st&&o.st!=="auto"?+o.st:band(g);d.setAttribute("data-band",String(st));d.setAttribute("data-bg",o.bg||"solid");window.GK_BAND=st;return st};
 gkLook()})();</script>
+<link rel="canonical" href="https://www.gobezkids.com/g10m6/"><link rel="stylesheet" id="gkFx" href="../fx.css"><script>(function(){var d=document.documentElement,W="https://www.gobezkids.com";
+function rd(k,v){try{var x=localStorage.getItem("gk."+k);return x==null?v:JSON.parse(x)}catch(e){return v}}
+/* Only plain progress values travel: numbers, true/false and short simple words. No typed text, nothing that could become page code. */
+function safe(v,n){if(n>4)return false;if(v===null||typeof v==="boolean")return true;if(typeof v==="number")return isFinite(v);
+ if(typeof v==="string")return /^[A-Za-z0-9 _.\-]{0,60}$/.test(v);
+ if(Array.isArray(v)){if(v.length>200)return false;for(var i=0;i<v.length;i++)if(!safe(v[i],n+1))return false;return true}
+ if(typeof v==="object"){var c=0;for(var k in v){if(++c>300||!/^[A-Za-z0-9_.\-]{1,60}$/.test(k)||!safe(v[k],n+1))return false}return true}return false}
+var okKey=function(k){return /^gk\.[A-Za-z0-9_.\-]{1,60}$/.test(k)||k==="games.countingOff"};
+try{
+ /* 1 · the old address: take the child's stars along to www.gobezkids.com (online only; offline the old app keeps working) */
+ if(location.hostname==="gobezkids.github.io"&&navigator.onLine!==false){var o={},n=0;
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!okKey(k))continue;try{var v=JSON.parse(localStorage.getItem(k));if(safe(v,0)&&n<1500){o[k]=v;n++}}catch(e){}}
+  o["#"]=location.hash.slice(0,80);var s=encodeURIComponent(JSON.stringify(o));if(s.length>60000)s=encodeURIComponent(JSON.stringify({"#":o["#"]}));
+  location.replace(W+location.pathname+location.search+"#gkmove="+s);return}
+ /* 2 · the new address: save what came with the link, keep anything already here, then tidy the address bar */
+ if(location.hash.indexOf("#gkmove=")===0){var m=JSON.parse(decodeURIComponent(location.hash.slice(8))),h="";
+  if(m&&typeof m==="object"&&!Array.isArray(m)){for(var k2 in m){if(k2==="#"){if(typeof m[k2]==="string"&&/^#[A-Za-z0-9_.=&\-]{0,79}$/.test(m[k2]))h=m[k2];continue}
+    if(okKey(k2)&&safe(m[k2],0)&&localStorage.getItem(k2)==null)localStorage.setItem(k2,JSON.stringify(m[k2]))}
+   localStorage.setItem("gk.moved",JSON.stringify(1))}
+  history.replaceState(null,"",location.pathname+location.search+h)}
+}catch(e){try{if(location.hash.indexOf("#gkmove=")===0)history.replaceState(null,"",location.pathname+location.search)}catch(e2){}}
+/* the Look panel is retired (gk-v61): clear any old saved choice so no phone is stuck on a style it can no longer change */
+try{if(localStorage.getItem("gk.look")!=null){localStorage.removeItem("gk.look");if(window.gkLook)gkLook()}}catch(e){}
+/* 3 · which look: Classic (parents' choice), or the light/dark switch (the child's choice, else the phone's setting). Kept on this device only. */
+window.gkFx=function(){var o=rd("look",{})||{},t=null;if(o.fx!=="classic"){t=rd("theme",null);if(t!=="day"&&t!=="night")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}
+ if(t)d.setAttribute("data-fx",t);else d.removeAttribute("data-fx");
+ var mt=document.querySelector('meta[name="theme-color"]');if(!mt){mt=document.createElement("meta");mt.name="theme-color";document.head.appendChild(mt)}
+ mt.content=t==="night"?"#0C1130":t==="day"?"#EEF1FF":"#6EC6F0";return t};
+gkFx();var g=window.gkLook;if(g&&!g.fx){window.gkLook=function(x){var r=g(x);gkFx();return r};window.gkLook.fx=1}
+})();
+</script>
 </head>
 <body>
 <div class="tibeb" aria-hidden="true"></div>
@@ -547,5 +578,6 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-gkba
  var u=e.target.closest("[data-gktop]");if(u){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
 if(typeof window.party==="function"){var _p=window.party;window.party=function(a,b,c){if(window.GK_BAND>=4)a=T[lg()].done;return _p.call(this,a,b,c)}}
 new MutationObserver(tr).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});tr()})();</script>
+<script src="../fx.js"></script>
 </body>
 </html>
